@@ -1,0 +1,264 @@
+/******************************************************************************
+               __               ____                __
+              / /   ___  ____ _/ __/_____________ _/ /__
+             / /   / _ \/ __ `/ /_/ ___/ ___/ __ `/ / _ \
+            / /___/  __/ /_/ / __(__  ) /__/ /_/ / /  __/
+           /_____/\___/\__,_/_/ /____/\___/\__,_/_/\___/
+
+   (C)opyright 2025, Leafscale, LLC -  https://www.leafscale.com
+
+   Project: Varel Web Framework
+  Filename: src/testing/test_app.v
+   Authors: Chris Tusa <chris.tusa@leafscale.com>
+   License: MIT
+Description: HTTP test client for easy controller testing
+
+******************************************************************************/
+
+module testing
+
+import app
+import src.db as database
+import http
+import time
+
+// TestApp provides an HTTP test client for testing Varel applications
+// Features:
+// - Make HTTP requests without starting server
+// - Automatic database transaction rollback for test isolation
+// - Session/authentication helpers
+// - Response assertion helpers
+@[heap]
+pub struct TestApp {
+pub mut:
+	app         &app.App
+	db          &database.DB         // Optional database for transaction rollback
+	cookies     map[string]string // Session cookies
+	headers     map[string]string // Default headers for all requests
+	in_transaction bool          // Whether in test transaction
+}
+
+// TestResponse wraps HTTP response with assertion helpers
+pub struct TestResponse {
+pub:
+	status  int
+	headers map[string]string
+	body    string
+	cookies map[string]string
+}
+
+// new_test_app creates a new test application instance
+// If database is provided, each test will run in a transaction that's rolled back
+pub fn new_test_app(a &app.App) &TestApp {
+	mut headers := map[string]string{}
+	headers['User-Agent'] = 'Varel-Test-Client/1.0'
+
+	return &TestApp{
+		app: a
+		db: unsafe { nil }
+		cookies: map[string]string{}
+		headers: headers
+		in_transaction: false
+	}
+}
+
+// new_test_app_with_db creates a test app with database transaction support
+pub fn new_test_app_with_db(a &app.App, db &database.DB) &TestApp {
+	mut headers := map[string]string{}
+	headers['User-Agent'] = 'Varel-Test-Client/1.0'
+
+	return &TestApp{
+		app: a
+		db: db
+		cookies: map[string]string{}
+		headers: headers
+		in_transaction: false
+	}
+}
+
+// Request Methods
+
+// get performs a GET request
+pub fn (mut ta TestApp) get(path string) TestResponse {
+	return ta.request('GET', path, '', map[string]string{})
+}
+
+// post performs a POST request with form data
+pub fn (mut ta TestApp) post(path string, data map[string]string) TestResponse {
+	body := encode_form_data(data)
+	mut headers := map[string]string{}
+	headers['Content-Type'] = 'application/x-www-form-urlencoded'
+	return ta.request('POST', path, body, headers)
+}
+
+// post_json performs a POST request with JSON data
+pub fn (mut ta TestApp) post_json(path string, json string) TestResponse {
+	mut headers := map[string]string{}
+	headers['Content-Type'] = 'application/json'
+	return ta.request('POST', path, json, headers)
+}
+
+// put performs a PUT request with form data
+pub fn (mut ta TestApp) put(path string, data map[string]string) TestResponse {
+	body := encode_form_data(data)
+	mut headers := map[string]string{}
+	headers['Content-Type'] = 'application/x-www-form-urlencoded'
+	return ta.request('PUT', path, body, headers)
+}
+
+// patch performs a PATCH request with form data
+pub fn (mut ta TestApp) patch(path string, data map[string]string) TestResponse {
+	body := encode_form_data(data)
+	mut headers := map[string]string{}
+	headers['Content-Type'] = 'application/x-www-form-urlencoded'
+	return ta.request('PATCH', path, body, headers)
+}
+
+// delete performs a DELETE request
+pub fn (mut ta TestApp) delete(path string) TestResponse {
+	return ta.request('DELETE', path, '', map[string]string{})
+}
+
+// request is the core method that handles all HTTP requests
+fn (mut ta TestApp) request(method string, path string, body string, extra_headers map[string]string) TestResponse {
+	// Build request
+	mut req := http.Request{
+		method: method
+		path: path
+		body: body
+		headers: map[string]string{}
+		version: 'HTTP/1.1'
+		timestamp: time.now()
+	}
+
+	// Add default headers
+	for key, value in ta.headers {
+		req.headers[key] = value
+	}
+
+	// Add request-specific headers
+	for key, value in extra_headers {
+		req.headers[key] = value
+	}
+
+	// Add cookies
+	if ta.cookies.len > 0 {
+		cookie_header := build_cookie_header(ta.cookies)
+		req.headers['Cookie'] = cookie_header
+	}
+
+	// Create context
+	mut ctx := http.Context{
+		request: req
+		response: http.Response{
+			status: 200
+			headers: map[string]string{}
+			body: ''
+		}
+		params: map[string]string{}
+		data: map[string]string{}
+	}
+
+	// Handle request through router
+	response := ta.app.router.handle(mut ctx)
+
+	// Extract cookies from response
+	mut response_cookies := map[string]string{}
+	if set_cookie := response.headers['Set-Cookie'] {
+		// Parse Set-Cookie header and update test client cookies
+		cookie_parts := set_cookie.split(';')
+		if cookie_parts.len > 0 {
+			name_value := cookie_parts[0].split('=')
+			if name_value.len == 2 {
+				cookie_name := name_value[0].trim_space()
+				cookie_value := name_value[1].trim_space()
+				ta.cookies[cookie_name] = cookie_value
+				response_cookies[cookie_name] = cookie_value
+			}
+		}
+	}
+
+	return TestResponse{
+		status: response.status
+		headers: response.headers
+		body: response.body
+		cookies: response_cookies
+	}
+}
+
+// Session/Cookie Helpers
+
+// set_cookie manually sets a cookie for subsequent requests
+pub fn (mut ta TestApp) set_cookie(name string, value string) {
+	ta.cookies[name] = value
+}
+
+// get_cookie retrieves a cookie value
+pub fn (ta &TestApp) get_cookie(name string) ?string {
+	return ta.cookies[name]
+}
+
+// clear_cookies removes all cookies
+pub fn (mut ta TestApp) clear_cookies() {
+	ta.cookies = map[string]string{}
+}
+
+// set_header sets a default header for all subsequent requests
+pub fn (mut ta TestApp) set_header(name string, value string) {
+	ta.headers[name] = value
+}
+
+// Database Transaction Helpers
+
+// begin_transaction starts a test transaction (auto-rollback after test)
+// This is typically called in testsuite_begin() or individual test setup
+pub fn (mut ta TestApp) begin_transaction() ! {
+	if ta.db == unsafe { nil } {
+		return error('TestApp has no database connection')
+	}
+
+	if ta.in_transaction {
+		return error('Already in transaction')
+	}
+
+	// Start transaction
+	ta.db.exec('BEGIN')!
+	ta.in_transaction = true
+}
+
+// rollback_transaction rolls back the test transaction
+// This is typically called in testsuite_end() or individual test teardown
+pub fn (mut ta TestApp) rollback_transaction() ! {
+	if ta.db == unsafe { nil } {
+		return error('TestApp has no database connection')
+	}
+
+	if !ta.in_transaction {
+		return error('Not in transaction')
+	}
+
+	// Rollback transaction
+	ta.db.exec('ROLLBACK')!
+	ta.in_transaction = false
+}
+
+// Utility Functions
+
+// encode_form_data converts map to URL-encoded form data
+fn encode_form_data(data map[string]string) string {
+	mut parts := []string{}
+	for key, value in data {
+		// TODO: URL encode key and value
+		parts << '${key}=${value}'
+	}
+	return parts.join('&')
+}
+
+// build_cookie_header builds a Cookie header from cookie map
+fn build_cookie_header(cookies map[string]string) string {
+	mut parts := []string{}
+	for name, value in cookies {
+		parts << '${name}=${value}'
+	}
+	return parts.join('; ')
+}

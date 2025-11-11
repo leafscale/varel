@@ -1,0 +1,4 @@
+-- Drop ${TABLE_NAME} table
+-- Generated: ${TIMESTAMP}
+
+DROP TABLE IF EXISTS ${TABLE_NAME} CASCADE;

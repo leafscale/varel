@@ -1,0 +1,181 @@
+module main
+
+import leafscale.varel.app as varel_app
+import leafscale.varel.vareldb
+import leafscale.varel.templates
+import os
+
+fn main() {
+	// Parse command-line arguments and load config
+	config_path := parse_args()
+	cfg := load_config(config_path) or {
+		eprintln('Error loading config: ${err}')
+		eprintln('Make sure config/config.toml exists or specify --config path')
+		exit(1)
+	}
+
+	// Initialize and start application
+	mut app := setup_app(cfg) or {
+		eprintln('Error setting up app: ${err}')
+		exit(1)
+	}
+	start_server(mut app, cfg)
+}
+
+// parse_args processes command-line arguments and returns config path
+fn parse_args() string {
+	mut config_path := 'config/config.toml'
+	mut i := 1
+	for i < os.args.len {
+		arg := os.args[i]
+		match arg {
+			'-h', '--help', 'help' {
+				print_help()
+				exit(0)
+			}
+			'-v', '--version', 'version' {
+				println('${APP_NAME} version 1.0.0')
+				exit(0)
+			}
+			'-c', '--config' {
+				if i + 1 >= os.args.len {
+					eprintln('Error: --config requires a value')
+					exit(1)
+				}
+				config_path = os.args[i + 1]
+				i += 2
+				continue
+			}
+			else {
+				if arg.starts_with('-') {
+					eprintln('Unknown option: ${arg}')
+					print_help()
+					exit(1)
+				}
+			}
+		}
+		i++
+	}
+	return config_path
+}
+
+// setup_app creates and configures the Varel application
+fn setup_app(cfg Config) !&varel_app.App {
+	mut app := varel_app.new(cfg.app.name)
+
+	// Create database connection (v0.4.0: single-process architecture)
+	mut db := vareldb.connect(vareldb.Config{
+		host: cfg.database.host
+		port: cfg.database.port
+		database: cfg.database.database
+		user: cfg.database.user
+		password: cfg.database.password
+		sslmode: cfg.database.sslmode
+		connect_timeout: cfg.database.connect_timeout
+	}) or {
+		return error('Failed to connect to database: ${err}')
+	}
+
+	// Store database config in app
+	app.database(vareldb.Config{
+		host: cfg.database.host
+		port: cfg.database.port
+		database: cfg.database.database
+		user: cfg.database.user
+		password: cfg.database.password
+		sslmode: cfg.database.sslmode
+		connect_timeout: cfg.database.connect_timeout
+	})
+
+	// Configure templates
+	app.templates(templates.RendererConfig{
+		template_dir: 'views'
+		dev_mode: cfg.app.env == 'development'
+		layout: 'layouts/base.vtpl'
+	})
+
+	// Configure middleware (requires database for sessions)
+	configure_middleware(mut app, cfg, mut db)
+
+	// Configure static file serving
+	app.static('/static', 'public')!
+
+	// Register routes (defined in routes.v)
+	register_routes(mut app)!
+
+	return app
+}
+
+// start_server starts the single-process HTTP server (v0.4.0)
+fn start_server(mut app &varel_app.App, cfg Config) {
+	listen_addr := get_listen_addr(cfg.server.host, cfg.server.port)
+
+	// Configure server settings
+	app.config.server.addr = listen_addr
+	app.config.server.read_timeout_secs = cfg.server.read_timeout_secs
+	app.config.server.write_timeout_secs = cfg.server.write_timeout_secs
+	app.config.server.max_read = cfg.server.max_read
+	app.config.server.max_write = cfg.server.max_write
+
+	// Extract port from listen_addr for display (":7000" -> "7000", "host:7000" -> "7000")
+	display_port := if listen_addr.starts_with(':') {
+		listen_addr[1..]
+	} else {
+		listen_addr.split(':').last()
+	}
+
+	println('🚀 Starting ${cfg.app.name}...')
+	println('   Environment: ${cfg.app.env}')
+	println('   Listen: ${listen_addr}')
+	println('   Visit: http://localhost:${display_port}')
+	println('   Health: http://localhost:${display_port}/health')
+	println('')
+
+	app.listen(listen_addr)
+}
+
+// print_help displays usage information
+fn print_help() {
+	println('${APP_NAME} - Varel Web Application')
+	println('')
+	println('Usage:')
+	println('  ${APP_NAME} [options]')
+	println('')
+	println('Options:')
+	println('  -h, --help              Show this help message')
+	println('  -v, --version           Show version information')
+	println('  -c, --config <path>     Config file path (default: config/config.toml)')
+	println('')
+	println('Configuration:')
+	println('  Edit config/config.toml to change application settings')
+	println('  Environment variables override config file settings')
+	println('')
+	println('Environment Variables:')
+	println('  PORT                    Server port to listen on')
+	println('  VAREL_ENV               Environment: development, production, test')
+	println('  DB_HOST                 Database host')
+	println('  DB_NAME                 Database name')
+	println('  DB_USER                 Database user')
+	println('  DB_PASSWORD             Database password')
+	println('')
+	println('Examples:')
+	println('  ${APP_NAME}                          # Use config/config.toml')
+	println('  ${APP_NAME} --config config/prod.toml # Use custom config')
+	println('  PORT=3000 ${APP_NAME}                # Override port via env var')
+	println('  VAREL_ENV=production ${APP_NAME}     # Run in production mode')
+	println('')
+}
+
+// get_listen_addr returns the listen address in host:port format
+fn get_listen_addr(host string, port string) string {
+	// If host is 0.0.0.0 or empty, use :port format (bind to all interfaces)
+	if host == '0.0.0.0' || host == '' {
+		return if port.starts_with(':') {
+			port
+		} else {
+			':${port}'
+		}
+	}
+	// Otherwise use host:port format
+	return '${host}:${port}'
+}

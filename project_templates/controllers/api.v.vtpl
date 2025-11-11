@@ -1,0 +1,18 @@
+module controllers
+
+import leafscale.varel.http
+import leafscale.varel.controller
+
+// ApiController handles API requests
+pub struct ApiController {
+	controller.Controller
+}
+
+// status returns API status information
+pub fn (mut c ApiController) status(mut ctx http.Context) http.Response {
+	return ctx.json_response(200, {
+		'app': '${APP_NAME}'
+		'status': 'running'
+		'version': '1.0.0'
+	})
+}

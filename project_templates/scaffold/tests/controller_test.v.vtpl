@@ -1,0 +1,130 @@
+/******************************************************************************
+   Varel Scaffolded Controller Tests: ${RESOURCE_NAME}
+   Generated: ${TIMESTAMP}
+******************************************************************************/
+
+module main
+
+import leafscale.varel.http
+import leafscale.varel.controller
+import leafscale.varel.testing
+import models
+
+// Test ${RESOURCE_NAME}Controller
+fn test_${RESOURCE_NAME_LOWER}_index() {
+	mut app := create_test_app()
+	resp := app.get('${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}')
+
+	resp.assert_ok()
+	resp.assert_html()
+	resp.assert_body_contains('${RESOURCE_NAME}')
+}
+
+fn test_${RESOURCE_NAME_LOWER}_show() {
+	mut app := create_test_app()
+
+	// Create test ${RESOURCE_NAME_LOWER}
+	mut ${RESOURCE_NAME_LOWER} := models.create_${RESOURCE_NAME_LOWER}(mut app.db, models.New${RESOURCE_NAME}{
+<#list FIELDS as field>
+		${field.name}: <#if field.type == 'string'>'Test ${field.name_title}'<#elseif field.type == 'int'>123<#elseif field.type == 'f64'>99.99<#elseif field.type == 'bool'>true<#else>'test'</#if>
+</#list>
+	}) or {
+		panic('Failed to create test ${RESOURCE_NAME_LOWER}')
+	}
+
+	resp := app.get('${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}/' + ${RESOURCE_NAME_LOWER}.id.str())
+
+	resp.assert_ok()
+	resp.assert_html()
+	resp.assert_body_contains('${RESOURCE_NAME}')
+<#list FIELDS as field>
+	resp.assert_body_contains('${field.name_title}')
+</#list>
+}
+
+fn test_${RESOURCE_NAME_LOWER}_create() {
+	mut app := create_test_app()
+
+	resp := app.post('${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}', {
+<#list FIELDS as field>
+		'${field.name}': <#if field.type == 'string'>'Test ${field.name_title}'<#elseif field.type == 'int'>'123'<#elseif field.type == 'f64'>'99.99'<#elseif field.type == 'bool'>'true'<#else>'test'</#if>
+</#list>
+	})
+
+	resp.assert_redirect()
+
+	// Verify ${RESOURCE_NAME_LOWER} was created
+	${RESOURCE_NAME_LOWER} := models.all_${RESOURCE_NAME_LOWER}(mut app.db) or { [] }
+	assert ${RESOURCE_NAME_LOWER}.len > 0
+}
+
+fn test_${RESOURCE_NAME_LOWER}_update() {
+	mut app := create_test_app()
+
+	// Create test ${RESOURCE_NAME_LOWER}
+	mut ${RESOURCE_NAME_LOWER} := models.create_${RESOURCE_NAME_LOWER}(mut app.db, models.New${RESOURCE_NAME}{
+<#list FIELDS as field>
+		${field.name}: <#if field.type == 'string'>'Original ${field.name_title}'<#elseif field.type == 'int'>100<#elseif field.type == 'f64'>50.00<#elseif field.type == 'bool'>false<#else>'original'</#if>
+</#list>
+	}) or {
+		panic('Failed to create test ${RESOURCE_NAME_LOWER}')
+	}
+
+	resp := app.put('${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}/' + ${RESOURCE_NAME_LOWER}.id.str(), {
+<#list FIELDS as field>
+		'${field.name}': <#if field.type == 'string'>'Updated ${field.name_title}'<#elseif field.type == 'int'>'200'<#elseif field.type == 'f64'>'75.50'<#elseif field.type == 'bool'>'true'<#else>'updated'</#if>
+</#list>
+	})
+
+	resp.assert_redirect()
+
+	// Verify ${RESOURCE_NAME_LOWER} was updated
+	updated_${RESOURCE_NAME_LOWER} := models.find_${RESOURCE_NAME_LOWER}(mut app.db, ${RESOURCE_NAME_LOWER}.id) or {
+		panic('Failed to find updated ${RESOURCE_NAME_LOWER}')
+	}
+<#list FIELDS as field>
+	assert updated_${RESOURCE_NAME_LOWER}.${field.name} == <#if field.type == 'string'>'Updated ${field.name_title}'<#elseif field.type == 'int'>200<#elseif field.type == 'f64'>75.50<#elseif field.type == 'bool'>true<#else>'updated'</#if>
+</#list>
+}
+
+fn test_${RESOURCE_NAME_LOWER}_delete() {
+	mut app := create_test_app()
+
+	// Create test ${RESOURCE_NAME_LOWER}
+	mut ${RESOURCE_NAME_LOWER} := models.create_${RESOURCE_NAME_LOWER}(mut app.db, models.New${RESOURCE_NAME}{
+<#list FIELDS as field>
+		${field.name}: <#if field.type == 'string'>'To Delete ${field.name_title}'<#elseif field.type == 'int'>999<#elseif field.type == 'f64'>1.00<#elseif field.type == 'bool'>true<#else>'delete'</#if>
+</#list>
+	}) or {
+		panic('Failed to create test ${RESOURCE_NAME_LOWER}')
+	}
+
+	resp := app.delete('${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}/' + ${RESOURCE_NAME_LOWER}.id.str())
+
+	resp.assert_redirect()
+
+	// Verify ${RESOURCE_NAME_LOWER} was deleted
+	_ := models.find_${RESOURCE_NAME_LOWER}(mut app.db, ${RESOURCE_NAME_LOWER}.id) or {
+		// Should error because ${RESOURCE_NAME_LOWER} is deleted
+		return
+	}
+
+	panic('${RESOURCE_NAME} should have been deleted')
+}
+
+// Helper to create test app with database
+fn create_test_app() testing.TestApp {
+	// TODO: Setup test database connection
+	// mut db := varel.connect_db(varel.DBConfig{
+	//     host: 'localhost'
+	//     database: 'test_db'
+	//     user: 'test'
+	//     password: 'test'
+	// })!
+
+	// mut app := varel.new('Test App')
+	// // Register routes
+	// return varel.testing.new_test_app_with_db(app, db)
+
+	panic('Test database setup not implemented')
+}

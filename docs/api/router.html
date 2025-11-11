@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="x-ua-compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>router | vdoc</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+		<link rel="manifest" href="site.webmanifest" />
+		<link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+		<meta name="msapplication-TileColor" content="#da532c" />
+		<meta name="theme-color" content="#ffffff" />
+		<link rel="stylesheet" href="doc.css" />
+		<link rel="stylesheet" href="normalize.css" />
+		<script src="dark-mode.js"></script>
+	</head>
+
+	<body>
+		<div><a id="skip-to-content-link" href="#main-content">Skip to content</a></div>
+		<div id="page">
+			<header class="doc-nav hidden">
+				<div class="heading-container">
+					<div class="heading">
+						<div class="info">
+							<div class="module">router</div>
+							<div class="toggle-version-container">
+								<span> f001561</span>
+								<div
+									id="dark-mode-toggle"
+									role="switch"
+									aria-checked="false"
+									aria-label="Toggle dark mode"
+								>
+									<svg xmlns="http://www.w3.org/2000/svg" class="light-icon" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dark-icon" enable-background="new 0 0 24 24" height="24" viewBox="0 0 24 24" width="24"><g><rect fill="none" height="24" width="24"/></g><g><g><g><path d="M11.1,12.08C8.77,7.57,10.6,3.6,11.63,2.01C6.27,2.2,1.98,6.59,1.98,12c0,0.14,0.02,0.28,0.02,0.42 C2.62,12.15,3.29,12,4,12c1.66,0,3.18,0.83,4.1,2.15C9.77,14.63,11,16.17,11,18c0,1.52-0.87,2.83-2.12,3.51 c0.98,0.32,2.03,0.5,3.11,0.5c3.5,0,6.58-1.8,8.37-4.52C18,17.72,13.38,16.52,11.1,12.08z"/></g><path d="M7,16l-0.18,0C6.4,14.84,5.3,14,4,14c-1.66,0-3,1.34-3,3s1.34,3,3,3c0.62,0,2.49,0,3,0c1.1,0,2-0.9,2-2 C9,16.9,8.1,16,7,16z"/></g></g></svg>
+
+								</div>
+							</div>
+							<svg xmlns="http://www.w3.org/2000/svg" id="toggle-menu" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+
+						</div>
+						<div id="search">
+							<input type="text" placeholder="Search... (beta)" autocomplete="off" />
+						</div>
+					</div>
+				</div>
+				<nav class="search hidden"></nav>
+				<nav class="content hidden">
+					<ul>
+						<li class="open"><a href="#readme_router">README</a></li>
+<li class="open"><a href="#new_radix_node">fn new_radix_node</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_radix_tree">fn new_radix_tree</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_router">fn new_router</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#normalize_path">fn normalize_path</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#parse_path">fn parse_path</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#parse_segment">fn parse_segment</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#run_benchmarks">fn run_benchmarks</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#validate_path">fn validate_path</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#HandlerFunc">type HandlerFunc</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#NodeType">enum NodeType</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#PathSegment">struct PathSegment</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#RadixNode">struct RadixNode</a>        <ul>
+<li><a href="#RadixNode.increment_priority">fn increment_priority</a></li>
+<li><a href="#RadixNode.add_child">fn add_child</a></li>
+<li><a href="#RadixNode.get_child_index">fn get_child_index</a></li>
+<li><a href="#RadixNode.insert_child">fn insert_child</a></li>
+<li><a href="#RadixNode.sort_children">fn sort_children</a></li>
+<li><a href="#RadixNode.split_at">fn split_at</a></li>
+<li><a href="#RadixNode.find_longest_common_prefix">fn find_longest_common_prefix</a></li>
+</ul>
+</li>
+<li class="open"><a href="#RadixTree">struct RadixTree</a>        <ul>
+<li><a href="#RadixTree.insert">fn insert</a></li>
+<li><a href="#RadixTree.lookup">fn lookup</a></li>
+</ul>
+</li>
+<li class="open"><a href="#RouteInfo">struct RouteInfo</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#RouteMatch">struct RouteMatch</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#Router">struct Router</a>        <ul>
+<li><a href="#Router.add_route">fn add_route</a></li>
+<li><a href="#Router.count_routes">fn count_routes</a></li>
+<li><a href="#Router.delete">fn delete</a></li>
+<li><a href="#Router.get">fn get</a></li>
+<li><a href="#Router.get_handler">fn get_handler</a></li>
+<li><a href="#Router.get_routes_for_method">fn get_routes_for_method</a></li>
+<li><a href="#Router.group">fn group</a></li>
+<li><a href="#Router.head">fn head</a></li>
+<li><a href="#Router.match_route">fn match_route</a></li>
+<li><a href="#Router.options">fn options</a></li>
+<li><a href="#Router.patch">fn patch</a></li>
+<li><a href="#Router.post">fn post</a></li>
+<li><a href="#Router.put">fn put</a></li>
+<li><a href="#Router.use_middleware">fn use_middleware</a></li>
+</ul>
+</li>
+<li class="open"><a href="#RouterGroup">struct RouterGroup</a>        <ul>
+<li><a href="#RouterGroup.use_middleware">fn use_middleware</a></li>
+<li><a href="#RouterGroup.get">fn get</a></li>
+<li><a href="#RouterGroup.post">fn post</a></li>
+<li><a href="#RouterGroup.put">fn put</a></li>
+<li><a href="#RouterGroup.delete">fn delete</a></li>
+<li><a href="#RouterGroup.patch">fn patch</a></li>
+<li><a href="#RouterGroup.head">fn head</a></li>
+<li><a href="#RouterGroup.options">fn options</a></li>
+<li><a href="#RouterGroup.subgroup">fn subgroup</a></li>
+</ul>
+</li>
+
+					</ul>
+				</nav>
+			</header>
+			<div class="doc-scrollview" tabindex="-1" id="main-content">
+				<div class="doc-container">
+					<div class="doc-content">
+								<section id="readme_router" class="doc-node">
+			<div class="title"><h1> router <a href="#readme_router">#</a></h1></div>
+
+
+</section>
+
+		<section id="new_radix_node" class="doc-node">
+			<div class="title"><h2>fn new_radix_node <a href="#new_radix_node">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_radix_node</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> node_type NodeType<span class="token punctuation">)</span> <span class="token operator">&</span>RadixNode</code></pre>
+<p>new_radix_node creates a new radix tree node</p>
+
+</section>
+
+		<section id="new_radix_tree" class="doc-node">
+			<div class="title"><h2>fn new_radix_tree <a href="#new_radix_tree">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_radix_tree</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">&</span>RadixTree</code></pre>
+<p>new_radix_tree creates a new empty radix tree</p>
+
+</section>
+
+		<section id="new_router" class="doc-node">
+			<div class="title"><h2>fn new_router <a href="#new_router">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_router</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">&</span>Router</code></pre>
+<p>new_router creates a new router</p>
+
+</section>
+
+		<section id="normalize_path" class="doc-node">
+			<div class="title"><h2>fn normalize_path <a href="#normalize_path">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">normalize_path</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>normalize_path normalizes a route path for consistent matching- Ensures path starts with /</p>
+<ul>
+<li>Removes trailing slashes (except for root)</li>
+<li>Collapses consecutive slashes</li></ul>
+
+</section>
+
+		<section id="parse_path" class="doc-node">
+			<div class="title"><h2>fn parse_path <a href="#parse_path">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">parse_path</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>PathSegment</code></pre>
+<p>parse_path parses a route path into segments</p>
+
+</section>
+
+		<section id="parse_segment" class="doc-node">
+			<div class="title"><h2>fn parse_segment <a href="#parse_segment">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">parse_segment</span><span class="token punctuation">(</span>segment <span class="token builtin">string</span><span class="token punctuation">)</span> PathSegment</code></pre>
+<p>parse_segment parses a single path segment and determines its type</p>
+
+</section>
+
+		<section id="run_benchmarks" class="doc-node">
+			<div class="title"><h2>fn run_benchmarks <a href="#run_benchmarks">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">run_benchmarks</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>Run all benchmarks</p>
+
+</section>
+
+		<section id="validate_path" class="doc-node">
+			<div class="title"><h2>fn validate_path <a href="#validate_path">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">validate_path</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>validate_path validates a route path and returns an error if invalid</p>
+
+</section>
+
+		<section id="HandlerFunc" class="doc-node">
+			<div class="title"><h2>type HandlerFunc <a href="#HandlerFunc">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">type</span> HandlerFunc <span class="token operator">=</span> <span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx ttp<span class="token punctuation">.</span>Context<span class="token punctuation">)</span> http<span class="token punctuation">.</span>Response</code></pre>
+<p>HandlerFunc is the same as http.HandlerFunc for convenience</p>
+
+</section>
+
+		<section id="NodeType" class="doc-node">
+			<div class="title"><h2>enum NodeType <a href="#NodeType">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">enum</span> <span class="token symbol">NodeType</span> <span class="token punctuation">{</span>
+	<span class="token keyword">static</span>   <span class="token comment">// Static path segment (e.g., /posts)</span>
+	param    <span class="token comment">// Parameter segment (e.g., /:id)</span>
+	catchall <span class="token comment">// Catch-all segment (e.g., /*path)</span>
+<span class="token punctuation">}</span></code></pre>
+<p>NodeType represents the type of a radix tree node</p>
+
+</section>
+
+		<section id="PathSegment" class="doc-node">
+			<div class="title"><h2>struct PathSegment <a href="#PathSegment">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">PathSegment</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	value      <span class="token builtin">string</span>   <span class="token comment">// The segment value (without : or * prefix)</span>
+	node_type  NodeType <span class="token comment">// Type of segment</span>
+	param_name <span class="token builtin">string</span>   <span class="token comment">// Parameter name for param/catchall segments</span>
+<span class="token punctuation">}</span></code></pre>
+<p>PathSegment represents a parsed segment of a route path</p>
+
+</section>
+
+		<section id="RadixNode" class="doc-node">
+			<div class="title"><h2>struct RadixNode <a href="#RadixNode">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">RadixNode</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	path       <span class="token builtin">string</span>       <span class="token comment">// Path segment for this node</span>
+	node_type  NodeType     <span class="token comment">// Type of node (static, param, catchall)</span>
+	children   <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token operator">&</span>RadixNode <span class="token comment">// Child nodes</span>
+	indices    <span class="token builtin">string</span>       <span class="token comment">// First character of each child's path (for fast lookup)</span>
+	handler_id <span class="token builtin">int</span>          <span class="token comment">// Handler ID if this is a leaf (-1 if not a leaf)</span>
+	priority   <span class="token builtin">u32</span>          <span class="token comment">// Priority for child ordering (higher = checked first)</span>
+	param_name <span class="token builtin">string</span>       <span class="token comment">// Parameter name for param nodes (e.g., "id" for /:id)</span>
+<span class="token punctuation">}</span></code></pre>
+<p>RadixNode represents a node in the radix tree</p>
+
+</section>
+
+		<section id="RadixNode.increment_priority" class="doc-node">
+			<div class="title"><h2>fn (RadixNode) increment_priority <a href="#RadixNode.increment_priority">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> node RadixNode<span class="token punctuation">)</span> <span class="token function">increment_priority</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>increment_priority increases the priority of this node</p>
+
+</section>
+
+		<section id="RadixNode.add_child" class="doc-node">
+			<div class="title"><h2>fn (RadixNode) add_child <a href="#RadixNode.add_child">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> node RadixNode<span class="token punctuation">)</span> <span class="token function">add_child</span><span class="token punctuation">(</span>child <span class="token operator">&</span>RadixNode<span class="token punctuation">)</span></code></pre>
+<p>add_child adds a child node and updates indices</p>
+
+</section>
+
+		<section id="RadixNode.get_child_index" class="doc-node">
+			<div class="title"><h2>fn (RadixNode) get_child_index <a href="#RadixNode.get_child_index">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>node <span class="token operator">&</span>RadixNode<span class="token punctuation">)</span> <span class="token function">get_child_index</span><span class="token punctuation">(</span>c <span class="token builtin">u8</span><span class="token punctuation">)</span> <span class="token builtin">int</span></code></pre>
+<p>get_child_index returns the index of the child that matches the first character Returns -1 if no child matches</p>
+
+</section>
+
+		<section id="RadixNode.insert_child" class="doc-node">
+			<div class="title"><h2>fn (RadixNode) insert_child <a href="#RadixNode.insert_child">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> node RadixNode<span class="token punctuation">)</span> <span class="token function">insert_child</span><span class="token punctuation">(</span>pos <span class="token builtin">int</span><span class="token punctuation">,</span> child <span class="token operator">&</span>RadixNode<span class="token punctuation">)</span></code></pre>
+<p>insert_child inserts a child at the specified position, maintaining priority order</p>
+
+</section>
+
+		<section id="RadixNode.sort_children" class="doc-node">
+			<div class="title"><h2>fn (RadixNode) sort_children <a href="#RadixNode.sort_children">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> node RadixNode<span class="token punctuation">)</span> <span class="token function">sort_children</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>sort_children sorts children by priority (highest first)</p>
+
+</section>
+
+		<section id="RadixNode.split_at" class="doc-node">
+			<div class="title"><h2>fn (RadixNode) split_at <a href="#RadixNode.split_at">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> node RadixNode<span class="token punctuation">)</span> <span class="token function">split_at</span><span class="token punctuation">(</span>pos <span class="token builtin">int</span><span class="token punctuation">)</span> <span class="token operator">&</span>RadixNode</code></pre>
+<p>split_at splits this node at the given position Returns a new node containing the suffix after the split point</p>
+
+</section>
+
+		<section id="RadixNode.find_longest_common_prefix" class="doc-node">
+			<div class="title"><h2>fn (RadixNode) find_longest_common_prefix <a href="#RadixNode.find_longest_common_prefix">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>node <span class="token operator">&</span>RadixNode<span class="token punctuation">)</span> <span class="token function">find_longest_common_prefix</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">int</span></code></pre>
+<p>find_longest_common_prefix finds the length of the longest common prefix between this node's path and the given path</p>
+
+</section>
+
+		<section id="RadixTree" class="doc-node">
+			<div class="title"><h2>struct RadixTree <a href="#RadixTree">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">RadixTree</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	root     <span class="token operator">&</span>RadixNode    <span class="token comment">// Root node of the tree</span>
+	handlers <span class="token punctuation">[</span><span class="token punctuation">]</span>HandlerFunc <span class="token comment">// Handler function registry</span>
+<span class="token punctuation">}</span></code></pre>
+<p>RadixTree is a radix tree for storing and matching routes</p>
+
+</section>
+
+		<section id="RadixTree.insert" class="doc-node">
+			<div class="title"><h2>fn (RadixTree) insert <a href="#RadixTree.insert">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> tree RadixTree<span class="token punctuation">)</span> <span class="token function">insert</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>insert adds a route to the radix tree</p>
+
+</section>
+
+		<section id="RadixTree.lookup" class="doc-node">
+			<div class="title"><h2>fn (RadixTree) lookup <a href="#RadixTree.lookup">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>tree <span class="token operator">&</span>RadixTree<span class="token punctuation">)</span> <span class="token function">lookup</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">)</span> RouteMatch</code></pre>
+<p>lookup searches for a route match in the tree</p>
+
+</section>
+
+		<section id="RouteInfo" class="doc-node">
+			<div class="title"><h2>struct RouteInfo <a href="#RouteInfo">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">RouteInfo</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	method  <span class="token builtin">string</span>       <span class="token comment">// HTTP method (GET, POST, etc.)</span>
+	path    <span class="token builtin">string</span>       <span class="token comment">// Route path pattern</span>
+	handler <span class="token operator">?</span>HandlerFunc <span class="token comment">// Route handler function (optional)</span>
+<span class="token punctuation">}</span></code></pre>
+<p>RouteInfo contains metadata about a registered route</p>
+
+</section>
+
+		<section id="RouteMatch" class="doc-node">
+			<div class="title"><h2>struct RouteMatch <a href="#RouteMatch">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">RouteMatch</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	handler_id <span class="token builtin">int</span>               <span class="token comment">// Index into handler registry</span>
+	params     <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token builtin">string</span> <span class="token comment">// Extracted route parameters</span>
+	matched    <span class="token builtin">bool</span>              <span class="token comment">// Whether a route was matched</span>
+<span class="token punctuation">}</span></code></pre>
+<p>RouteMatch represents the result of a route lookup</p>
+
+</section>
+
+		<section id="Router" class="doc-node">
+			<div class="title"><h2>struct Router <a href="#Router">#</a></h2></div>
+<div class="attributes"><div class="attribute">@[heap]</div></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">Router</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	trees              <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token operator">&</span>RadixTree    <span class="token comment">// One radix tree per HTTP method</span>
+	routes             <span class="token punctuation">[</span><span class="token punctuation">]</span>RouteInfo              <span class="token comment">// Metadata about registered routes</span>
+	middleware_structs <span class="token punctuation">[</span><span class="token punctuation">]</span>middleware<span class="token punctuation">.</span>IMiddleware <span class="token comment">// Struct-based middleware (v0.2.0+)</span>
+	renderer           <span class="token operator">&</span>templates<span class="token punctuation">.</span>Renderer <span class="token operator">=</span> <span class="token keyword">unsafe</span> <span class="token punctuation">{</span> <span class="token keyword">nil</span> <span class="token punctuation">}</span> <span class="token comment">// Template renderer (optional)</span>
+	db                 <span class="token operator">&</span>vareldb<span class="token punctuation">.</span>DB         <span class="token operator">=</span> <span class="token keyword">unsafe</span> <span class="token punctuation">{</span> <span class="token keyword">nil</span> <span class="token punctuation">}</span> <span class="token comment">// Database connection (single process)</span>
+	has_db             <span class="token builtin">bool</span> <span class="token comment">// Flag: database configured</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Router manages routing trees for different HTTP methods</p>
+
+</section>
+
+		<section id="Router.add_route" class="doc-node">
+			<div class="title"><h2>fn (Router) add_route <a href="#Router.add_route">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> r Router<span class="token punctuation">)</span> <span class="token function">add_route</span><span class="token punctuation">(</span>method <span class="token builtin">string</span><span class="token punctuation">,</span> path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>add_route registers a route for a specific HTTP method</p>
+
+</section>
+
+		<section id="Router.count_routes" class="doc-node">
+			<div class="title"><h2>fn (Router) count_routes <a href="#Router.count_routes">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>r <span class="token operator">&</span>Router<span class="token punctuation">)</span> <span class="token function">count_routes</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">int</span></code></pre>
+<p>count_routes returns the total number of registered routes</p>
+
+</section>
+
+		<section id="Router.delete" class="doc-node">
+			<div class="title"><h2>fn (Router) delete <a href="#Router.delete">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> r Router<span class="token punctuation">)</span> <span class="token function">delete</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>delete registers a DELETE route</p>
+
+</section>
+
+		<section id="Router.get" class="doc-node">
+			<div class="title"><h2>fn (Router) get <a href="#Router.get">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> r Router<span class="token punctuation">)</span> <span class="token function">get</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>get registers a GET route</p>
+
+</section>
+
+		<section id="Router.get_handler" class="doc-node">
+			<div class="title"><h2>fn (Router) get_handler <a href="#Router.get_handler">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>r <span class="token operator">&</span>Router<span class="token punctuation">)</span> <span class="token function">get_handler</span><span class="token punctuation">(</span>method <span class="token builtin">string</span><span class="token punctuation">,</span> handler_id <span class="token builtin">int</span><span class="token punctuation">)</span> <span class="token operator">?</span>HandlerFunc</code></pre>
+<p>get_handler retrieves a handler function by its ID for a specific method</p>
+
+</section>
+
+		<section id="Router.get_routes_for_method" class="doc-node">
+			<div class="title"><h2>fn (Router) get_routes_for_method <a href="#Router.get_routes_for_method">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>r <span class="token operator">&</span>Router<span class="token punctuation">)</span> <span class="token function">get_routes_for_method</span><span class="token punctuation">(</span>method <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>RouteInfo</code></pre>
+<p>get_routes_for_method returns all routes for a specific HTTP method</p>
+
+</section>
+
+		<section id="Router.group" class="doc-node">
+			<div class="title"><h2>fn (Router) group <a href="#Router.group">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> r Router<span class="token punctuation">)</span> <span class="token function">group</span><span class="token punctuation">(</span>prefix <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">&</span>RouterGroup</code></pre>
+<p>group creates a new route group with a path prefix</p>
+
+</section>
+
+		<section id="Router.head" class="doc-node">
+			<div class="title"><h2>fn (Router) head <a href="#Router.head">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> r Router<span class="token punctuation">)</span> <span class="token function">head</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>head registers a HEAD route</p>
+
+</section>
+
+		<section id="Router.match_route" class="doc-node">
+			<div class="title"><h2>fn (Router) match_route <a href="#Router.match_route">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>r <span class="token operator">&</span>Router<span class="token punctuation">)</span> <span class="token function">match_route</span><span class="token punctuation">(</span>method <span class="token builtin">string</span><span class="token punctuation">,</span> path <span class="token builtin">string</span><span class="token punctuation">)</span> RouteMatch</code></pre>
+<p>match_route finds a matching route for the given method and path</p>
+
+</section>
+
+		<section id="Router.options" class="doc-node">
+			<div class="title"><h2>fn (Router) options <a href="#Router.options">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> r Router<span class="token punctuation">)</span> <span class="token function">options</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>options registers an OPTIONS route</p>
+
+</section>
+
+		<section id="Router.patch" class="doc-node">
+			<div class="title"><h2>fn (Router) patch <a href="#Router.patch">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> r Router<span class="token punctuation">)</span> <span class="token function">patch</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>patch registers a PATCH route</p>
+
+</section>
+
+		<section id="Router.post" class="doc-node">
+			<div class="title"><h2>fn (Router) post <a href="#Router.post">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> r Router<span class="token punctuation">)</span> <span class="token function">post</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>post registers a POST route</p>
+
+</section>
+
+		<section id="Router.put" class="doc-node">
+			<div class="title"><h2>fn (Router) put <a href="#Router.put">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> r Router<span class="token punctuation">)</span> <span class="token function">put</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>put registers a PUT route</p>
+
+</section>
+
+		<section id="Router.use_middleware" class="doc-node">
+			<div class="title"><h2>fn (Router) use_middleware <a href="#Router.use_middleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> r Router<span class="token punctuation">)</span> <span class="token function">use_middleware</span><span class="token punctuation">(</span>mw middleware<span class="token punctuation">.</span>IMiddleware<span class="token punctuation">)</span></code></pre>
+<p>use_middleware adds struct-based middleware to the router (v0.2.0+) This is the new preferred way to register middleware</p>
+
+</section>
+
+		<section id="RouterGroup" class="doc-node">
+			<div class="title"><h2>struct RouterGroup <a href="#RouterGroup">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">RouterGroup</span> <span class="token punctuation">{</span>
+<span class="token keyword">mut</span><span class="token punctuation">:</span>
+	router             <span class="token operator">&</span>Router
+	prefix             <span class="token builtin">string</span>
+	middleware_structs <span class="token punctuation">[</span><span class="token punctuation">]</span>middleware<span class="token punctuation">.</span>IMiddleware <span class="token comment">// Struct-based middleware (v0.2.0+)</span>
+<span class="token punctuation">}</span></code></pre>
+<p>RouterGroup represents a group of routes with a common prefix and middleware</p>
+
+</section>
+
+		<section id="RouterGroup.use_middleware" class="doc-node">
+			<div class="title"><h2>fn (RouterGroup) use_middleware <a href="#RouterGroup.use_middleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> group RouterGroup<span class="token punctuation">)</span> <span class="token function">use_middleware</span><span class="token punctuation">(</span>mw middleware<span class="token punctuation">.</span>IMiddleware<span class="token punctuation">)</span></code></pre>
+<p>use_middleware adds struct-based middleware to this group (v0.2.0+) This is the new preferred way to register middleware</p>
+
+</section>
+
+		<section id="RouterGroup.get" class="doc-node">
+			<div class="title"><h2>fn (RouterGroup) get <a href="#RouterGroup.get">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> group RouterGroup<span class="token punctuation">)</span> <span class="token function">get</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>get registers a GET route in this group</p>
+
+</section>
+
+		<section id="RouterGroup.post" class="doc-node">
+			<div class="title"><h2>fn (RouterGroup) post <a href="#RouterGroup.post">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> group RouterGroup<span class="token punctuation">)</span> <span class="token function">post</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>post registers a POST route in this group</p>
+
+</section>
+
+		<section id="RouterGroup.put" class="doc-node">
+			<div class="title"><h2>fn (RouterGroup) put <a href="#RouterGroup.put">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> group RouterGroup<span class="token punctuation">)</span> <span class="token function">put</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>put registers a PUT route in this group</p>
+
+</section>
+
+		<section id="RouterGroup.delete" class="doc-node">
+			<div class="title"><h2>fn (RouterGroup) delete <a href="#RouterGroup.delete">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> group RouterGroup<span class="token punctuation">)</span> <span class="token function">delete</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>delete registers a DELETE route in this group</p>
+
+</section>
+
+		<section id="RouterGroup.patch" class="doc-node">
+			<div class="title"><h2>fn (RouterGroup) patch <a href="#RouterGroup.patch">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> group RouterGroup<span class="token punctuation">)</span> <span class="token function">patch</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>patch registers a PATCH route in this group</p>
+
+</section>
+
+		<section id="RouterGroup.head" class="doc-node">
+			<div class="title"><h2>fn (RouterGroup) head <a href="#RouterGroup.head">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> group RouterGroup<span class="token punctuation">)</span> <span class="token function">head</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>head registers a HEAD route in this group</p>
+
+</section>
+
+		<section id="RouterGroup.options" class="doc-node">
+			<div class="title"><h2>fn (RouterGroup) options <a href="#RouterGroup.options">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> group RouterGroup<span class="token punctuation">)</span> <span class="token function">options</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>options registers an OPTIONS route in this group</p>
+
+</section>
+
+		<section id="RouterGroup.subgroup" class="doc-node">
+			<div class="title"><h2>fn (RouterGroup) subgroup <a href="#RouterGroup.subgroup">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> group RouterGroup<span class="token punctuation">)</span> <span class="token function">subgroup</span><span class="token punctuation">(</span>prefix <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">&</span>RouterGroup</code></pre>
+<p>subgroup creates a nested group with combined prefixes and middleware</p>
+
+</section>
+
+
+						<div class="footer">Powered by vdoc. Generated on: 4 Nov 2025 10:24:13</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+		<script src="doc.js"></script>
+		<script async src="search_index.js"></script>
+	</body>
+</html>

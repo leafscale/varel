@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="x-ua-compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>middleware | vdoc</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+		<link rel="manifest" href="site.webmanifest" />
+		<link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+		<meta name="msapplication-TileColor" content="#da532c" />
+		<meta name="theme-color" content="#ffffff" />
+		<link rel="stylesheet" href="doc.css" />
+		<link rel="stylesheet" href="normalize.css" />
+		<script src="dark-mode.js"></script>
+	</head>
+
+	<body>
+		<div><a id="skip-to-content-link" href="#main-content">Skip to content</a></div>
+		<div id="page">
+			<header class="doc-nav hidden">
+				<div class="heading-container">
+					<div class="heading">
+						<div class="info">
+							<div class="module">middleware</div>
+							<div class="toggle-version-container">
+								<span> f001561</span>
+								<div
+									id="dark-mode-toggle"
+									role="switch"
+									aria-checked="false"
+									aria-label="Toggle dark mode"
+								>
+									<svg xmlns="http://www.w3.org/2000/svg" class="light-icon" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dark-icon" enable-background="new 0 0 24 24" height="24" viewBox="0 0 24 24" width="24"><g><rect fill="none" height="24" width="24"/></g><g><g><g><path d="M11.1,12.08C8.77,7.57,10.6,3.6,11.63,2.01C6.27,2.2,1.98,6.59,1.98,12c0,0.14,0.02,0.28,0.02,0.42 C2.62,12.15,3.29,12,4,12c1.66,0,3.18,0.83,4.1,2.15C9.77,14.63,11,16.17,11,18c0,1.52-0.87,2.83-2.12,3.51 c0.98,0.32,2.03,0.5,3.11,0.5c3.5,0,6.58-1.8,8.37-4.52C18,17.72,13.38,16.52,11.1,12.08z"/></g><path d="M7,16l-0.18,0C6.4,14.84,5.3,14,4,14c-1.66,0-3,1.34-3,3s1.34,3,3,3c0.62,0,2.49,0,3,0c1.1,0,2-0.9,2-2 C9,16.9,8.1,16,7,16z"/></g></g></svg>
+
+								</div>
+							</div>
+							<svg xmlns="http://www.w3.org/2000/svg" id="toggle-menu" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+
+						</div>
+						<div id="search">
+							<input type="text" placeholder="Search... (beta)" autocomplete="off" />
+						</div>
+					</div>
+				</div>
+				<nav class="search hidden"></nav>
+				<nav class="content hidden">
+					<ul>
+						<li class="open"><a href="#readme_middleware">README</a></li>
+<li class="open"><a href="#Constants">Constants</a></li>
+<li class="open"><a href="#build_from_interfaces">fn build_from_interfaces</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#csrf_field_html">fn csrf_field_html</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#csrf_meta_html">fn csrf_meta_html</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_auth">fn new_auth</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_auth_with_urls">fn new_auth_with_urls</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_compression_middleware">fn new_compression_middleware</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_cors_middleware">fn new_cors_middleware</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_csrf_middleware">fn new_csrf_middleware</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_health_middleware">fn new_health_middleware</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_logger_middleware">fn new_logger_middleware</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_method_override_middleware">fn new_method_override_middleware</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_rate_limit_middleware">fn new_rate_limit_middleware</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_recovery_middleware">fn new_recovery_middleware</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_request_id_middleware">fn new_request_id_middleware</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_session_middleware">fn new_session_middleware</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#session_middleware">fn session_middleware</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#IMiddleware">interface IMiddleware</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#RateLimiter.cleanup_old_buckets">type RateLimiter</a>        <ul>
+<li><a href="#RateLimiter.cleanup_old_buckets">fn cleanup_old_buckets</a></li>
+</ul>
+</li>
+<li class="open"><a href="#AuthMiddleware">struct AuthMiddleware</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#CORSConfig">struct CORSConfig</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#CORSMiddleware">struct CORSMiddleware</a>        <ul>
+<li><a href="#CORSMiddleware.handle">fn handle</a></li>
+</ul>
+</li>
+<li class="open"><a href="#CSRFConfig">struct CSRFConfig</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#CSRFMiddleware">struct CSRFMiddleware</a>        <ul>
+<li><a href="#CSRFMiddleware.handle">fn handle</a></li>
+</ul>
+</li>
+<li class="open"><a href="#CompressionConfig">struct CompressionConfig</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#CompressionMiddleware">struct CompressionMiddleware</a>        <ul>
+<li><a href="#CompressionMiddleware.handle">fn handle</a></li>
+</ul>
+</li>
+<li class="open"><a href="#DoubleSubmitConfig">struct DoubleSubmitConfig</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#HealthCheckConfig">struct HealthCheckConfig</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#HealthMiddleware">struct HealthMiddleware</a>        <ul>
+<li><a href="#HealthMiddleware.handle">fn handle</a></li>
+</ul>
+</li>
+<li class="open"><a href="#LoggerConfig">struct LoggerConfig</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#LoggerMiddleware">struct LoggerMiddleware</a>        <ul>
+<li><a href="#LoggerMiddleware.handle">fn handle</a></li>
+</ul>
+</li>
+<li class="open"><a href="#MethodOverrideConfig">struct MethodOverrideConfig</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#MethodOverrideMiddleware">struct MethodOverrideMiddleware</a>        <ul>
+<li><a href="#MethodOverrideMiddleware.handle">fn handle</a></li>
+</ul>
+</li>
+<li class="open"><a href="#RateLimitConfig">struct RateLimitConfig</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#RateLimitMiddleware">struct RateLimitMiddleware</a>        <ul>
+<li><a href="#RateLimitMiddleware.handle">fn handle</a></li>
+<li><a href="#RateLimitMiddleware.cleanup_old_buckets">fn cleanup_old_buckets</a></li>
+</ul>
+</li>
+<li class="open"><a href="#RecoveryConfig">struct RecoveryConfig</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#RecoveryMiddleware">struct RecoveryMiddleware</a>        <ul>
+<li><a href="#RecoveryMiddleware.handle">fn handle</a></li>
+</ul>
+</li>
+<li class="open"><a href="#RequestIDConfig">struct RequestIDConfig</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#RequestIDMiddleware">struct RequestIDMiddleware</a>        <ul>
+<li><a href="#RequestIDMiddleware.handle">fn handle</a></li>
+</ul>
+</li>
+<li class="open"><a href="#SessionMiddleware">struct SessionMiddleware</a>        <ul>
+<li><a href="#SessionMiddleware.handle">fn handle</a></li>
+</ul>
+</li>
+
+					</ul>
+				</nav>
+			</header>
+			<div class="doc-scrollview" tabindex="-1" id="main-content">
+				<div class="doc-container">
+					<div class="doc-content">
+								<section id="readme_middleware" class="doc-node">
+			<div class="title"><h1> middleware <a href="#readme_middleware">#</a></h1></div>
+
+
+</section>
+
+		<section id="Constants" class="doc-node const">
+			<div class="title"><h2>Constants <a href="#Constants">#</a></h2></div>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> request_id_header <span class="token operator">=</span> <span class="token string">'X-Request-ID'</span></code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> request_id_key <span class="token operator">=</span> <span class="token string">'request_id'</span></code></pre>
+
+
+</section>
+
+		<section id="build_from_interfaces" class="doc-node">
+			<div class="title"><h2>fn build_from_interfaces <a href="#build_from_interfaces">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">build_from_interfaces</span><span class="token punctuation">(</span>middlewares <span class="token punctuation">[</span><span class="token punctuation">]</span>IMiddleware<span class="token punctuation">,</span> handler http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> http<span class="token punctuation">.</span>HandlerFunc</code></pre>
+<p>build_from_interfaces wraps a handler with struct-based middleware chain Middleware is applied in order so first middleware executes first CRITICAL FIX (v0.2.1): Execute middleware chain at RUNTIME to avoid closure capture bugs</p>
+
+</section>
+
+		<section id="csrf_field_html" class="doc-node">
+			<div class="title"><h2>fn csrf_field_html <a href="#csrf_field_html">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">csrf_field_html</span><span class="token punctuation">(</span>token <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>Template helper for CSRF token in forms</p>
+
+</section>
+
+		<section id="csrf_meta_html" class="doc-node">
+			<div class="title"><h2>fn csrf_meta_html <a href="#csrf_meta_html">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">csrf_meta_html</span><span class="token punctuation">(</span>token <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>Template helper for CSRF meta tag</p>
+
+</section>
+
+		<section id="new_auth" class="doc-node">
+			<div class="title"><h2>fn new_auth <a href="#new_auth">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_auth</span><span class="token punctuation">(</span>database <span class="token operator">&</span>vareldb<span class="token punctuation">.</span>DB<span class="token punctuation">)</span> AuthMiddleware</code></pre>
+<p>new_auth creates authentication middleware</p>
+
+</section>
+
+		<section id="new_auth_with_urls" class="doc-node">
+			<div class="title"><h2>fn new_auth_with_urls <a href="#new_auth_with_urls">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_auth_with_urls</span><span class="token punctuation">(</span>database <span class="token operator">&</span>vareldb<span class="token punctuation">.</span>DB<span class="token punctuation">,</span> login_url <span class="token builtin">string</span><span class="token punctuation">,</span> redirect_url <span class="token builtin">string</span><span class="token punctuation">)</span> AuthMiddleware</code></pre>
+<p>new_auth_with_urls creates authentication middleware with custom URLs</p>
+
+</section>
+
+		<section id="new_compression_middleware" class="doc-node">
+			<div class="title"><h2>fn new_compression_middleware <a href="#new_compression_middleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_compression_middleware</span><span class="token punctuation">(</span>config CompressionConfig<span class="token punctuation">)</span> <span class="token operator">&</span>CompressionMiddleware</code></pre>
+<p>new_compression_middleware creates a new compression middleware</p>
+
+</section>
+
+		<section id="new_cors_middleware" class="doc-node">
+			<div class="title"><h2>fn new_cors_middleware <a href="#new_cors_middleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_cors_middleware</span><span class="token punctuation">(</span>config CORSConfig<span class="token punctuation">)</span> <span class="token operator">&</span>CORSMiddleware</code></pre>
+<p>new_cors_middleware creates a new CORS middleware</p>
+
+</section>
+
+		<section id="new_csrf_middleware" class="doc-node">
+			<div class="title"><h2>fn new_csrf_middleware <a href="#new_csrf_middleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_csrf_middleware</span><span class="token punctuation">(</span>config CSRFConfig<span class="token punctuation">)</span> <span class="token operator">&</span>CSRFMiddleware</code></pre>
+<p>new_csrf_middleware creates a new CSRF protection middleware</p>
+
+</section>
+
+		<section id="new_health_middleware" class="doc-node">
+			<div class="title"><h2>fn new_health_middleware <a href="#new_health_middleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_health_middleware</span><span class="token punctuation">(</span>config HealthCheckConfig<span class="token punctuation">)</span> <span class="token operator">&</span>HealthMiddleware</code></pre>
+<p>new_health_middleware creates a new health check middleware</p>
+
+</section>
+
+		<section id="new_logger_middleware" class="doc-node">
+			<div class="title"><h2>fn new_logger_middleware <a href="#new_logger_middleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_logger_middleware</span><span class="token punctuation">(</span>config LoggerConfig<span class="token punctuation">)</span> <span class="token operator">&</span>LoggerMiddleware</code></pre>
+<p>new_logger_middleware creates a new logging middleware</p>
+
+</section>
+
+		<section id="new_method_override_middleware" class="doc-node">
+			<div class="title"><h2>fn new_method_override_middleware <a href="#new_method_override_middleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_method_override_middleware</span><span class="token punctuation">(</span>config MethodOverrideConfig<span class="token punctuation">)</span> <span class="token operator">&</span>MethodOverrideMiddleware</code></pre>
+<p>new_method_override_middleware creates a new method override middleware</p>
+
+</section>
+
+		<section id="new_rate_limit_middleware" class="doc-node">
+			<div class="title"><h2>fn new_rate_limit_middleware <a href="#new_rate_limit_middleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_rate_limit_middleware</span><span class="token punctuation">(</span>config RateLimitConfig<span class="token punctuation">)</span> <span class="token operator">&</span>RateLimitMiddleware</code></pre>
+<p>new_rate_limit_middleware creates a new rate limit middleware</p>
+
+</section>
+
+		<section id="new_recovery_middleware" class="doc-node">
+			<div class="title"><h2>fn new_recovery_middleware <a href="#new_recovery_middleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_recovery_middleware</span><span class="token punctuation">(</span>config RecoveryConfig<span class="token punctuation">)</span> <span class="token operator">&</span>RecoveryMiddleware</code></pre>
+<p>new_recovery_middleware creates a new recovery middleware</p>
+
+</section>
+
+		<section id="new_request_id_middleware" class="doc-node">
+			<div class="title"><h2>fn new_request_id_middleware <a href="#new_request_id_middleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_request_id_middleware</span><span class="token punctuation">(</span>config RequestIDConfig<span class="token punctuation">)</span> <span class="token operator">&</span>RequestIDMiddleware</code></pre>
+<p>new_request_id_middleware creates a new request ID middleware</p>
+
+</section>
+
+		<section id="new_session_middleware" class="doc-node">
+			<div class="title"><h2>fn new_session_middleware <a href="#new_session_middleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_session_middleware</span><span class="token punctuation">(</span>config session<span class="token punctuation">.</span>Config<span class="token punctuation">,</span> <span class="token keyword">mut</span> db database<span class="token punctuation">.</span>DB<span class="token punctuation">)</span> <span class="token operator">!</span><span class="token operator">&</span>SessionMiddleware</code></pre>
+<p>new_session_middleware creates PostgreSQL-backed session middleware (v0.3.0) This is called ONCE during server initialization</p>
+
+</section>
+
+		<section id="session_middleware" class="doc-node">
+			<div class="title"><h2>fn session_middleware <a href="#session_middleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">session_middleware</span><span class="token punctuation">(</span>config session<span class="token punctuation">.</span>Config<span class="token punctuation">,</span> <span class="token keyword">mut</span> db database<span class="token punctuation">.</span>DB<span class="token punctuation">)</span> <span class="token operator">!</span><span class="token operator">&</span>SessionMiddleware</code></pre>
+<p>session_middleware is a convenience wrapper for new_session_middleware Provides consistent API with other middleware constructors</p>
+
+</section>
+
+		<section id="IMiddleware" class="doc-node">
+			<div class="title"><h2>interface IMiddleware <a href="#IMiddleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">interface</span> <span class="token symbol">IMiddleware</span> <span class="token punctuation">{</span>
+<span class="token keyword">mut</span><span class="token punctuation">:</span>
+	<span class="token comment">// handle processes the request through this middleware</span>
+	<span class="token comment">// Returns the response from either this middleware or the next handler</span>
+	<span class="token function">handle</span><span class="token punctuation">(</span><span class="token keyword">mut</span> ctx http<span class="token punctuation">.</span>Context<span class="token punctuation">,</span> next http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> http<span class="token punctuation">.</span>Response
+<span class="token punctuation">}</span></code></pre>
+<p>IMiddleware is the interface all struct-based middleware must implement (v0.2.0+) This replaces the closure-based Middleware type to eliminate concurrent map cloning issues</p>
+<p>Note: Methods use <code>mut</code> receiver to allow middleware to maintain internal mutable state (e.g., session stores with crypto state, rate limiters with counters)</p>
+
+</section>
+
+		<section id="RateLimiter.cleanup_old_buckets" class="doc-node">
+			<div class="title"><h2>fn (RateLimiter) cleanup_old_buckets <a href="#RateLimiter.cleanup_old_buckets">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> limiter RateLimiter<span class="token punctuation">)</span> <span class="token function">cleanup_old_buckets</span><span class="token punctuation">(</span>max_idle time<span class="token punctuation">.</span>Duration<span class="token punctuation">)</span></code></pre>
+<p>cleanup_old_buckets removes inactive buckets (call periodically)</p>
+
+</section>
+
+		<section id="AuthMiddleware" class="doc-node">
+			<div class="title"><h2>struct AuthMiddleware <a href="#AuthMiddleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">AuthMiddleware</span> <span class="token punctuation">{</span>
+	db           <span class="token operator">&</span>vareldb<span class="token punctuation">.</span>DB
+	login_url    <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'/login'</span>
+	redirect_url <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'/dashboard'</span>
+<span class="token punctuation">}</span></code></pre>
+<p>AuthMiddleware configuration</p>
+
+</section>
+
+		<section id="CORSConfig" class="doc-node">
+			<div class="title"><h2>struct CORSConfig <a href="#CORSConfig">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">CORSConfig</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	allowed_origins   <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'*'</span><span class="token punctuation">]</span>
+	allowed_methods   <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'GET'</span><span class="token punctuation">,</span> <span class="token string">'POST'</span><span class="token punctuation">,</span> <span class="token string">'PUT'</span><span class="token punctuation">,</span> <span class="token string">'DELETE'</span><span class="token punctuation">,</span> <span class="token string">'OPTIONS'</span><span class="token punctuation">,</span> <span class="token string">'PATCH'</span><span class="token punctuation">]</span>
+	allowed_headers   <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'*'</span><span class="token punctuation">]</span>
+	exposed_headers   <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span>
+	max_age           <span class="token builtin">int</span> <span class="token operator">=</span> <span class="token number">3600</span>
+	allow_credentials <span class="token builtin">bool</span>
+<span class="token punctuation">}</span></code></pre>
+
+
+</section>
+
+		<section id="CORSMiddleware" class="doc-node">
+			<div class="title"><h2>struct CORSMiddleware <a href="#CORSMiddleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">CORSMiddleware</span> <span class="token punctuation">{</span>
+	config CORSConfig
+<span class="token punctuation">}</span></code></pre>
+<p>CORSMiddleware handles Cross-Origin Resource Sharing headers Stateless middleware (no mutable state), but follows struct pattern for consistency</p>
+
+</section>
+
+		<section id="CORSMiddleware.handle" class="doc-node">
+			<div class="title"><h2>fn (CORSMiddleware) handle <a href="#CORSMiddleware.handle">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> mw CORSMiddleware<span class="token punctuation">)</span> <span class="token function">handle</span><span class="token punctuation">(</span><span class="token keyword">mut</span> ctx http<span class="token punctuation">.</span>Context<span class="token punctuation">,</span> next http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> http<span class="token punctuation">.</span>Response</code></pre>
+<p>handle implements IMiddleware.handle - adds CORS headers</p>
+
+</section>
+
+		<section id="CSRFConfig" class="doc-node">
+			<div class="title"><h2>struct CSRFConfig <a href="#CSRFConfig">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">CSRFConfig</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	secret           <span class="token builtin">string</span> <span class="token comment">// Secret key for token generation (required)</span>
+	cookie_name      <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'_csrf'</span>
+	form_field_name  <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'_csrf_token'</span>
+	header_name      <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'X-CSRF-Token'</span>
+	cookie_path      <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'/'</span>
+	cookie_domain    <span class="token builtin">string</span>
+	cookie_max_age   <span class="token builtin">int</span>      <span class="token operator">=</span> <span class="token number">86400</span> <span class="token comment">// 24 hours</span>
+	cookie_secure    <span class="token builtin">bool</span>     <span class="token operator">=</span> <span class="token boolean">true</span>  <span class="token comment">// Require HTTPS</span>
+	cookie_http_only <span class="token builtin">bool</span>     <span class="token operator">=</span> <span class="token boolean">true</span>
+	cookie_same_site <span class="token builtin">string</span>   <span class="token operator">=</span> <span class="token string">'Strict'</span> <span class="token comment">// 'Strict', 'Lax', or 'None'</span>
+	safe_methods     <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'GET'</span><span class="token punctuation">,</span> <span class="token string">'HEAD'</span><span class="token punctuation">,</span> <span class="token string">'OPTIONS'</span><span class="token punctuation">,</span> <span class="token string">'TRACE'</span><span class="token punctuation">]</span>
+	error_message    <span class="token builtin">string</span>   <span class="token operator">=</span> <span class="token string">'CSRF token validation failed'</span>
+<span class="token punctuation">}</span></code></pre>
+<p>CSRFConfig configures CSRF protection</p>
+
+</section>
+
+		<section id="CSRFMiddleware" class="doc-node">
+			<div class="title"><h2>struct CSRFMiddleware <a href="#CSRFMiddleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">CSRFMiddleware</span> <span class="token punctuation">{</span>
+	config CSRFConfig
+<span class="token punctuation">}</span></code></pre>
+<p>CSRFMiddleware handles CSRF (Cross-Site Request Forgery) protection Stateless middleware (no mutable state), but follows struct pattern for consistency</p>
+
+</section>
+
+		<section id="CSRFMiddleware.handle" class="doc-node">
+			<div class="title"><h2>fn (CSRFMiddleware) handle <a href="#CSRFMiddleware.handle">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> mw CSRFMiddleware<span class="token punctuation">)</span> <span class="token function">handle</span><span class="token punctuation">(</span><span class="token keyword">mut</span> ctx http<span class="token punctuation">.</span>Context<span class="token punctuation">,</span> next http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> http<span class="token punctuation">.</span>Response</code></pre>
+<p>handle implements IMiddleware.handle - protects against CSRF attacks</p>
+
+</section>
+
+		<section id="CompressionConfig" class="doc-node">
+			<div class="title"><h2>struct CompressionConfig <a href="#CompressionConfig">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">CompressionConfig</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	level              <span class="token builtin">int</span>      <span class="token operator">=</span> <span class="token number">6</span>    <span class="token comment">// Compression level 1-9 (6 = default balance)</span>
+	min_size           <span class="token builtin">int</span>      <span class="token operator">=</span> <span class="token number">1024</span> <span class="token comment">// Only compress responses >= 1KB</span>
+	compressible_types <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span> <span class="token operator">=</span> <span class="token punctuation">[</span>
+	<span class="token string">'text/html'</span><span class="token punctuation">,</span>
+	<span class="token string">'text/css'</span><span class="token punctuation">,</span>
+	<span class="token string">'text/plain'</span><span class="token punctuation">,</span>
+	<span class="token string">'text/javascript'</span><span class="token punctuation">,</span>
+	<span class="token string">'application/javascript'</span><span class="token punctuation">,</span>
+	<span class="token string">'application/json'</span><span class="token punctuation">,</span>
+	<span class="token string">'application/xml'</span><span class="token punctuation">,</span>
+	<span class="token string">'text/xml'</span><span class="token punctuation">,</span>
+	<span class="token string">'application/x-javascript'</span><span class="token punctuation">,</span>
+<span class="token punctuation">]</span>
+	exclude_paths      <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span> <span class="token comment">// Paths to skip compression</span>
+<span class="token punctuation">}</span></code></pre>
+<p>CompressionConfig configures response compression</p>
+
+</section>
+
+		<section id="CompressionMiddleware" class="doc-node">
+			<div class="title"><h2>struct CompressionMiddleware <a href="#CompressionMiddleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">CompressionMiddleware</span> <span class="token punctuation">{</span>
+	config CompressionConfig
+<span class="token punctuation">}</span></code></pre>
+<p>CompressionMiddleware handles response compression (gzip) Stateless middleware (no mutable state), but follows struct pattern for consistency</p>
+
+</section>
+
+		<section id="CompressionMiddleware.handle" class="doc-node">
+			<div class="title"><h2>fn (CompressionMiddleware) handle <a href="#CompressionMiddleware.handle">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> mw CompressionMiddleware<span class="token punctuation">)</span> <span class="token function">handle</span><span class="token punctuation">(</span><span class="token keyword">mut</span> ctx http<span class="token punctuation">.</span>Context<span class="token punctuation">,</span> next http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> http<span class="token punctuation">.</span>Response</code></pre>
+<p>handle implements IMiddleware.handle - compresses HTTP responses</p>
+
+</section>
+
+		<section id="DoubleSubmitConfig" class="doc-node">
+			<div class="title"><h2>struct DoubleSubmitConfig <a href="#DoubleSubmitConfig">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">DoubleSubmitConfig</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	cookie_name     <span class="token builtin">string</span>   <span class="token operator">=</span> <span class="token string">'_csrf'</span>
+	header_name     <span class="token builtin">string</span>   <span class="token operator">=</span> <span class="token string">'X-CSRF-Token'</span>
+	form_field_name <span class="token builtin">string</span>   <span class="token operator">=</span> <span class="token string">'_csrf_token'</span>
+	cookie_path     <span class="token builtin">string</span>   <span class="token operator">=</span> <span class="token string">'/'</span>
+	cookie_max_age  <span class="token builtin">int</span>      <span class="token operator">=</span> <span class="token number">86400</span>
+	safe_methods    <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'GET'</span><span class="token punctuation">,</span> <span class="token string">'HEAD'</span><span class="token punctuation">,</span> <span class="token string">'OPTIONS'</span><span class="token punctuation">,</span> <span class="token string">'TRACE'</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Double Submit Cookie pattern (alternative to signed tokens)</p>
+
+</section>
+
+		<section id="HealthCheckConfig" class="doc-node">
+			<div class="title"><h2>struct HealthCheckConfig <a href="#HealthCheckConfig">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">HealthCheckConfig</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	health_path <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'/health'</span> <span class="token comment">// Liveness probe path</span>
+	ready_path  <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'/ready'</span>  <span class="token comment">// Readiness probe path</span>
+	<span class="token comment">// Custom readiness check function (return true if ready)</span>
+	readiness_check <span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">bool</span> <span class="token operator">=</span> default_readiness_check
+<span class="token punctuation">}</span></code></pre>
+<p>HealthCheckConfig configures health check behavior</p>
+
+</section>
+
+		<section id="HealthMiddleware" class="doc-node">
+			<div class="title"><h2>struct HealthMiddleware <a href="#HealthMiddleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">HealthMiddleware</span> <span class="token punctuation">{</span>
+	config HealthCheckConfig
+<span class="token punctuation">}</span></code></pre>
+<p>HealthMiddleware handles health check endpoints for monitoring Stateless middleware (no mutable state), but follows struct pattern for consistency</p>
+
+</section>
+
+		<section id="HealthMiddleware.handle" class="doc-node">
+			<div class="title"><h2>fn (HealthMiddleware) handle <a href="#HealthMiddleware.handle">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> mw HealthMiddleware<span class="token punctuation">)</span> <span class="token function">handle</span><span class="token punctuation">(</span><span class="token keyword">mut</span> ctx http<span class="token punctuation">.</span>Context<span class="token punctuation">,</span> next http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> http<span class="token punctuation">.</span>Response</code></pre>
+<p>handle implements IMiddleware.handle - handles /health and /ready endpoints</p>
+
+</section>
+
+		<section id="LoggerConfig" class="doc-node">
+			<div class="title"><h2>struct LoggerConfig <a href="#LoggerConfig">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">LoggerConfig</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	format      <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'combined'</span> <span class="token comment">// 'combined', 'common', 'dev'</span>
+	skip_paths  <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span> <span class="token comment">// Paths to skip logging</span>
+	time_format <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'2006-01-02 15:04:05'</span>
+<span class="token punctuation">}</span></code></pre>
+
+
+</section>
+
+		<section id="LoggerMiddleware" class="doc-node">
+			<div class="title"><h2>struct LoggerMiddleware <a href="#LoggerMiddleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">LoggerMiddleware</span> <span class="token punctuation">{</span>
+	config LoggerConfig
+<span class="token punctuation">}</span></code></pre>
+<p>LoggerMiddleware handles HTTP request logging Stateless middleware (no mutable state), but follows struct pattern for consistency</p>
+
+</section>
+
+		<section id="LoggerMiddleware.handle" class="doc-node">
+			<div class="title"><h2>fn (LoggerMiddleware) handle <a href="#LoggerMiddleware.handle">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> mw LoggerMiddleware<span class="token punctuation">)</span> <span class="token function">handle</span><span class="token punctuation">(</span><span class="token keyword">mut</span> ctx http<span class="token punctuation">.</span>Context<span class="token punctuation">,</span> next http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> http<span class="token punctuation">.</span>Response</code></pre>
+<p>handle implements IMiddleware.handle - logs each request</p>
+
+</section>
+
+		<section id="MethodOverrideConfig" class="doc-node">
+			<div class="title"><h2>struct MethodOverrideConfig <a href="#MethodOverrideConfig">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">MethodOverrideConfig</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	<span class="token comment">// List of HTTP methods allowed for override (default: PUT, PATCH, DELETE)</span>
+	allowed_methods <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'PUT'</span><span class="token punctuation">,</span> <span class="token string">'PATCH'</span><span class="token punctuation">,</span> <span class="token string">'DELETE'</span><span class="token punctuation">]</span>
+
+	<span class="token comment">// Form parameter name to check (default: _method)</span>
+	param_name <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'_method'</span>
+
+	<span class="token comment">// HTTP header name to check (default: X-HTTP-Method-Override)</span>
+	header_name <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'X-HTTP-Method-Override'</span>
+<span class="token punctuation">}</span></code></pre>
+<p>MethodOverrideConfig configures the method override middleware</p>
+
+</section>
+
+		<section id="MethodOverrideMiddleware" class="doc-node">
+			<div class="title"><h2>struct MethodOverrideMiddleware <a href="#MethodOverrideMiddleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">MethodOverrideMiddleware</span> <span class="token punctuation">{</span>
+	config MethodOverrideConfig
+<span class="token punctuation">}</span></code></pre>
+<p>MethodOverrideMiddleware allows HTML forms to simulate PUT, PATCH, DELETE Stateless middleware (no mutable state), but follows struct pattern for consistency</p>
+
+</section>
+
+		<section id="MethodOverrideMiddleware.handle" class="doc-node">
+			<div class="title"><h2>fn (MethodOverrideMiddleware) handle <a href="#MethodOverrideMiddleware.handle">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> mw MethodOverrideMiddleware<span class="token punctuation">)</span> <span class="token function">handle</span><span class="token punctuation">(</span><span class="token keyword">mut</span> ctx http<span class="token punctuation">.</span>Context<span class="token punctuation">,</span> next http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> http<span class="token punctuation">.</span>Response</code></pre>
+<p>handle implements IMiddleware.handle - overrides HTTP method for HTML forms</p>
+
+</section>
+
+		<section id="RateLimitConfig" class="doc-node">
+			<div class="title"><h2>struct RateLimitConfig <a href="#RateLimitConfig">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">RateLimitConfig</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	requests_per_window <span class="token builtin">int</span>                          <span class="token operator">=</span> <span class="token number">100</span>              <span class="token comment">// Number of requests allowed</span>
+	window_duration     time<span class="token punctuation">.</span>Duration                <span class="token operator">=</span> time<span class="token punctuation">.</span>minute      <span class="token comment">// Time window</span>
+	key_func            <span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> http<span class="token punctuation">.</span>Context<span class="token punctuation">)</span> <span class="token builtin">string</span> <span class="token operator">=</span> default_key_func <span class="token comment">// Function to extract rate limit key</span>
+	skip_successful     <span class="token builtin">bool</span> <span class="token comment">// Only count failed requests</span>
+	message             <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'Rate limit exceeded. Please try again later.'</span>
+<span class="token punctuation">}</span></code></pre>
+<p>RateLimitConfig configures rate limiting behavior</p>
+
+</section>
+
+		<section id="RateLimitMiddleware" class="doc-node">
+			<div class="title"><h2>struct RateLimitMiddleware <a href="#RateLimitMiddleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">RateLimitMiddleware</span> <span class="token punctuation">{</span>
+<span class="token keyword">mut</span><span class="token punctuation">:</span>
+	limiter RateLimiter
+<span class="token punctuation">}</span></code></pre>
+<p>RateLimitMiddleware handles request rate limiting using token bucket algorithm STATEFUL middleware - maintains mutable buckets map across requests</p>
+
+</section>
+
+		<section id="RateLimitMiddleware.handle" class="doc-node">
+			<div class="title"><h2>fn (RateLimitMiddleware) handle <a href="#RateLimitMiddleware.handle">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> mw RateLimitMiddleware<span class="token punctuation">)</span> <span class="token function">handle</span><span class="token punctuation">(</span><span class="token keyword">mut</span> ctx http<span class="token punctuation">.</span>Context<span class="token punctuation">,</span> next http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> http<span class="token punctuation">.</span>Response</code></pre>
+<p>handle implements IMiddleware.handle - rate limits requests by key</p>
+
+</section>
+
+		<section id="RateLimitMiddleware.cleanup_old_buckets" class="doc-node">
+			<div class="title"><h2>fn (RateLimitMiddleware) cleanup_old_buckets <a href="#RateLimitMiddleware.cleanup_old_buckets">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> mw RateLimitMiddleware<span class="token punctuation">)</span> <span class="token function">cleanup_old_buckets</span><span class="token punctuation">(</span>max_idle time<span class="token punctuation">.</span>Duration<span class="token punctuation">)</span></code></pre>
+<p>cleanup_old_buckets removes inactive buckets (call periodically if needed)</p>
+
+</section>
+
+		<section id="RecoveryConfig" class="doc-node">
+			<div class="title"><h2>struct RecoveryConfig <a href="#RecoveryConfig">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">RecoveryConfig</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	print_stack    <span class="token builtin">bool</span> <span class="token operator">=</span> <span class="token boolean">true</span>
+	development    <span class="token builtin">bool</span>
+	custom_handler <span class="token operator">?</span><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> http<span class="token punctuation">.</span>Context<span class="token punctuation">,</span> <span class="token builtin">string</span><span class="token punctuation">)</span> http<span class="token punctuation">.</span>Response
+<span class="token punctuation">}</span></code></pre>
+
+
+</section>
+
+		<section id="RecoveryMiddleware" class="doc-node">
+			<div class="title"><h2>struct RecoveryMiddleware <a href="#RecoveryMiddleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">RecoveryMiddleware</span> <span class="token punctuation">{</span>
+	config RecoveryConfig
+<span class="token punctuation">}</span></code></pre>
+<p>RecoveryMiddleware handles panic recovery and error handling Stateless middleware (no mutable state), but follows struct pattern for consistency</p>
+
+</section>
+
+		<section id="RecoveryMiddleware.handle" class="doc-node">
+			<div class="title"><h2>fn (RecoveryMiddleware) handle <a href="#RecoveryMiddleware.handle">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> mw RecoveryMiddleware<span class="token punctuation">)</span> <span class="token function">handle</span><span class="token punctuation">(</span><span class="token keyword">mut</span> ctx http<span class="token punctuation">.</span>Context<span class="token punctuation">,</span> next http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> http<span class="token punctuation">.</span>Response</code></pre>
+<p>handle implements IMiddleware.handle - recovers from errors/panics</p>
+
+</section>
+
+		<section id="RequestIDConfig" class="doc-node">
+			<div class="title"><h2>struct RequestIDConfig <a href="#RequestIDConfig">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">RequestIDConfig</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	header    <span class="token builtin">string</span> <span class="token operator">=</span> request_id_header
+	generator <span class="token operator">?</span><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">string</span>
+<span class="token punctuation">}</span></code></pre>
+
+
+</section>
+
+		<section id="RequestIDMiddleware" class="doc-node">
+			<div class="title"><h2>struct RequestIDMiddleware <a href="#RequestIDMiddleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">RequestIDMiddleware</span> <span class="token punctuation">{</span>
+	config RequestIDConfig
+<span class="token punctuation">}</span></code></pre>
+<p>RequestIDMiddleware adds unique request IDs for tracking Stateless middleware (no mutable state), but follows struct pattern for consistency</p>
+
+</section>
+
+		<section id="RequestIDMiddleware.handle" class="doc-node">
+			<div class="title"><h2>fn (RequestIDMiddleware) handle <a href="#RequestIDMiddleware.handle">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> mw RequestIDMiddleware<span class="token punctuation">)</span> <span class="token function">handle</span><span class="token punctuation">(</span><span class="token keyword">mut</span> ctx http<span class="token punctuation">.</span>Context<span class="token punctuation">,</span> next http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> http<span class="token punctuation">.</span>Response</code></pre>
+<p>handle implements IMiddleware.handle - adds unique request ID</p>
+
+</section>
+
+		<section id="SessionMiddleware" class="doc-node">
+			<div class="title"><h2>struct SessionMiddleware <a href="#SessionMiddleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">SessionMiddleware</span> <span class="token punctuation">{</span>
+<span class="token keyword">mut</span><span class="token punctuation">:</span>
+	store  <span class="token operator">&</span>session<span class="token punctuation">.</span>PostgresStore <span class="token comment">// Database store (PostgreSQL)</span>
+	config session<span class="token punctuation">.</span>Config
+<span class="token punctuation">}</span></code></pre>
+<p>SessionMiddleware handles PostgreSQL-backed session management (v0.3.0) Sessions stored in PostgreSQL with JSONB data column Only session ID stored in cookie (HttpOnly, Secure)</p>
+
+</section>
+
+		<section id="SessionMiddleware.handle" class="doc-node">
+			<div class="title"><h2>fn (SessionMiddleware) handle <a href="#SessionMiddleware.handle">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> mw SessionMiddleware<span class="token punctuation">)</span> <span class="token function">handle</span><span class="token punctuation">(</span><span class="token keyword">mut</span> ctx http<span class="token punctuation">.</span>Context<span class="token punctuation">,</span> next http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> http<span class="token punctuation">.</span>Response</code></pre>
+<p>handle implements IMiddleware.handle - processes each request</p>
+
+</section>
+
+
+						<div class="footer">Powered by vdoc. Generated on: 4 Nov 2025 10:24:13</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+		<script src="doc.js"></script>
+		<script async src="search_index.js"></script>
+	</body>
+</html>

@@ -1,0 +1,192 @@
+/******************************************************************************
+               __               ____                __
+              / /   ___  ____ _/ __/_____________ _/ /__
+             / /   / _ \/ __ `/ /_/ ___/ ___/ __ `/ / _ \
+            / /___/  __/ /_/ / __(__  ) /__/ /_/ / /  __/
+           /_____/\___/\__,_/_/ /____/\___/\__,_/_/\___/
+
+   (C)opyright 2025, Leafscale, LLC -  https://www.leafscale.com
+
+   Project: Varel Web Framework
+  Filename: tests/controller_test.v
+   Authors: Chris Tusa <chris.tusa@leafscale.com>
+   License: MIT
+Description: Example controller tests using TestApp
+
+******************************************************************************/
+
+module main
+
+import leafscale.varel.app
+import leafscale.varel.http
+import leafscale.varel.middleware
+import leafscale.varel.testing
+
+// Test application setup
+fn create_test_app() &testing.TestApp {
+	mut a := app.new('Test App')
+
+	// Add middleware
+	a.use(middleware.logger_default())
+	a.use(middleware.recovery_default())
+
+	// Define test routes
+	a.get('/', fn (mut ctx http.Context) http.Response {
+		return ctx.text(200, 'Home Page')
+	}) or { panic(err) }
+
+	a.get('/about', fn (mut ctx http.Context) http.Response {
+		return ctx.html(200, '<h1>About Us</h1>')
+	}) or { panic(err) }
+
+	a.get('/users/:id', fn (mut ctx http.Context) http.Response {
+		user_id := ctx.param('id') or { return ctx.bad_request('Missing ID') }
+		return ctx.json(200, '{"id": "${user_id}", "name": "Test User"}')
+	}) or { panic(err) }
+
+	a.post('/users', fn (mut ctx http.Context) http.Response {
+		name := ctx.form('name')
+		if name == '' {
+			return ctx.bad_request('Name is required')
+		}
+		return ctx.json(201, '{"id": "123", "name": "${name}"}')
+	}) or { panic(err) }
+
+	a.get('/redirect', fn (mut ctx http.Context) http.Response {
+		return ctx.redirect_temporary('/about')
+	}) or { panic(err) }
+
+	a.get('/error', fn (mut ctx http.Context) http.Response {
+		return ctx.internal_error('Something went wrong')
+	}) or { panic(err) }
+
+	a.get('/notfound', fn (mut ctx http.Context) http.Response {
+		return ctx.not_found()
+	}) or { panic(err) }
+
+	return testing.new_test_app(a)
+}
+
+// Basic GET request test
+fn test_get_home_page() {
+	mut ta := create_test_app()
+	resp := ta.get('/')
+
+	resp.assert_ok()
+	resp.assert_body_contains('Home Page')
+}
+
+// Test HTML response
+fn test_get_html_page() {
+	mut ta := create_test_app()
+	resp := ta.get('/about')
+
+	resp.assert_ok()
+	resp.assert_html()
+	resp.assert_body_contains('<h1>About Us</h1>')
+}
+
+// Test route parameters
+fn test_get_user_with_param() {
+	mut ta := create_test_app()
+	resp := ta.get('/users/42')
+
+	resp.assert_ok()
+	resp.assert_json()
+	resp.assert_body_contains('"id": "42"')
+	resp.assert_body_contains('"name": "Test User"')
+}
+
+// Test POST request with form data
+fn test_post_create_user() {
+	mut ta := create_test_app()
+	resp := ta.post('/users', {
+		'name': 'John Doe'
+	})
+
+	resp.assert_created()
+	resp.assert_json()
+	resp.assert_body_contains('"name": "John Doe"')
+}
+
+// Test validation error
+fn test_post_user_without_name() {
+	mut ta := create_test_app()
+	resp := ta.post('/users', map[string]string{})
+
+	resp.assert_bad_request()
+	resp.assert_body_contains('Name is required')
+}
+
+// Test redirect
+fn test_redirect() {
+	mut ta := create_test_app()
+	resp := ta.get('/redirect')
+
+	resp.assert_redirect()
+	resp.assert_redirect_to('/about')
+}
+
+// Test error handling
+fn test_internal_error() {
+	mut ta := create_test_app()
+	resp := ta.get('/error')
+
+	resp.assert_internal_error()
+	resp.assert_body_contains('Something went wrong')
+}
+
+// Test 404
+fn test_not_found() {
+	mut ta := create_test_app()
+	resp := ta.get('/notfound')
+
+	resp.assert_not_found()
+}
+
+// Test custom headers
+fn test_custom_headers() {
+	mut ta := create_test_app()
+	ta.set_header('X-Custom-Header', 'test-value')
+
+	resp := ta.get('/')
+	resp.assert_ok()
+}
+
+// Test fixtures
+fn test_unique_fixtures() {
+	email1 := testing.unique_email()
+	email2 := testing.unique_email()
+
+	assert email1 != email2, 'Emails should be unique'
+	assert email1.contains('@example.com'), 'Email should contain domain'
+}
+
+fn test_unique_strings() {
+	str1 := testing.unique_string('test')
+	str2 := testing.unique_string('test')
+
+	assert str1 != str2, 'Strings should be unique'
+	assert str1.starts_with('test_'), 'String should start with prefix'
+}
+
+fn test_random_strings() {
+	s1 := testing.random_string(10)
+	s2 := testing.random_string(10)
+
+	assert s1.len == 10, 'Should be 10 characters'
+	assert s2.len == 10, 'Should be 10 characters'
+	// Random strings might occasionally be equal, so we don't assert inequality
+}
+
+// Test user fixture builder
+fn test_user_fixture_builder() {
+	mut fixture := testing.build_user_fixture()
+	fixture = fixture.with_username('testuser')
+	fixture = fixture.with_email('test@example.com')
+	fixture = fixture.with_password('secret123')
+
+	assert fixture.username == 'testuser'
+	assert fixture.email == 'test@example.com'
+	assert fixture.password == 'secret123'
+}

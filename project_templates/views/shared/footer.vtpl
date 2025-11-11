@@ -1,0 +1,48 @@
+<footer style="background: #2c3e50; color: #ecf0f1; padding: 30px 0; margin-top: 50px;">
+	<div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+			<div>
+				<h3 style="color: #3498db; margin-bottom: 15px;">About ${app_name}</h3>
+				<p style="opacity: 0.9; font-size: 0.95em;">
+					A modern web application built with <strong>Varel</strong>,
+					a high-performance web framework for the V programming language.
+				</p>
+			</div>
+			<div>
+				<h3 style="color: #3498db; margin-bottom: 15px;">Quick Links</h3>
+				<ul style="list-style: none; opacity: 0.9;">
+					<li style="margin-bottom: 8px;">
+						<a href="/" style="color: #ecf0f1;">🏠 Home</a>
+					</li>
+					<li style="margin-bottom: 8px;">
+						<a href="/health" style="color: #ecf0f1;">💚 Health Check</a>
+					</li>
+					<li style="margin-bottom: 8px;">
+						<a href="/api/v1/status" style="color: #ecf0f1;">📊 API Status</a>
+					</li>
+				</ul>
+			</div>
+			<div>
+				<h3 style="color: #3498db; margin-bottom: 15px;">Resources</h3>
+				<ul style="list-style: none; opacity: 0.9;">
+					<li style="margin-bottom: 8px;">
+						<a href="https://github.com/leafscale/varel" target="_blank" style="color: #ecf0f1;">📚 Varel Documentation</a>
+					</li>
+					<li style="margin-bottom: 8px;">
+						<a href="https://vlang.io" target="_blank" style="color: #ecf0f1;">🔷 V Language</a>
+					</li>
+					<li style="margin-bottom: 8px;">
+						<a href="https://github.com/leafscale/veemarker" target="_blank" style="color: #ecf0f1;">🎨 VeeMarker Templates</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(236, 240, 241, 0.1); text-align: center; opacity: 0.8; font-size: 0.9em;">
+			<p>
+				© 2025 ${app_name} | Powered by
+				<a href="https://github.com/leafscale/varel" target="_blank" style="color: #3498db;">Varel Framework</a>
+				| Made with V ❤️
+			</p>
+		</div>
+	</div>
+</footer>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>${title!app_name}</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+			line-height: 1.6;
+			color: #333;
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+		}
+		main {
+			flex: 1;
+			max-width: 1200px;
+			width: 100%;
+			margin: 0 auto;
+			padding: 20px;
+		}
+		a {
+			color: #3498db;
+			text-decoration: none;
+		}
+		a:hover {
+			text-decoration: underline;
+		}
+		.container {
+			max-width: 800px;
+			margin: 0 auto;
+		}
+		/* Alpine.js utilities */
+		[x-cloak] {
+			display: none !important;
+		}
+	</style>
+
+	<!-- Alpine.js - Local copy for offline support -->
+	<script defer src="/static/js/alpine.min.js"></script>
+</head>
+<body>
+	<#include "shared/header.vtpl">
+
+	<main>
+		${content}
+	</main>
+
+	<#include "shared/footer.vtpl">
+</body>
+</html>

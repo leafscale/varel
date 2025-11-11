@@ -1,0 +1,266 @@
+# ${APP_NAME} - Project Structure
+
+This document explains the directory structure of your Varel application.
+
+## Directory Layout
+
+```
+${APP_NAME}/
+├── .gitignore              # Git ignore file
+├── main.v                  # Application entry point
+├── v.mod                   # V module configuration
+├── README.md               # Project documentation
+├── PROJECT_STRUCTURE.md    # This file
+├── config/                 # Configuration files
+│   └── config.toml         # Application configuration
+├── controllers/            # HTTP request handlers
+│   ├── home.v              # Home page controller
+│   └── api.v               # API controller
+├── models/                 # Database models
+├── middleware/             # Custom middleware
+├── views/                  # Templates (VeeMarker)
+│   ├── layouts/
+│   │   └── base.vtpl       # Default layout
+│   ├── home/
+│   │   ├── index.vtpl      # Home page
+│   │   └── hello.vtpl      # Hello page
+│   └── shared/
+│       ├── header.vtpl     # Header partial
+│       └── footer.vtpl     # Footer partial
+├── db/                     # Database related
+│   ├── migrations/         # Database migrations
+│   └── seeds/              # Seed data
+├── public/                 # Static files (served directly)
+│   ├── css/                # Stylesheets
+│   ├── js/                 # JavaScript
+│   └── images/             # Images
+├── storage/                # File storage (not in git)
+│   ├── logs/               # Application logs
+│   └── uploads/            # User uploads
+├── scaffold/               # Generated scaffold templates
+│   ├── controllers/        # Controller templates
+│   ├── models/             # Model templates
+│   ├── views/              # View templates
+│   ├── migrations/         # Migration templates
+│   └── tests/              # Test templates
+└── tests/                  # Test files
+    ├── unit/               # Unit tests
+    └── integration/        # Integration tests
+```
+
+## Directory Purposes
+
+### `controllers/` - HTTP Request Handlers
+Handle incoming HTTP requests and coordinate responses:
+
+- Example: `controllers/users.v`, `controllers/products.v`
+- Controllers receive requests, call models, render views
+- Keep controllers thin - business logic belongs in models
+- Generated controllers include CRUD operations
+
+### `models/` - Database Models
+Database models and business logic:
+
+- Example: `models/user.v`, `models/product.v`
+- Define structs, database queries, validations
+- Interact with PostgreSQL via `ctx.db`
+- One model per file for clarity
+
+### `views/` - VeeMarker Templates
+HTML templates for rendering responses:
+
+- Example: `views/users/index.vtpl`, `views/products/show.vtpl`
+- Uses VeeMarker template engine (FreeMarker-compatible)
+- Files must use `.vtpl` extension
+- Organized by resource (users/, products/, etc.)
+
+### `middleware/` - Custom Middleware
+Custom middleware for your application:
+
+- Example: `middleware/auth.v`, `middleware/rate_limit.v`
+- Request/response processing pipeline
+- Varel includes built-in middleware (logger, CORS, sessions, etc.)
+
+### `config/` - Configuration
+Application configuration files:
+
+- **config.toml** - Main application config (app, server, database, session)
+- Environment-specific settings (development, production, test)
+- Override with environment variables (PORT, DB_PASSWORD, etc.)
+
+### `db/` - Database
+Database-related files:
+
+- **migrations/** - Database schema changes
+  - Example: `db/migrations/001_create_users_table.v`
+  - Version-controlled schema evolution
+
+- **seeds/** - Sample data for development
+  - Example: `db/seeds/users.v`
+  - Populate database with test data
+
+### `public/` - Static Files
+Served directly by web server (Caddy in production):
+
+- **css/** - Stylesheets
+- **js/** - JavaScript files
+- **images/** - Images, icons, etc.
+
+Static files are served at `/static/*` by Varel's file server middleware.
+
+### `storage/` - File Storage
+Generated files and uploads (add to `.gitignore`):
+
+- **logs/** - Application logs
+  - Rotated log files, error logs
+
+- **uploads/** - User-uploaded files
+  - Profile pictures, documents, etc.
+
+### `scaffold/` - Generated Templates
+VeeMarker templates used by the scaffold generator:
+
+- **controllers/** - Controller generation templates
+- **models/** - Model generation templates
+- **views/** - View generation templates (index, show, new, edit)
+- **migrations/** - Migration generation templates
+- **tests/** - Test generation templates
+
+These templates are used when you run: `varel generate scaffold Product name:string price:f64`
+
+### `tests/` - Tests
+Automated tests for your application:
+
+- **unit/** - Unit tests for individual functions/modules
+- **integration/** - Integration tests for full workflows
+
+Run tests with: `v test tests/`
+
+## Key Files
+
+### Main Module Files (no imports needed between them)
+
+**`main.v`** - Application entry point
+- Bootstrap and setup code
+- Calls functions from other main module files
+- Command-line argument parsing
+- Server startup
+
+**`config.v`** - Configuration management
+- Config structs (Config, AppConfig, ServerConfig, DatabaseConfig)
+- TOML file parsing
+- Environment variable overrides
+
+**`middleware.v`** - Middleware configuration
+- Global middleware stack
+- Middleware ordering
+- Easy to add/remove middleware
+
+**`routes.v`** - Route definitions
+- All application routes in one place
+- Serves as a map of your HTTP interface
+- Route grouping and organization
+
+### `v.mod`
+V module configuration:
+- Project name
+- Dependencies
+- Version
+
+### `README.md`
+Project documentation for developers
+
+## Workflow
+
+### 1. Create a Feature with Scaffold
+```bash
+# Generate complete resource (controller, model, views, migration, tests)
+varel generate scaffold Post title:string body:text published:bool
+
+# This creates:
+# - controllers/post_controller.v (CRUD methods)
+# - models/post.v (struct and queries)
+# - views/post/index.vtpl (list view)
+# - views/post/show.vtpl (detail view)
+# - views/post/new.vtpl (create form)
+# - views/post/edit.vtpl (edit form)
+# - db/migrations/TIMESTAMP_create_post.up.sql
+# - db/migrations/TIMESTAMP_create_post.down.sql
+# - tests/controllers/post_controller_test.v
+
+# Run migrations
+varel db migrate
+
+# Add routes in main.v
+# (See generated controller for route examples)
+```
+
+### 2. Manual Feature Creation
+```bash
+# 1. Create migration
+varel generate migration create_posts
+
+# 2. Edit migration file
+# db/migrations/TIMESTAMP_create_posts.up.sql
+
+# 3. Run migration
+varel db migrate
+
+# 4. Create model
+# Edit models/post.v
+
+# 5. Create controller
+# Edit controllers/posts.v
+
+# 6. Add routes in main.v
+
+# 7. Create views
+# views/posts/index.vtpl
+# views/posts/show.vtpl
+```
+
+### 3. Add Static Assets
+```bash
+# Place files in public/
+public/css/app.css
+public/js/app.js
+public/images/logo.png
+
+# Access in templates:
+<link href="/static/css/app.css">
+<script src="/static/js/app.js"></script>
+<img src="/static/images/logo.png">
+```
+
+### 4. Configuration
+```bash
+# Development
+v run main.v
+
+# Production with environment variables
+VAREL_ENV=production PORT=8080 v run main.v
+
+# Or edit config/config.toml
+```
+
+## Best Practices
+
+1. **Keep Controllers Thin** - Business logic belongs in models
+2. **One Model Per File** - `models/user.v`, not `models/all.v`
+3. **Stateless Controllers** - No database fields, use `ctx.db` instead
+4. **Migrations Never Change** - Create new migrations, don't edit old ones
+5. **Test Coverage** - Write tests in `tests/` as you develop
+6. **Static Files** - Large files (videos) should use external storage (S3, etc.)
+7. **Logs** - Don't commit `storage/` directory (in .gitignore)
+8. **Template Extensions** - Always use `.vtpl` for VeeMarker templates
+
+## Next Steps
+
+1. Edit `config/config.toml` with your database credentials
+2. Generate your first resource: `varel generate scaffold Product name:string price:f64`
+3. Run migrations: `varel db migrate`
+4. Add routes in `main.v`
+5. Run your app: `v run main.v`
+6. Visit: http://localhost:8080
+
+Happy coding with Varel! 🚀

@@ -1,0 +1,60 @@
+# ${APP_NAME} Configuration
+# This file is loaded at application startup
+# Environment variables override these settings
+
+[app]
+name = "${APP_NAME}"
+env = "development"  # development, production, test (affects template caching)
+
+[server]
+host = "0.0.0.0"          # Listen host (0.0.0.0 = all interfaces, 127.0.0.1 = localhost only)
+port = "8080"             # Listen port
+read_timeout_secs = 30    # Request read timeout in seconds
+write_timeout_secs = 30   # Response write timeout in seconds
+max_read = 5000000        # Maximum request body size in bytes (5MB for file uploads)
+max_write = 16384         # Maximum response buffer size in bytes (16KB)
+
+[database]
+host = "localhost"
+port = 5432
+database = "${APP_NAME}_dev"
+user = "postgres"
+password = ""
+sslmode = "prefer"           # disable, allow, prefer, require, verify-ca, verify-full
+connect_timeout = 30         # Connection attempt timeout in seconds
+
+# Note: Single-process architecture creates one database connection (no connection pooling)
+
+[session]
+# PostgreSQL-backed sessions with JSONB storage
+# Cookie contains session ID only (64-char hex) - session data stored in database
+cookie_name = "${APP_NAME}_session"
+max_age = 86400          # Session lifetime in seconds (24 hours)
+http_only = true         # Prevent JavaScript access (security)
+secure = false           # HTTPS only (set true in production behind Caddy)
+same_site = "strict"     # CSRF protection: strict, lax, or none
+path = "/"
+domain = ""              # Leave empty for current domain
+
+# Session data stored as JSONB in PostgreSQL sessions table
+# Benefits: Unlimited size, queryable, survives restarts, no map.clone() crashes
+# Migration required: Run 'varel db migrate' to create sessions table
+
+[upload]
+max_size = 10485760  # 10MB in bytes
+path = "storage/uploads"
+
+[log]
+level = "info"  # debug, info, warn, error
+path = "storage/logs/app.log"
+
+# Environment-specific overrides:
+#
+# Development: Uses settings above
+# Production: Set environment variables:
+#   VAREL_ENV=production
+#   PORT=3000
+#   DB_HOST=prod-db.example.com
+#   DB_NAME=${APP_NAME}_prod
+#   DB_USER=app_user
+#   DB_PASSWORD=secretpassword

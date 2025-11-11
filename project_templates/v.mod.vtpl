@@ -1,0 +1,7 @@
+Module {
+	name: '${APP_NAME}'
+	description: '${APP_NAME} - Built with Varel'
+	version: '0.1.0'
+	license: 'MIT'
+	dependencies: ['leafscale.varel', 'leafscale.veemarker']
+}

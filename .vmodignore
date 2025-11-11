@@ -1,0 +1,8 @@
+# Exclude CLI tool, examples, and tests from library compilation
+varel.v
+install.vsh
+examples/
+tests/
+template/
+db/
+benchmarks/

@@ -1,0 +1,1745 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="x-ua-compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>http | vdoc</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+		<link rel="manifest" href="site.webmanifest" />
+		<link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+		<meta name="msapplication-TileColor" content="#da532c" />
+		<meta name="theme-color" content="#ffffff" />
+		<link rel="stylesheet" href="doc.css" />
+		<link rel="stylesheet" href="normalize.css" />
+		<script src="dark-mode.js"></script>
+	</head>
+
+	<body>
+		<div><a id="skip-to-content-link" href="#main-content">Skip to content</a></div>
+		<div id="page">
+			<header class="doc-nav hidden">
+				<div class="heading-container">
+					<div class="heading">
+						<div class="info">
+							<div class="module">http</div>
+							<div class="toggle-version-container">
+								<span> f001561</span>
+								<div
+									id="dark-mode-toggle"
+									role="switch"
+									aria-checked="false"
+									aria-label="Toggle dark mode"
+								>
+									<svg xmlns="http://www.w3.org/2000/svg" class="light-icon" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dark-icon" enable-background="new 0 0 24 24" height="24" viewBox="0 0 24 24" width="24"><g><rect fill="none" height="24" width="24"/></g><g><g><g><path d="M11.1,12.08C8.77,7.57,10.6,3.6,11.63,2.01C6.27,2.2,1.98,6.59,1.98,12c0,0.14,0.02,0.28,0.02,0.42 C2.62,12.15,3.29,12,4,12c1.66,0,3.18,0.83,4.1,2.15C9.77,14.63,11,16.17,11,18c0,1.52-0.87,2.83-2.12,3.51 c0.98,0.32,2.03,0.5,3.11,0.5c3.5,0,6.58-1.8,8.37-4.52C18,17.72,13.38,16.52,11.1,12.08z"/></g><path d="M7,16l-0.18,0C6.4,14.84,5.3,14,4,14c-1.66,0-3,1.34-3,3s1.34,3,3,3c0.62,0,2.49,0,3,0c1.1,0,2-0.9,2-2 C9,16.9,8.1,16,7,16z"/></g></g></svg>
+
+								</div>
+							</div>
+							<svg xmlns="http://www.w3.org/2000/svg" id="toggle-menu" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+
+						</div>
+						<div id="search">
+							<input type="text" placeholder="Search... (beta)" autocomplete="off" />
+						</div>
+					</div>
+				</div>
+				<nav class="search hidden"></nav>
+				<nav class="content hidden">
+					<ul>
+						<li class="open"><a href="#readme_http">README</a></li>
+<li class="open"><a href="#Constants">Constants</a></li>
+<li class="open"><a href="#cleanup_multipart_form">fn cleanup_multipart_form</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#cleanup_uploaded_file">fn cleanup_uploaded_file</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#cookie">fn cookie</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#error_page">fn error_page</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#http_status_text">fn http_status_text</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_context">fn new_context</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_context_with_db">fn new_context_with_db</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_context_with_renderer">fn new_context_with_renderer</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_multipart_form">fn new_multipart_form</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_request">fn new_request</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_response">fn new_response</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#ok">fn ok</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#parse_cookies">fn parse_cookies</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#parse_multipart">fn parse_multipart</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#save_uploaded_file">fn save_uploaded_file</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#status_from_int">fn status_from_int</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#status_text">fn status_text</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#HandlerFunc">type HandlerFunc</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#Status">type Status</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#Context">struct Context</a>        <ul>
+<li><a href="#Context.asset_path">fn asset_path</a></li>
+<li><a href="#Context.bad_request">fn bad_request</a></li>
+<li><a href="#Context.cookie">fn cookie</a></li>
+<li><a href="#Context.created">fn created</a></li>
+<li><a href="#Context.current_email">fn current_email</a></li>
+<li><a href="#Context.current_user_id">fn current_user_id</a></li>
+<li><a href="#Context.current_username">fn current_username</a></li>
+<li><a href="#Context.file">fn file</a></li>
+<li><a href="#Context.files">fn files</a></li>
+<li><a href="#Context.forbidden">fn forbidden</a></li>
+<li><a href="#Context.form">fn form</a></li>
+<li><a href="#Context.form_all">fn form_all</a></li>
+<li><a href="#Context.full_url">fn full_url</a></li>
+<li><a href="#Context.get">fn get</a></li>
+<li><a href="#Context.has">fn has</a></li>
+<li><a href="#Context.has_cookie">fn has_cookie</a></li>
+<li><a href="#Context.has_current_user">fn has_current_user</a></li>
+<li><a href="#Context.has_file">fn has_file</a></li>
+<li><a href="#Context.has_param">fn has_param</a></li>
+<li><a href="#Context.has_query">fn has_query</a></li>
+<li><a href="#Context.has_session">fn has_session</a></li>
+<li><a href="#Context.header">fn header</a></li>
+<li><a href="#Context.html">fn html</a></li>
+<li><a href="#Context.internal_error">fn internal_error</a></li>
+<li><a href="#Context.is_authenticated">fn is_authenticated</a></li>
+<li><a href="#Context.is_delete">fn is_delete</a></li>
+<li><a href="#Context.is_get">fn is_get</a></li>
+<li><a href="#Context.is_json">fn is_json</a></li>
+<li><a href="#Context.is_post">fn is_post</a></li>
+<li><a href="#Context.is_put">fn is_put</a></li>
+<li><a href="#Context.json">fn json</a></li>
+<li><a href="#Context.json_response">fn json_response</a></li>
+<li><a href="#Context.method">fn method</a></li>
+<li><a href="#Context.no_content">fn no_content</a></li>
+<li><a href="#Context.not_found">fn not_found</a></li>
+<li><a href="#Context.ok">fn ok</a></li>
+<li><a href="#Context.param">fn param</a></li>
+<li><a href="#Context.parse_multipart_form">fn parse_multipart_form</a></li>
+<li><a href="#Context.path">fn path</a></li>
+<li><a href="#Context.query">fn query</a></li>
+<li><a href="#Context.query_all">fn query_all</a></li>
+<li><a href="#Context.redirect">fn redirect</a></li>
+<li><a href="#Context.redirect_permanent">fn redirect_permanent</a></li>
+<li><a href="#Context.redirect_temporary">fn redirect_temporary</a></li>
+<li><a href="#Context.regenerate_session">fn regenerate_session</a></li>
+<li><a href="#Context.render">fn render</a></li>
+<li><a href="#Context.render_data">fn render_data</a></li>
+<li><a href="#Context.render_string">fn render_string</a></li>
+<li><a href="#Context.render_with_status">fn render_with_status</a></li>
+<li><a href="#Context.session_clear">fn session_clear</a></li>
+<li><a href="#Context.session_delete">fn session_delete</a></li>
+<li><a href="#Context.session_get">fn session_get</a></li>
+<li><a href="#Context.session_set">fn session_set</a></li>
+<li><a href="#Context.set">fn set</a></li>
+<li><a href="#Context.set_cookie">fn set_cookie</a></li>
+<li><a href="#Context.set_user">fn set_user</a></li>
+<li><a href="#Context.status">fn status</a></li>
+<li><a href="#Context.text">fn text</a></li>
+<li><a href="#Context.unauthorized">fn unauthorized</a></li>
+<li><a href="#Context.url_for">fn url_for</a></li>
+<li><a href="#Context.user_id">fn user_id</a></li>
+</ul>
+</li>
+<li class="open"><a href="#Cookie">struct Cookie</a>        <ul>
+<li><a href="#Cookie.make_http_only">fn make_http_only</a></li>
+<li><a href="#Cookie.make_secure">fn make_secure</a></li>
+<li><a href="#Cookie.with_domain">fn with_domain</a></li>
+<li><a href="#Cookie.with_expires">fn with_expires</a></li>
+<li><a href="#Cookie.with_max_age">fn with_max_age</a></li>
+<li><a href="#Cookie.with_path">fn with_path</a></li>
+<li><a href="#Cookie.with_same_site">fn with_same_site</a></li>
+</ul>
+</li>
+<li class="open"><a href="#FileValidator">struct FileValidator</a>        <ul>
+<li><a href="#FileValidator.validate">fn validate</a></li>
+</ul>
+</li>
+<li class="open"><a href="#FormFile">struct FormFile</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#MultipartForm">struct MultipartForm</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#Request">struct Request</a>        <ul>
+<li><a href="#Request.query_param">fn query_param</a></li>
+<li><a href="#Request.query_params">fn query_params</a></li>
+<li><a href="#Request.has_query">fn has_query</a></li>
+<li><a href="#Request.parse_form">fn parse_form</a></li>
+<li><a href="#Request.form_value">fn form_value</a></li>
+<li><a href="#Request.form_values">fn form_values</a></li>
+<li><a href="#Request.parse_multipart_form">fn parse_multipart_form</a></li>
+<li><a href="#Request.file">fn file</a></li>
+<li><a href="#Request.json">fn json</a></li>
+<li><a href="#Request.is_json">fn is_json</a></li>
+<li><a href="#Request.header">fn header</a></li>
+<li><a href="#Request.content_type">fn content_type</a></li>
+<li><a href="#Request.user_agent">fn user_agent</a></li>
+<li><a href="#Request.accept">fn accept</a></li>
+<li><a href="#Request.cookie">fn cookie</a></li>
+<li><a href="#Request.has_cookie">fn has_cookie</a></li>
+<li><a href="#Request.is_get">fn is_get</a></li>
+<li><a href="#Request.is_post">fn is_post</a></li>
+<li><a href="#Request.is_put">fn is_put</a></li>
+<li><a href="#Request.is_delete">fn is_delete</a></li>
+<li><a href="#Request.is_patch">fn is_patch</a></li>
+</ul>
+</li>
+<li class="open"><a href="#Response">struct Response</a>        <ul>
+<li><a href="#Response.status">fn status</a></li>
+<li><a href="#Response.ok">fn ok</a></li>
+<li><a href="#Response.created">fn created</a></li>
+<li><a href="#Response.accepted">fn accepted</a></li>
+<li><a href="#Response.no_content">fn no_content</a></li>
+<li><a href="#Response.moved_permanently">fn moved_permanently</a></li>
+<li><a href="#Response.found">fn found</a></li>
+<li><a href="#Response.see_other">fn see_other</a></li>
+<li><a href="#Response.temporary_redirect">fn temporary_redirect</a></li>
+<li><a href="#Response.permanent_redirect">fn permanent_redirect</a></li>
+<li><a href="#Response.bad_request">fn bad_request</a></li>
+<li><a href="#Response.unauthorized">fn unauthorized</a></li>
+<li><a href="#Response.forbidden">fn forbidden</a></li>
+<li><a href="#Response.not_found">fn not_found</a></li>
+<li><a href="#Response.method_not_allowed">fn method_not_allowed</a></li>
+<li><a href="#Response.conflict">fn conflict</a></li>
+<li><a href="#Response.unprocessable_entity">fn unprocessable_entity</a></li>
+<li><a href="#Response.internal_error">fn internal_error</a></li>
+<li><a href="#Response.not_implemented">fn not_implemented</a></li>
+<li><a href="#Response.bad_gateway">fn bad_gateway</a></li>
+<li><a href="#Response.service_unavailable">fn service_unavailable</a></li>
+<li><a href="#Response.set_body">fn set_body</a></li>
+<li><a href="#Response.text">fn text</a></li>
+<li><a href="#Response.html">fn html</a></li>
+<li><a href="#Response.json">fn json</a></li>
+<li><a href="#Response.xml">fn xml</a></li>
+<li><a href="#Response.header">fn header</a></li>
+<li><a href="#Response.content_type">fn content_type</a></li>
+<li><a href="#Response.location">fn location</a></li>
+<li><a href="#Response.cookie">fn cookie</a></li>
+<li><a href="#Response.to_vhttp">fn to_vhttp</a></li>
+</ul>
+</li>
+<li class="open"><a href="#UploadConfig">struct UploadConfig</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#UploadedFile">struct UploadedFile</a>        <ul>
+</ul>
+</li>
+
+					</ul>
+				</nav>
+			</header>
+			<div class="doc-scrollview" tabindex="-1" id="main-content">
+				<div class="doc-container">
+					<div class="doc-content">
+								<section id="readme_http" class="doc-node">
+			<div class="title"><h1> http <a href="#readme_http">#</a></h1></div>
+
+
+</section>
+
+		<section id="Constants" class="doc-node const">
+			<div class="title"><h2>Constants <a href="#Constants">#</a></h2></div>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_service_unavailable <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>service_unavailable</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_bad_gateway <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>bad_gateway</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_not_implemented <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>not_implemented</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_internal_server_error <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>internal_server_error</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_unprocessable_entity <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>unprocessable_entity</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_conflict <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>conflict</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_method_not_allowed <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>method_not_allowed</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_not_found <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>not_found</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_forbidden <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>forbidden</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_unauthorized <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>unauthorized</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_bad_request <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>bad_request</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_permanent_redirect <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>permanent_redirect</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_temporary_redirect <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>temporary_redirect</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_not_modified <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>not_modified</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_see_other <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>see_other</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_found <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>found</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_moved_permanently <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>moved_permanently</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_no_content <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>no_content</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_accepted <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>accepted</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_created <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>created</code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> status_ok <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status<span class="token punctuation">.</span>ok</code></pre>
+<p>Common status code constants for convenience</p>
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> same_site_none <span class="token operator">=</span> <span class="token string">'None'</span></code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> same_site_lax <span class="token operator">=</span> <span class="token string">'Lax'</span></code></pre>
+
+
+</section>
+
+		<section id="" class="doc-node const">
+<pre class="signature">
+<code><span class="token keyword">const</span> same_site_strict <span class="token operator">=</span> <span class="token string">'Strict'</span></code></pre>
+<p>Common same-site values</p>
+
+</section>
+
+		<section id="cleanup_multipart_form" class="doc-node">
+			<div class="title"><h2>fn cleanup_multipart_form <a href="#cleanup_multipart_form">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">cleanup_multipart_form</span><span class="token punctuation">(</span>form <span class="token operator">&</span>MultipartForm<span class="token punctuation">)</span></code></pre>
+<p>cleanup_multipart_form removes all temporary files from a form</p>
+
+</section>
+
+		<section id="cleanup_uploaded_file" class="doc-node">
+			<div class="title"><h2>fn cleanup_uploaded_file <a href="#cleanup_uploaded_file">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">cleanup_uploaded_file</span><span class="token punctuation">(</span>file <span class="token operator">&</span>UploadedFile<span class="token punctuation">)</span></code></pre>
+<p>cleanup_uploaded_file removes the temporary file</p>
+
+</section>
+
+		<section id="cookie" class="doc-node">
+			<div class="title"><h2>fn cookie <a href="#cookie">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">cookie</span><span class="token punctuation">(</span>name <span class="token builtin">string</span><span class="token punctuation">,</span> value <span class="token builtin">string</span><span class="token punctuation">)</span> Cookie</code></pre>
+<p>Cookie builder helpers</p>
+
+</section>
+
+		<section id="error_page" class="doc-node">
+			<div class="title"><h2>fn error_page <a href="#error_page">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">error_page</span><span class="token punctuation">(</span>status_code <span class="token builtin">int</span><span class="token punctuation">,</span> message <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>error_page generates a simple HTML error page</p>
+
+</section>
+
+		<section id="http_status_text" class="doc-node">
+			<div class="title"><h2>fn http_status_text <a href="#http_status_text">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">http_status_text</span><span class="token punctuation">(</span>code <span class="token builtin">int</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>http_status_text returns the standard HTTP status text for a code</p>
+
+</section>
+
+		<section id="new_context" class="doc-node">
+			<div class="title"><h2>fn new_context <a href="#new_context">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_context</span><span class="token punctuation">(</span>raw <span class="token operator">&</span>Request<span class="token punctuation">)</span> Context</code></pre>
+<p>Create context from V request</p>
+
+</section>
+
+		<section id="new_context_with_db" class="doc-node">
+			<div class="title"><h2>fn new_context_with_db <a href="#new_context_with_db">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_context_with_db</span><span class="token punctuation">(</span>raw <span class="token operator">&</span>Request<span class="token punctuation">,</span> renderer <span class="token operator">&</span>templates<span class="token punctuation">.</span>Renderer<span class="token punctuation">,</span> db <span class="token operator">&</span>vareldb<span class="token punctuation">.</span>DB<span class="token punctuation">)</span> Context</code></pre>
+<p>Create context with template renderer and database connection</p>
+
+</section>
+
+		<section id="new_context_with_renderer" class="doc-node">
+			<div class="title"><h2>fn new_context_with_renderer <a href="#new_context_with_renderer">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_context_with_renderer</span><span class="token punctuation">(</span>raw <span class="token operator">&</span>Request<span class="token punctuation">,</span> renderer <span class="token operator">&</span>templates<span class="token punctuation">.</span>Renderer<span class="token punctuation">)</span> Context</code></pre>
+<p>Create context with template renderer</p>
+
+</section>
+
+		<section id="new_multipart_form" class="doc-node">
+			<div class="title"><h2>fn new_multipart_form <a href="#new_multipart_form">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_multipart_form</span><span class="token punctuation">(</span><span class="token punctuation">)</span> MultipartForm</code></pre>
+<p>Create a new empty multipart form</p>
+
+</section>
+
+		<section id="new_request" class="doc-node">
+			<div class="title"><h2>fn new_request <a href="#new_request">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_request</span><span class="token punctuation">(</span>raw <span class="token operator">&</span>Request<span class="token punctuation">)</span> Request</code></pre>
+<p>new_request creates Request from V's http.Request</p>
+
+</section>
+
+		<section id="new_response" class="doc-node">
+			<div class="title"><h2>fn new_response <a href="#new_response">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_response</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+<p>Constructors</p>
+
+</section>
+
+		<section id="ok" class="doc-node">
+			<div class="title"><h2>fn ok <a href="#ok">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">ok</span><span class="token punctuation">(</span>body <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="parse_cookies" class="doc-node">
+			<div class="title"><h2>fn parse_cookies <a href="#parse_cookies">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">parse_cookies</span><span class="token punctuation">(</span>header_value <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token builtin">string</span></code></pre>
+<p>Parse cookies from request header Simple parser for Cookie header format: "name1=value1; name2=value2"</p>
+
+</section>
+
+		<section id="parse_multipart" class="doc-node">
+			<div class="title"><h2>fn parse_multipart <a href="#parse_multipart">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">parse_multipart</span><span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">,</span> config UploadConfig<span class="token punctuation">)</span> <span class="token operator">!</span>MultipartForm</code></pre>
+<p>Parse multipart/form-data from request body</p>
+
+</section>
+
+		<section id="save_uploaded_file" class="doc-node">
+			<div class="title"><h2>fn save_uploaded_file <a href="#save_uploaded_file">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">save_uploaded_file</span><span class="token punctuation">(</span>file <span class="token operator">&</span>UploadedFile<span class="token punctuation">,</span> dest_path <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>save_uploaded_file moves an uploaded file to a permanent location</p>
+
+</section>
+
+		<section id="status_from_int" class="doc-node">
+			<div class="title"><h2>fn status_from_int <a href="#status_from_int">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">status_from_int</span><span class="token punctuation">(</span>code <span class="token builtin">int</span><span class="token punctuation">)</span> Status</code></pre>
+
+
+</section>
+
+		<section id="status_text" class="doc-node">
+			<div class="title"><h2>fn status_text <a href="#status_text">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">status_text</span><span class="token punctuation">(</span>status Status<span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>Status helpers</p>
+
+</section>
+
+		<section id="HandlerFunc" class="doc-node">
+			<div class="title"><h2>type HandlerFunc <a href="#HandlerFunc">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">type</span> HandlerFunc <span class="token operator">=</span> <span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> Response</code></pre>
+<p>HandlerFunc is the function signature for route handlers Takes a mutable Context and returns a Response</p>
+
+</section>
+
+		<section id="Status" class="doc-node">
+			<div class="title"><h2>type Status <a href="#Status">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">type</span> Status <span class="token operator">=</span> vhttp<span class="token punctuation">.</span>Status</code></pre>
+<p>Re-export V's Status enum for convenience</p>
+
+</section>
+
+		<section id="Context" class="doc-node">
+			<div class="title"><h2>struct Context <a href="#Context">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">Context</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	req      Request
+	resp     Response
+	params   <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token builtin">string</span> <span class="token comment">// Route parameters from router</span>
+	values   <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token builtin">string</span> <span class="token comment">// Middleware data storage</span>
+	session  <span class="token operator">&</span>session<span class="token punctuation">.</span>Session    <span class="token operator">=</span> <span class="token keyword">unsafe</span> <span class="token punctuation">{</span> <span class="token keyword">nil</span> <span class="token punctuation">}</span> <span class="token comment">// Session data (set by session middleware)</span>
+	renderer <span class="token operator">&</span>templates<span class="token punctuation">.</span>Renderer <span class="token operator">=</span> <span class="token keyword">unsafe</span> <span class="token punctuation">{</span> <span class="token keyword">nil</span> <span class="token punctuation">}</span> <span class="token comment">// Template renderer (optional)</span>
+	db       <span class="token operator">&</span>vareldb<span class="token punctuation">.</span>DB         <span class="token operator">=</span> <span class="token keyword">unsafe</span> <span class="token punctuation">{</span> <span class="token keyword">nil</span> <span class="token punctuation">}</span> <span class="token comment">// Database connection (worker-specific)</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Context unifies Request and Response for handlers</p>
+
+</section>
+
+		<section id="Context.asset_path" class="doc-node">
+			<div class="title"><h2>fn (Context) asset_path <a href="#Context.asset_path">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">asset_path</span><span class="token punctuation">(</span>file_path <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>asset_path generates a path to a static asset in the public directory</p>
+
+<section class="doc-node examples"><h4>Examples</h4>
+<pre>
+<code class="language-v">ctx<span class="token punctuation">.</span><span class="token function">asset_path</span><span class="token punctuation">(</span><span class="token string">'css/main.css'</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">></span> <span class="token string">'/public/css/main.css'</span></code></pre>
+<pre>
+<code class="language-v">ctx<span class="token punctuation">.</span><span class="token function">asset_path</span><span class="token punctuation">(</span><span class="token string">'images/logo.png'</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">></span> <span class="token string">'/public/images/logo.png'</span></code></pre>
+</section>
+</section>
+
+		<section id="Context.bad_request" class="doc-node">
+			<div class="title"><h2>fn (Context) bad_request <a href="#Context.bad_request">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">bad_request</span><span class="token punctuation">(</span>message <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Context.cookie" class="doc-node">
+			<div class="title"><h2>fn (Context) cookie <a href="#Context.cookie">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">cookie</span><span class="token punctuation">(</span>name <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Context.created" class="doc-node">
+			<div class="title"><h2>fn (Context) created <a href="#Context.created">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> created<span class="token punctuation">[</span><span class="token builtin">T</span><span class="token punctuation">]</span><span class="token punctuation">(</span>data <span class="token builtin">T</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Context.current_email" class="doc-node">
+			<div class="title"><h2>fn (Context) current_email <a href="#Context.current_email">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">current_email</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>Get current authenticated user's email</p>
+
+</section>
+
+		<section id="Context.current_user_id" class="doc-node">
+			<div class="title"><h2>fn (Context) current_user_id <a href="#Context.current_user_id">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">current_user_id</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">?</span><span class="token builtin">int</span></code></pre>
+<p>Get current authenticated user's ID</p>
+
+</section>
+
+		<section id="Context.current_username" class="doc-node">
+			<div class="title"><h2>fn (Context) current_username <a href="#Context.current_username">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">current_username</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>Get current authenticated user's username</p>
+
+</section>
+
+		<section id="Context.file" class="doc-node">
+			<div class="title"><h2>fn (Context) file <a href="#Context.file">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">file</span><span class="token punctuation">(</span>field_name <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">?</span>UploadedFile</code></pre>
+<p>file returns the first uploaded file for a field name</p>
+
+</section>
+
+		<section id="Context.files" class="doc-node">
+			<div class="title"><h2>fn (Context) files <a href="#Context.files">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">files</span><span class="token punctuation">(</span>field_name <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>UploadedFile</code></pre>
+<p>files returns all uploaded files for a field name</p>
+
+</section>
+
+		<section id="Context.forbidden" class="doc-node">
+			<div class="title"><h2>fn (Context) forbidden <a href="#Context.forbidden">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">forbidden</span><span class="token punctuation">(</span>message <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Context.form" class="doc-node">
+			<div class="title"><h2>fn (Context) form <a href="#Context.form">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">form</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Context.form_all" class="doc-node">
+			<div class="title"><h2>fn (Context) form_all <a href="#Context.form_all">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">form_all</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Context.full_url" class="doc-node">
+			<div class="title"><h2>fn (Context) full_url <a href="#Context.full_url">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">full_url</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>full_url generates a complete URL including scheme, host, and path</p>
+
+<section class="doc-node examples"><h4>Example</h4>
+<pre>
+<code class="language-v">ctx<span class="token punctuation">.</span><span class="token function">full_url</span><span class="token punctuation">(</span><span class="token string">'/users/123'</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">></span> <span class="token string">'http://localhost:8080/users/123'</span></code></pre>
+</section>
+</section>
+
+		<section id="Context.get" class="doc-node">
+			<div class="title"><h2>fn (Context) get <a href="#Context.get">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">get</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Context.has" class="doc-node">
+			<div class="title"><h2>fn (Context) has <a href="#Context.has">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">has</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Context.has_cookie" class="doc-node">
+			<div class="title"><h2>fn (Context) has_cookie <a href="#Context.has_cookie">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">has_cookie</span><span class="token punctuation">(</span>name <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Context.has_current_user" class="doc-node">
+			<div class="title"><h2>fn (Context) has_current_user <a href="#Context.has_current_user">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">has_current_user</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+<p>Check if current user is authenticated (alternative to is_authenticated)</p>
+
+</section>
+
+		<section id="Context.has_file" class="doc-node">
+			<div class="title"><h2>fn (Context) has_file <a href="#Context.has_file">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">has_file</span><span class="token punctuation">(</span>field_name <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+<p>has_file checks if a file was uploaded for a field</p>
+
+</section>
+
+		<section id="Context.has_param" class="doc-node">
+			<div class="title"><h2>fn (Context) has_param <a href="#Context.has_param">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">has_param</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Context.has_query" class="doc-node">
+			<div class="title"><h2>fn (Context) has_query <a href="#Context.has_query">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">has_query</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Context.has_session" class="doc-node">
+			<div class="title"><h2>fn (Context) has_session <a href="#Context.has_session">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">has_session</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+<p>Session helper methods (require session middleware)</p>
+
+</section>
+
+		<section id="Context.header" class="doc-node">
+			<div class="title"><h2>fn (Context) header <a href="#Context.header">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">header</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Context.html" class="doc-node">
+			<div class="title"><h2>fn (Context) html <a href="#Context.html">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">html</span><span class="token punctuation">(</span>status_code <span class="token builtin">int</span><span class="token punctuation">,</span> body <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Context.internal_error" class="doc-node">
+			<div class="title"><h2>fn (Context) internal_error <a href="#Context.internal_error">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">internal_error</span><span class="token punctuation">(</span>message <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Context.is_authenticated" class="doc-node">
+			<div class="title"><h2>fn (Context) is_authenticated <a href="#Context.is_authenticated">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">is_authenticated</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Context.is_delete" class="doc-node">
+			<div class="title"><h2>fn (Context) is_delete <a href="#Context.is_delete">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">is_delete</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Context.is_get" class="doc-node">
+			<div class="title"><h2>fn (Context) is_get <a href="#Context.is_get">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">is_get</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Context.is_json" class="doc-node">
+			<div class="title"><h2>fn (Context) is_json <a href="#Context.is_json">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">is_json</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Context.is_post" class="doc-node">
+			<div class="title"><h2>fn (Context) is_post <a href="#Context.is_post">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">is_post</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Context.is_put" class="doc-node">
+			<div class="title"><h2>fn (Context) is_put <a href="#Context.is_put">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">is_put</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Context.json" class="doc-node">
+			<div class="title"><h2>fn (Context) json <a href="#Context.json">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> json<span class="token punctuation">[</span><span class="token builtin">T</span><span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token builtin">T</span></code></pre>
+
+
+</section>
+
+		<section id="Context.json_response" class="doc-node">
+			<div class="title"><h2>fn (Context) json_response <a href="#Context.json_response">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> json_response<span class="token punctuation">[</span><span class="token builtin">T</span><span class="token punctuation">]</span><span class="token punctuation">(</span>status_code <span class="token builtin">int</span><span class="token punctuation">,</span> data <span class="token builtin">T</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Context.method" class="doc-node">
+			<div class="title"><h2>fn (Context) method <a href="#Context.method">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">method</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Context.no_content" class="doc-node">
+			<div class="title"><h2>fn (Context) no_content <a href="#Context.no_content">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">no_content</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Context.not_found" class="doc-node">
+			<div class="title"><h2>fn (Context) not_found <a href="#Context.not_found">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">not_found</span><span class="token punctuation">(</span>message <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Context.ok" class="doc-node">
+			<div class="title"><h2>fn (Context) ok <a href="#Context.ok">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">ok</span><span class="token punctuation">(</span>body <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Context.param" class="doc-node">
+			<div class="title"><h2>fn (Context) param <a href="#Context.param">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">param</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Context.parse_multipart_form" class="doc-node">
+			<div class="title"><h2>fn (Context) parse_multipart_form <a href="#Context.parse_multipart_form">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">parse_multipart_form</span><span class="token punctuation">(</span>config UploadConfig<span class="token punctuation">)</span> <span class="token operator">!</span>MultipartForm</code></pre>
+<p>parse_multipart_form parses multipart form data from request</p>
+
+</section>
+
+		<section id="Context.path" class="doc-node">
+			<div class="title"><h2>fn (Context) path <a href="#Context.path">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">path</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Context.query" class="doc-node">
+			<div class="title"><h2>fn (Context) query <a href="#Context.query">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">query</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>Request convenience methods</p>
+
+</section>
+
+		<section id="Context.query_all" class="doc-node">
+			<div class="title"><h2>fn (Context) query_all <a href="#Context.query_all">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">query_all</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Context.redirect" class="doc-node">
+			<div class="title"><h2>fn (Context) redirect <a href="#Context.redirect">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">redirect</span><span class="token punctuation">(</span>url <span class="token builtin">string</span><span class="token punctuation">,</span> status_code <span class="token builtin">int</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Context.redirect_permanent" class="doc-node">
+			<div class="title"><h2>fn (Context) redirect_permanent <a href="#Context.redirect_permanent">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">redirect_permanent</span><span class="token punctuation">(</span>url <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Context.redirect_temporary" class="doc-node">
+			<div class="title"><h2>fn (Context) redirect_temporary <a href="#Context.redirect_temporary">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">redirect_temporary</span><span class="token punctuation">(</span>url <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Context.regenerate_session" class="doc-node">
+			<div class="title"><h2>fn (Context) regenerate_session <a href="#Context.regenerate_session">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">regenerate_session</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+
+
+</section>
+
+		<section id="Context.render" class="doc-node">
+			<div class="title"><h2>fn (Context) render <a href="#Context.render">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">render</span><span class="token punctuation">(</span>template_path <span class="token builtin">string</span><span class="token punctuation">,</span> data <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+<p>render renders a template file with layout and returns HTML response</p>
+
+</section>
+
+		<section id="Context.render_data" class="doc-node">
+			<div class="title"><h2>fn (Context) render_data <a href="#Context.render_data">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">render_data</span><span class="token punctuation">(</span>template_path <span class="token builtin">string</span><span class="token punctuation">,</span> data <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span>vm<span class="token punctuation">.</span>Any<span class="token punctuation">)</span> Response</code></pre>
+<p>render_data renders a template with structured data (arrays, objects, etc.) This method accepts map[string]vm.Any to support passing complex data to templates</p>
+
+</section>
+
+		<section id="Context.render_string" class="doc-node">
+			<div class="title"><h2>fn (Context) render_string <a href="#Context.render_string">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">render_string</span><span class="token punctuation">(</span>template <span class="token builtin">string</span><span class="token punctuation">,</span> data <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+<p>render_string renders a template string and returns HTML response</p>
+
+</section>
+
+		<section id="Context.render_with_status" class="doc-node">
+			<div class="title"><h2>fn (Context) render_with_status <a href="#Context.render_with_status">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">render_with_status</span><span class="token punctuation">(</span>status_code <span class="token builtin">int</span><span class="token punctuation">,</span> template_path <span class="token builtin">string</span><span class="token punctuation">,</span> data <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+<p>render_with_status renders a template with custom status code</p>
+
+</section>
+
+		<section id="Context.session_clear" class="doc-node">
+			<div class="title"><h2>fn (Context) session_clear <a href="#Context.session_clear">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">session_clear</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+
+
+</section>
+
+		<section id="Context.session_delete" class="doc-node">
+			<div class="title"><h2>fn (Context) session_delete <a href="#Context.session_delete">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">session_delete</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span></code></pre>
+
+
+</section>
+
+		<section id="Context.session_get" class="doc-node">
+			<div class="title"><h2>fn (Context) session_get <a href="#Context.session_get">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">session_get</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">?</span><span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Context.session_set" class="doc-node">
+			<div class="title"><h2>fn (Context) session_set <a href="#Context.session_set">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">session_set</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">,</span> value <span class="token builtin">string</span><span class="token punctuation">)</span></code></pre>
+
+
+</section>
+
+		<section id="Context.set" class="doc-node">
+			<div class="title"><h2>fn (Context) set <a href="#Context.set">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">set</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">,</span> value <span class="token builtin">string</span><span class="token punctuation">)</span></code></pre>
+<p>Middleware data storage</p>
+
+</section>
+
+		<section id="Context.set_cookie" class="doc-node">
+			<div class="title"><h2>fn (Context) set_cookie <a href="#Context.set_cookie">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">set_cookie</span><span class="token punctuation">(</span>cookie Cookie<span class="token punctuation">)</span></code></pre>
+<p>Set response cookie</p>
+
+</section>
+
+		<section id="Context.set_user" class="doc-node">
+			<div class="title"><h2>fn (Context) set_user <a href="#Context.set_user">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">set_user</span><span class="token punctuation">(</span>user_id <span class="token builtin">int</span><span class="token punctuation">)</span></code></pre>
+
+
+</section>
+
+		<section id="Context.status" class="doc-node">
+			<div class="title"><h2>fn (Context) status <a href="#Context.status">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">status</span><span class="token punctuation">(</span>code <span class="token builtin">int</span><span class="token punctuation">)</span> Response</code></pre>
+<p>Response convenience methods</p>
+
+</section>
+
+		<section id="Context.text" class="doc-node">
+			<div class="title"><h2>fn (Context) text <a href="#Context.text">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">text</span><span class="token punctuation">(</span>status_code <span class="token builtin">int</span><span class="token punctuation">,</span> body <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Context.unauthorized" class="doc-node">
+			<div class="title"><h2>fn (Context) unauthorized <a href="#Context.unauthorized">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> ctx Context<span class="token punctuation">)</span> <span class="token function">unauthorized</span><span class="token punctuation">(</span>message <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Context.url_for" class="doc-node">
+			<div class="title"><h2>fn (Context) url_for <a href="#Context.url_for">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">url_for</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> query_params <span class="token punctuation">...</span><span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>url_for generates a URL for a given path with optional query parameters</p>
+
+<section class="doc-node examples"><h4>Examples</h4>
+<pre>
+<code class="language-v">ctx<span class="token punctuation">.</span><span class="token function">url_for</span><span class="token punctuation">(</span><span class="token string">'/users/123'</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">></span> <span class="token string">'/users/123'</span></code></pre>
+<pre>
+<code class="language-v">ctx<span class="token punctuation">.</span><span class="token function">url_for</span><span class="token punctuation">(</span><span class="token string">'/search'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token string">'q'</span><span class="token punctuation">:</span> <span class="token string">'varel'</span><span class="token punctuation">,</span> <span class="token string">'page'</span><span class="token punctuation">:</span> <span class="token string">'2'</span><span class="token punctuation">}</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">></span> <span class="token string">'/search?q=varel&amp;page=2'</span></code></pre>
+</section>
+</section>
+
+		<section id="Context.user_id" class="doc-node">
+			<div class="title"><h2>fn (Context) user_id <a href="#Context.user_id">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>ctx <span class="token operator">&</span>Context<span class="token punctuation">)</span> <span class="token function">user_id</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">?</span><span class="token builtin">int</span></code></pre>
+
+
+</section>
+
+		<section id="Cookie" class="doc-node">
+			<div class="title"><h2>struct Cookie <a href="#Cookie">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">Cookie</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	name      <span class="token builtin">string</span>
+	value     <span class="token builtin">string</span>
+	path      <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'/'</span>
+	domain    <span class="token builtin">string</span>
+	expires   <span class="token builtin">string</span>
+	max_age   <span class="token builtin">int</span>
+	secure    <span class="token builtin">bool</span>
+	http_only <span class="token builtin">bool</span>
+	same_site <span class="token builtin">string</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Cookie represents an HTTP cookie</p>
+
+</section>
+
+		<section id="Cookie.make_http_only" class="doc-node">
+			<div class="title"><h2>fn (Cookie) make_http_only <a href="#Cookie.make_http_only">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>c Cookie<span class="token punctuation">)</span> <span class="token function">make_http_only</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Cookie</code></pre>
+
+
+</section>
+
+		<section id="Cookie.make_secure" class="doc-node">
+			<div class="title"><h2>fn (Cookie) make_secure <a href="#Cookie.make_secure">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>c Cookie<span class="token punctuation">)</span> <span class="token function">make_secure</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Cookie</code></pre>
+
+
+</section>
+
+		<section id="Cookie.with_domain" class="doc-node">
+			<div class="title"><h2>fn (Cookie) with_domain <a href="#Cookie.with_domain">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>c Cookie<span class="token punctuation">)</span> <span class="token function">with_domain</span><span class="token punctuation">(</span>d <span class="token builtin">string</span><span class="token punctuation">)</span> Cookie</code></pre>
+
+
+</section>
+
+		<section id="Cookie.with_expires" class="doc-node">
+			<div class="title"><h2>fn (Cookie) with_expires <a href="#Cookie.with_expires">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>c Cookie<span class="token punctuation">)</span> <span class="token function">with_expires</span><span class="token punctuation">(</span>expires <span class="token builtin">string</span><span class="token punctuation">)</span> Cookie</code></pre>
+
+
+</section>
+
+		<section id="Cookie.with_max_age" class="doc-node">
+			<div class="title"><h2>fn (Cookie) with_max_age <a href="#Cookie.with_max_age">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>c Cookie<span class="token punctuation">)</span> <span class="token function">with_max_age</span><span class="token punctuation">(</span>seconds <span class="token builtin">int</span><span class="token punctuation">)</span> Cookie</code></pre>
+
+
+</section>
+
+		<section id="Cookie.with_path" class="doc-node">
+			<div class="title"><h2>fn (Cookie) with_path <a href="#Cookie.with_path">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>c Cookie<span class="token punctuation">)</span> <span class="token function">with_path</span><span class="token punctuation">(</span>p <span class="token builtin">string</span><span class="token punctuation">)</span> Cookie</code></pre>
+
+
+</section>
+
+		<section id="Cookie.with_same_site" class="doc-node">
+			<div class="title"><h2>fn (Cookie) with_same_site <a href="#Cookie.with_same_site">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>c Cookie<span class="token punctuation">)</span> <span class="token function">with_same_site</span><span class="token punctuation">(</span>same_site <span class="token builtin">string</span><span class="token punctuation">)</span> Cookie</code></pre>
+
+
+</section>
+
+		<section id="FileValidator" class="doc-node">
+			<div class="title"><h2>struct FileValidator <a href="#FileValidator">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">FileValidator</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	max_size      <span class="token builtin">i64</span>
+	allowed_types <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span>
+	allowed_exts  <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Validate file upload</p>
+
+</section>
+
+		<section id="FileValidator.validate" class="doc-node">
+			<div class="title"><h2>fn (FileValidator) validate <a href="#FileValidator.validate">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>v <span class="token operator">&</span>FileValidator<span class="token punctuation">)</span> <span class="token function">validate</span><span class="token punctuation">(</span>file <span class="token operator">&</span>UploadedFile<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>validate checks if an uploaded file meets requirements</p>
+
+</section>
+
+		<section id="FormFile" class="doc-node">
+			<div class="title"><h2>struct FormFile <a href="#FormFile">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">FormFile</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	name         <span class="token builtin">string</span>
+	filename     <span class="token builtin">string</span>
+	content_type <span class="token builtin">string</span>
+	data         <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">u8</span>
+<span class="token punctuation">}</span></code></pre>
+<p>FormFile represents an uploaded file</p>
+
+</section>
+
+		<section id="MultipartForm" class="doc-node">
+			<div class="title"><h2>struct MultipartForm <a href="#MultipartForm">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">MultipartForm</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	fields <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span>       <span class="token comment">// Regular form fields (name -> values)</span>
+	files  <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token punctuation">[</span><span class="token punctuation">]</span>UploadedFile <span class="token comment">// File uploads (field name -> files)</span>
+<span class="token punctuation">}</span></code></pre>
+<p>MultipartForm contains parsed multipart/form-data</p>
+
+</section>
+
+		<section id="Request" class="doc-node">
+			<div class="title"><h2>struct Request <a href="#Request">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">Request</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	raw     <span class="token operator">&</span>vhttp<span class="token punctuation">.</span>Request <span class="token comment">// Access to underlying V request</span>
+	method  <span class="token builtin">string</span>
+	path    <span class="token builtin">string</span>
+	query   urllib<span class="token punctuation">.</span>Values <span class="token comment">// Leverage V's Values type for query params</span>
+	headers vhttp<span class="token punctuation">.</span>Header
+	body    <span class="token builtin">string</span>
+	cookies <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token builtin">string</span>
+	<span class="token comment">// Lazy-loaded caches</span>
+	form_parsed      <span class="token builtin">bool</span>
+	form_values      <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span>
+	multipart_parsed <span class="token builtin">bool</span>
+	multipart_files  <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token punctuation">[</span><span class="token punctuation">]</span>FormFile
+<span class="token punctuation">}</span></code></pre>
+<p>Request wraps V's http.Request with server-focused API</p>
+
+</section>
+
+		<section id="Request.query_param" class="doc-node">
+			<div class="title"><h2>fn (Request) query_param <a href="#Request.query_param">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> <span class="token function">query_param</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>Query parameter access (leveraging urllib.Values)</p>
+
+</section>
+
+		<section id="Request.query_params" class="doc-node">
+			<div class="title"><h2>fn (Request) query_params <a href="#Request.query_params">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> <span class="token function">query_params</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Request.has_query" class="doc-node">
+			<div class="title"><h2>fn (Request) has_query <a href="#Request.has_query">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> <span class="token function">has_query</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Request.parse_form" class="doc-node">
+			<div class="title"><h2>fn (Request) parse_form <a href="#Request.parse_form">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> req Request<span class="token punctuation">)</span> <span class="token function">parse_form</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>Form parsing (urlencoded) with multi-value support</p>
+
+</section>
+
+		<section id="Request.form_value" class="doc-node">
+			<div class="title"><h2>fn (Request) form_value <a href="#Request.form_value">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> req Request<span class="token punctuation">)</span> <span class="token function">form_value</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Request.form_values" class="doc-node">
+			<div class="title"><h2>fn (Request) form_values <a href="#Request.form_values">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> req Request<span class="token punctuation">)</span> <span class="token function">form_values</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Request.parse_multipart_form" class="doc-node">
+			<div class="title"><h2>fn (Request) parse_multipart_form <a href="#Request.parse_multipart_form">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> req Request<span class="token punctuation">)</span> <span class="token function">parse_multipart_form</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>Multipart form parsing (leverage V's parser)</p>
+
+</section>
+
+		<section id="Request.file" class="doc-node">
+			<div class="title"><h2>fn (Request) file <a href="#Request.file">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> req Request<span class="token punctuation">)</span> <span class="token function">file</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">?</span>FormFile</code></pre>
+
+
+</section>
+
+		<section id="Request.json" class="doc-node">
+			<div class="title"><h2>fn (Request) json <a href="#Request.json">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> json<span class="token punctuation">[</span><span class="token builtin">T</span><span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token builtin">T</span></code></pre>
+<p>JSON parsing</p>
+
+</section>
+
+		<section id="Request.is_json" class="doc-node">
+			<div class="title"><h2>fn (Request) is_json <a href="#Request.is_json">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> <span class="token function">is_json</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Request.header" class="doc-node">
+			<div class="title"><h2>fn (Request) header <a href="#Request.header">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> <span class="token function">header</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>Header helpers</p>
+
+</section>
+
+		<section id="Request.content_type" class="doc-node">
+			<div class="title"><h2>fn (Request) content_type <a href="#Request.content_type">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> <span class="token function">content_type</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Request.user_agent" class="doc-node">
+			<div class="title"><h2>fn (Request) user_agent <a href="#Request.user_agent">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> <span class="token function">user_agent</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Request.accept" class="doc-node">
+			<div class="title"><h2>fn (Request) accept <a href="#Request.accept">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> <span class="token function">accept</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+
+
+</section>
+
+		<section id="Request.cookie" class="doc-node">
+			<div class="title"><h2>fn (Request) cookie <a href="#Request.cookie">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> <span class="token function">cookie</span><span class="token punctuation">(</span>name <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>Cookie access</p>
+
+</section>
+
+		<section id="Request.has_cookie" class="doc-node">
+			<div class="title"><h2>fn (Request) has_cookie <a href="#Request.has_cookie">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> <span class="token function">has_cookie</span><span class="token punctuation">(</span>name <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Request.is_get" class="doc-node">
+			<div class="title"><h2>fn (Request) is_get <a href="#Request.is_get">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> <span class="token function">is_get</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+<p>Request type checks</p>
+
+</section>
+
+		<section id="Request.is_post" class="doc-node">
+			<div class="title"><h2>fn (Request) is_post <a href="#Request.is_post">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> <span class="token function">is_post</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Request.is_put" class="doc-node">
+			<div class="title"><h2>fn (Request) is_put <a href="#Request.is_put">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> <span class="token function">is_put</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Request.is_delete" class="doc-node">
+			<div class="title"><h2>fn (Request) is_delete <a href="#Request.is_delete">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> <span class="token function">is_delete</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Request.is_patch" class="doc-node">
+			<div class="title"><h2>fn (Request) is_patch <a href="#Request.is_patch">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>req <span class="token operator">&</span>Request<span class="token punctuation">)</span> <span class="token function">is_patch</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+
+
+</section>
+
+		<section id="Response" class="doc-node">
+			<div class="title"><h2>struct Response <a href="#Response">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">Response</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	status_code <span class="token builtin">int</span> <span class="token operator">=</span> <span class="token number">200</span>
+	headers     vhttp<span class="token punctuation">.</span>Header
+	body        <span class="token builtin">string</span>
+	cookies     <span class="token punctuation">[</span><span class="token punctuation">]</span>Cookie
+<span class="token punctuation">}</span></code></pre>
+<p>Response builder with chainable API</p>
+
+</section>
+
+		<section id="Response.status" class="doc-node">
+			<div class="title"><h2>fn (Response) status <a href="#Response.status">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">status</span><span class="token punctuation">(</span>code <span class="token builtin">int</span><span class="token punctuation">)</span> Response</code></pre>
+<p>Status setters (chainable)</p>
+
+</section>
+
+		<section id="Response.ok" class="doc-node">
+			<div class="title"><h2>fn (Response) ok <a href="#Response.ok">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">ok</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.created" class="doc-node">
+			<div class="title"><h2>fn (Response) created <a href="#Response.created">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">created</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.accepted" class="doc-node">
+			<div class="title"><h2>fn (Response) accepted <a href="#Response.accepted">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">accepted</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.no_content" class="doc-node">
+			<div class="title"><h2>fn (Response) no_content <a href="#Response.no_content">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">no_content</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.moved_permanently" class="doc-node">
+			<div class="title"><h2>fn (Response) moved_permanently <a href="#Response.moved_permanently">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">moved_permanently</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.found" class="doc-node">
+			<div class="title"><h2>fn (Response) found <a href="#Response.found">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">found</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.see_other" class="doc-node">
+			<div class="title"><h2>fn (Response) see_other <a href="#Response.see_other">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">see_other</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.temporary_redirect" class="doc-node">
+			<div class="title"><h2>fn (Response) temporary_redirect <a href="#Response.temporary_redirect">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">temporary_redirect</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.permanent_redirect" class="doc-node">
+			<div class="title"><h2>fn (Response) permanent_redirect <a href="#Response.permanent_redirect">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">permanent_redirect</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.bad_request" class="doc-node">
+			<div class="title"><h2>fn (Response) bad_request <a href="#Response.bad_request">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">bad_request</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.unauthorized" class="doc-node">
+			<div class="title"><h2>fn (Response) unauthorized <a href="#Response.unauthorized">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">unauthorized</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.forbidden" class="doc-node">
+			<div class="title"><h2>fn (Response) forbidden <a href="#Response.forbidden">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">forbidden</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.not_found" class="doc-node">
+			<div class="title"><h2>fn (Response) not_found <a href="#Response.not_found">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">not_found</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.method_not_allowed" class="doc-node">
+			<div class="title"><h2>fn (Response) method_not_allowed <a href="#Response.method_not_allowed">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">method_not_allowed</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.conflict" class="doc-node">
+			<div class="title"><h2>fn (Response) conflict <a href="#Response.conflict">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">conflict</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.unprocessable_entity" class="doc-node">
+			<div class="title"><h2>fn (Response) unprocessable_entity <a href="#Response.unprocessable_entity">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">unprocessable_entity</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.internal_error" class="doc-node">
+			<div class="title"><h2>fn (Response) internal_error <a href="#Response.internal_error">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">internal_error</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.not_implemented" class="doc-node">
+			<div class="title"><h2>fn (Response) not_implemented <a href="#Response.not_implemented">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">not_implemented</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.bad_gateway" class="doc-node">
+			<div class="title"><h2>fn (Response) bad_gateway <a href="#Response.bad_gateway">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">bad_gateway</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.service_unavailable" class="doc-node">
+			<div class="title"><h2>fn (Response) service_unavailable <a href="#Response.service_unavailable">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">service_unavailable</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.set_body" class="doc-node">
+			<div class="title"><h2>fn (Response) set_body <a href="#Response.set_body">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">set_body</span><span class="token punctuation">(</span>body <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+<p>Body setters (chainable)</p>
+
+</section>
+
+		<section id="Response.text" class="doc-node">
+			<div class="title"><h2>fn (Response) text <a href="#Response.text">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">text</span><span class="token punctuation">(</span>body <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.html" class="doc-node">
+			<div class="title"><h2>fn (Response) html <a href="#Response.html">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">html</span><span class="token punctuation">(</span>body <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.json" class="doc-node">
+			<div class="title"><h2>fn (Response) json <a href="#Response.json">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> json<span class="token punctuation">[</span><span class="token builtin">T</span><span class="token punctuation">]</span><span class="token punctuation">(</span>data <span class="token builtin">T</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.xml" class="doc-node">
+			<div class="title"><h2>fn (Response) xml <a href="#Response.xml">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">xml</span><span class="token punctuation">(</span>body <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.header" class="doc-node">
+			<div class="title"><h2>fn (Response) header <a href="#Response.header">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">header</span><span class="token punctuation">(</span>key <span class="token builtin">string</span><span class="token punctuation">,</span> value <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+<p>Header setters (chainable)</p>
+
+</section>
+
+		<section id="Response.content_type" class="doc-node">
+			<div class="title"><h2>fn (Response) content_type <a href="#Response.content_type">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">content_type</span><span class="token punctuation">(</span>ct <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.location" class="doc-node">
+			<div class="title"><h2>fn (Response) location <a href="#Response.location">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">location</span><span class="token punctuation">(</span>url <span class="token builtin">string</span><span class="token punctuation">)</span> Response</code></pre>
+
+
+</section>
+
+		<section id="Response.cookie" class="doc-node">
+			<div class="title"><h2>fn (Response) cookie <a href="#Response.cookie">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> resp Response<span class="token punctuation">)</span> <span class="token function">cookie</span><span class="token punctuation">(</span>cookie Cookie<span class="token punctuation">)</span> Response</code></pre>
+<p>Cookie setter</p>
+
+</section>
+
+		<section id="Response.to_vhttp" class="doc-node">
+			<div class="title"><h2>fn (Response) to_vhttp <a href="#Response.to_vhttp">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>Response<span class="token punctuation">)</span> <span class="token function">to_vhttp</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Response</code></pre>
+<p>Convert to V's Response</p>
+
+</section>
+
+		<section id="UploadConfig" class="doc-node">
+			<div class="title"><h2>struct UploadConfig <a href="#UploadConfig">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">UploadConfig</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	max_file_size   <span class="token builtin">i64</span> <span class="token operator">=</span> <span class="token number">10</span> <span class="token operator">*</span> <span class="token number">1024</span> <span class="token operator">*</span> <span class="token number">1024</span> <span class="token comment">// 10MB default</span>
+	max_memory      <span class="token builtin">i64</span> <span class="token operator">=</span> <span class="token number">5</span> <span class="token operator">*</span> <span class="token number">1024</span> <span class="token operator">*</span> <span class="token number">1024</span>  <span class="token comment">// 5MB in memory, rest on disk</span>
+	allowed_types   <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span> <span class="token comment">// Empty = allow all</span>
+	temp_dir        <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'/tmp'</span> <span class="token comment">// Temporary upload directory</span>
+	keep_extensions <span class="token builtin">bool</span>   <span class="token operator">=</span> <span class="token boolean">true</span>   <span class="token comment">// Preserve original file extensions</span>
+<span class="token punctuation">}</span></code></pre>
+<p>UploadConfig configures file upload behavior</p>
+
+</section>
+
+		<section id="UploadedFile" class="doc-node">
+			<div class="title"><h2>struct UploadedFile <a href="#UploadedFile">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">UploadedFile</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	field_name   <span class="token builtin">string</span>            <span class="token comment">// Form field name</span>
+	filename     <span class="token builtin">string</span>            <span class="token comment">// Original filename from client</span>
+	content_type <span class="token builtin">string</span>            <span class="token comment">// MIME type</span>
+	size         <span class="token builtin">i64</span>               <span class="token comment">// File size in bytes</span>
+	headers      <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token builtin">string</span> <span class="token comment">// Part headers</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	temp_path <span class="token builtin">string</span> <span class="token comment">// Temporary file path on disk</span>
+<span class="token punctuation">}</span></code></pre>
+<p>UploadedFile represents a file uploaded via multipart/form-data</p>
+
+</section>
+
+
+						<div class="footer">Powered by vdoc. Generated on: 4 Nov 2025 10:24:13</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+		<script src="doc.js"></script>
+		<script async src="search_index.js"></script>
+	</body>
+</html>

@@ -1,0 +1,76 @@
+<div class="container">
+	<div style="text-align: center; margin: 50px 0;">
+		<h1 style="font-size: 3em; color: #2c3e50; margin-bottom: 20px;">
+			Welcome to ${app_name}! 🚀
+		</h1>
+		<p style="font-size: 1.2em; color: #7f8c8d;">
+			A modern web application built with <strong>Varel</strong>
+		</p>
+	</div>
+
+	<div style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); padding: 30px; border-radius: 10px; margin: 30px 0; border-left: 4px solid #667eea;">
+		<h2 style="color: #2c3e50; margin-bottom: 15px;">✨ About This Application</h2>
+		<p style="margin-bottom: 10px;">
+			This is a <strong>Varel</strong> web application - a high-performance,
+			modern web framework for the V programming language.
+		</p>
+		<p>
+			This page demonstrates VeeMarker's layout system with
+			<strong>reusable header and footer components</strong>.
+		</p>
+	</div>
+
+	<div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin: 30px 0;">
+		<h2 style="color: #2c3e50; margin-bottom: 20px;">🎯 Quick Start Examples</h2>
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+			<a href="/hello/world" style="display: block; padding: 20px; background: #3498db; color: white; text-align: center; border-radius: 8px; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s;">
+				👋 Hello World
+			</a>
+			<a href="/api/v1/status" style="display: block; padding: 20px; background: #2ecc71; color: white; text-align: center; border-radius: 8px; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s;">
+				📊 API Status
+			</a>
+			<a href="/health" style="display: block; padding: 20px; background: #e74c3c; color: white; text-align: center; border-radius: 8px; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s;">
+				💚 Health Check
+			</a>
+		</div>
+	</div>
+
+	<div style="background: #ecf0f1; padding: 30px; border-radius: 10px; margin: 30px 0;">
+		<h2 style="color: #2c3e50; margin-bottom: 20px;">📚 Getting Started</h2>
+		<ul style="list-style: none; padding: 0;">
+			<li style="padding: 10px 0; border-bottom: 1px solid #bdc3c7;">
+				📝 Edit <code style="background: #fff; padding: 4px 8px; border-radius: 4px;">controllers/home.v</code> to modify routes
+			</li>
+			<li style="padding: 10px 0; border-bottom: 1px solid #bdc3c7;">
+				🎨 Views are in <code style="background: #fff; padding: 4px 8px; border-radius: 4px;">views/</code> directory
+			</li>
+			<li style="padding: 10px 0; border-bottom: 1px solid #bdc3c7;">
+				📐 Layouts in <code style="background: #fff; padding: 4px 8px; border-radius: 4px;">views/layouts/</code>
+			</li>
+			<li style="padding: 10px 0; border-bottom: 1px solid #bdc3c7;">
+				🧩 Shared components in <code style="background: #fff; padding: 4px 8px; border-radius: 4px;">views/shared/</code>
+			</li>
+			<li style="padding: 10px 0;">
+				⚙️ Configuration in <code style="background: #fff; padding: 4px 8px; border-radius: 4px;">config/config.toml</code>
+			</li>
+		</ul>
+	</div>
+
+	<div style="background: linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%); padding: 25px; border-radius: 10px; margin: 30px 0; text-align: center;">
+		<h3 style="color: #2c3e50; margin-bottom: 10px;">🎨 VeeMarker Template Features</h3>
+		<p style="color: #7f8c8d;">
+			This page uses <strong>layouts</strong>, <strong>includes</strong>, and <strong>variable interpolation</strong>
+		</p>
+	</div>
+</div>
+
+<style>
+	a:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+	}
+	code {
+		font-family: 'Courier New', monospace;
+		font-size: 0.9em;
+	}
+</style>

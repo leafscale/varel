@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="x-ua-compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>app | vdoc</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+		<link rel="manifest" href="site.webmanifest" />
+		<link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+		<meta name="msapplication-TileColor" content="#da532c" />
+		<meta name="theme-color" content="#ffffff" />
+		<link rel="stylesheet" href="doc.css" />
+		<link rel="stylesheet" href="normalize.css" />
+		<script src="dark-mode.js"></script>
+	</head>
+
+	<body>
+		<div><a id="skip-to-content-link" href="#main-content">Skip to content</a></div>
+		<div id="page">
+			<header class="doc-nav hidden">
+				<div class="heading-container">
+					<div class="heading">
+						<div class="info">
+							<div class="module">app</div>
+							<div class="toggle-version-container">
+								<span> f001561</span>
+								<div
+									id="dark-mode-toggle"
+									role="switch"
+									aria-checked="false"
+									aria-label="Toggle dark mode"
+								>
+									<svg xmlns="http://www.w3.org/2000/svg" class="light-icon" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dark-icon" enable-background="new 0 0 24 24" height="24" viewBox="0 0 24 24" width="24"><g><rect fill="none" height="24" width="24"/></g><g><g><g><path d="M11.1,12.08C8.77,7.57,10.6,3.6,11.63,2.01C6.27,2.2,1.98,6.59,1.98,12c0,0.14,0.02,0.28,0.02,0.42 C2.62,12.15,3.29,12,4,12c1.66,0,3.18,0.83,4.1,2.15C9.77,14.63,11,16.17,11,18c0,1.52-0.87,2.83-2.12,3.51 c0.98,0.32,2.03,0.5,3.11,0.5c3.5,0,6.58-1.8,8.37-4.52C18,17.72,13.38,16.52,11.1,12.08z"/></g><path d="M7,16l-0.18,0C6.4,14.84,5.3,14,4,14c-1.66,0-3,1.34-3,3s1.34,3,3,3c0.62,0,2.49,0,3,0c1.1,0,2-0.9,2-2 C9,16.9,8.1,16,7,16z"/></g></g></svg>
+
+								</div>
+							</div>
+							<svg xmlns="http://www.w3.org/2000/svg" id="toggle-menu" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+
+						</div>
+						<div id="search">
+							<input type="text" placeholder="Search... (beta)" autocomplete="off" />
+						</div>
+					</div>
+				</div>
+				<nav class="search hidden"></nav>
+				<nav class="content hidden">
+					<ul>
+						<li class="open"><a href="#readme_app">README</a></li>
+<li class="open"><a href="#default_config">fn default_config</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#load_config">fn load_config</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new">fn new</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#App">struct App</a>        <ul>
+<li><a href="#App.config_file">fn config_file</a></li>
+<li><a href="#App.use_middleware">fn use_middleware</a></li>
+<li><a href="#App.templates">fn templates</a></li>
+<li><a href="#App.database">fn database</a></li>
+<li><a href="#App.get">fn get</a></li>
+<li><a href="#App.post">fn post</a></li>
+<li><a href="#App.put">fn put</a></li>
+<li><a href="#App.delete">fn delete</a></li>
+<li><a href="#App.patch">fn patch</a></li>
+<li><a href="#App.head">fn head</a></li>
+<li><a href="#App.options">fn options</a></li>
+<li><a href="#App.group">fn group</a></li>
+<li><a href="#App.static">fn static</a></li>
+<li><a href="#App.listen">fn listen</a></li>
+<li><a href="#App.close">fn close</a></li>
+</ul>
+</li>
+<li class="open"><a href="#AppConfig">struct AppConfig</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#Config">struct Config</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#LoggingConfig">struct LoggingConfig</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#ServerConfig">struct ServerConfig</a>        <ul>
+<li><a href="#ServerConfig.read_timeout">fn read_timeout</a></li>
+<li><a href="#ServerConfig.write_timeout">fn write_timeout</a></li>
+</ul>
+</li>
+<li class="open"><a href="#StaticConfig">struct StaticConfig</a>        <ul>
+</ul>
+</li>
+
+					</ul>
+				</nav>
+			</header>
+			<div class="doc-scrollview" tabindex="-1" id="main-content">
+				<div class="doc-container">
+					<div class="doc-content">
+								<section id="readme_app" class="doc-node">
+			<div class="title"><h1> app <a href="#readme_app">#</a></h1></div>
+
+
+</section>
+
+		<section id="default_config" class="doc-node">
+			<div class="title"><h2>fn default_config <a href="#default_config">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">default_config</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Config</code></pre>
+<p>default_config returns default configuration</p>
+
+</section>
+
+		<section id="load_config" class="doc-node">
+			<div class="title"><h2>fn load_config <a href="#load_config">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">load_config</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span>Config</code></pre>
+<p>load_config loads configuration from a TOML file</p>
+
+</section>
+
+		<section id="new" class="doc-node">
+			<div class="title"><h2>fn new <a href="#new">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new</span><span class="token punctuation">(</span>name <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">&</span>App</code></pre>
+<p>new creates a new Varel application</p>
+
+</section>
+
+		<section id="App" class="doc-node">
+			<div class="title"><h2>struct App <a href="#App">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">App</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	name      <span class="token builtin">string</span>
+	config    Config
+	router    <span class="token operator">&</span>router<span class="token punctuation">.</span>Router
+	renderer  <span class="token operator">&</span>templates<span class="token punctuation">.</span>Renderer <span class="token operator">=</span> <span class="token keyword">unsafe</span> <span class="token punctuation">{</span> <span class="token keyword">nil</span> <span class="token punctuation">}</span> <span class="token comment">// Template renderer (optional)</span>
+	db_config vareldb<span class="token punctuation">.</span>Config <span class="token comment">// Database config (passed to workers)</span>
+	has_db    <span class="token builtin">bool</span>           <span class="token comment">// Flag: database configured</span>
+<span class="token punctuation">}</span></code></pre>
+<p>App is the main application structure</p>
+
+</section>
+
+		<section id="App.config_file" class="doc-node">
+			<div class="title"><h2>fn (App) config_file <a href="#App.config_file">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> a App<span class="token punctuation">)</span> <span class="token function">config_file</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">&</span>App</code></pre>
+<p>config_file loads configuration from a TOML file</p>
+
+</section>
+
+		<section id="App.use_middleware" class="doc-node">
+			<div class="title"><h2>fn (App) use_middleware <a href="#App.use_middleware">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> a App<span class="token punctuation">)</span> <span class="token function">use_middleware</span><span class="token punctuation">(</span>mw middleware<span class="token punctuation">.</span>IMiddleware<span class="token punctuation">)</span> <span class="token operator">&</span>App</code></pre>
+<p>use_middleware adds struct-based middleware to the application (v0.2.0+) This is the new preferred way to register middleware</p>
+
+</section>
+
+		<section id="App.templates" class="doc-node">
+			<div class="title"><h2>fn (App) templates <a href="#App.templates">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> a App<span class="token punctuation">)</span> <span class="token function">templates</span><span class="token punctuation">(</span>config templates<span class="token punctuation">.</span>RendererConfig<span class="token punctuation">)</span> <span class="token operator">&</span>App</code></pre>
+<p>templates configures the template renderer</p>
+
+</section>
+
+		<section id="App.database" class="doc-node">
+			<div class="title"><h2>fn (App) database <a href="#App.database">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> a App<span class="token punctuation">)</span> <span class="token function">database</span><span class="token punctuation">(</span>config vareldb<span class="token punctuation">.</span>Config<span class="token punctuation">)</span> <span class="token operator">&</span>App</code></pre>
+<p>database stores database configuration for lazy initialization The actual connection pool will be created when the server starts (in listen())</p>
+
+</section>
+
+		<section id="App.get" class="doc-node">
+			<div class="title"><h2>fn (App) get <a href="#App.get">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> a App<span class="token punctuation">)</span> <span class="token function">get</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>HTTP method handlers</p>
+
+</section>
+
+		<section id="App.post" class="doc-node">
+			<div class="title"><h2>fn (App) post <a href="#App.post">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> a App<span class="token punctuation">)</span> <span class="token function">post</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+
+
+</section>
+
+		<section id="App.put" class="doc-node">
+			<div class="title"><h2>fn (App) put <a href="#App.put">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> a App<span class="token punctuation">)</span> <span class="token function">put</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+
+
+</section>
+
+		<section id="App.delete" class="doc-node">
+			<div class="title"><h2>fn (App) delete <a href="#App.delete">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> a App<span class="token punctuation">)</span> <span class="token function">delete</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+
+
+</section>
+
+		<section id="App.patch" class="doc-node">
+			<div class="title"><h2>fn (App) patch <a href="#App.patch">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> a App<span class="token punctuation">)</span> <span class="token function">patch</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+
+
+</section>
+
+		<section id="App.head" class="doc-node">
+			<div class="title"><h2>fn (App) head <a href="#App.head">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> a App<span class="token punctuation">)</span> <span class="token function">head</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+
+
+</section>
+
+		<section id="App.options" class="doc-node">
+			<div class="title"><h2>fn (App) options <a href="#App.options">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> a App<span class="token punctuation">)</span> <span class="token function">options</span><span class="token punctuation">(</span>path <span class="token builtin">string</span><span class="token punctuation">,</span> handler http<span class="token punctuation">.</span>HandlerFunc<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+
+
+</section>
+
+		<section id="App.group" class="doc-node">
+			<div class="title"><h2>fn (App) group <a href="#App.group">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> a App<span class="token punctuation">)</span> <span class="token function">group</span><span class="token punctuation">(</span>prefix <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">&</span>router<span class="token punctuation">.</span>RouterGroup</code></pre>
+<p>group creates a new route group with path prefix</p>
+
+</section>
+
+		<section id="App.static" class="doc-node">
+			<div class="title"><h2>fn (App) static <a href="#App.static">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> a App<span class="token punctuation">)</span> <span class="token keyword">static</span><span class="token punctuation">(</span>url_path <span class="token builtin">string</span><span class="token punctuation">,</span> root <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>static serves static files from a directory</p>
+
+</section>
+
+		<section id="App.listen" class="doc-node">
+			<div class="title"><h2>fn (App) listen <a href="#App.listen">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> a App<span class="token punctuation">)</span> <span class="token function">listen</span><span class="token punctuation">(</span>addr <span class="token builtin">string</span><span class="token punctuation">)</span></code></pre>
+<p>listen starts the single-process HTTP server using picoev</p>
+
+</section>
+
+		<section id="App.close" class="doc-node">
+			<div class="title"><h2>fn (App) close <a href="#App.close">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> a App<span class="token punctuation">)</span> <span class="token function">close</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>close gracefully shuts down the server</p>
+<p>Note: Shutdown is handled by signal handlers in master process</p>
+
+</section>
+
+		<section id="AppConfig" class="doc-node">
+			<div class="title"><h2>struct AppConfig <a href="#AppConfig">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">AppConfig</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	name <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'Varel App'</span>
+	env  <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'development'</span> <span class="token comment">// development, production, test</span>
+<span class="token punctuation">}</span></code></pre>
+
+
+</section>
+
+		<section id="Config" class="doc-node">
+			<div class="title"><h2>struct Config <a href="#Config">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">Config</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	app     AppConfig
+	server  ServerConfig
+	logging LoggingConfig
+	<span class="token keyword">static</span>  StaticConfig
+<span class="token punctuation">}</span></code></pre>
+<p>Config holds all application configuration</p>
+
+</section>
+
+		<section id="LoggingConfig" class="doc-node">
+			<div class="title"><h2>struct LoggingConfig <a href="#LoggingConfig">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">LoggingConfig</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	level  <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'info'</span> <span class="token comment">// debug, info, warn, error</span>
+	format <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'dev'</span>  <span class="token comment">// dev, json</span>
+<span class="token punctuation">}</span></code></pre>
+
+
+</section>
+
+		<section id="ServerConfig" class="doc-node">
+			<div class="title"><h2>struct ServerConfig <a href="#ServerConfig">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">ServerConfig</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	addr               <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">':8080'</span>
+	read_timeout_secs  <span class="token builtin">int</span>    <span class="token operator">=</span> <span class="token number">30</span>        <span class="token comment">// Timeout in seconds (TOML-compatible)</span>
+	write_timeout_secs <span class="token builtin">int</span>    <span class="token operator">=</span> <span class="token number">30</span>        <span class="token comment">// Timeout in seconds (TOML-compatible)</span>
+	max_read           <span class="token builtin">int</span>    <span class="token operator">=</span> 5_<span class="token number">5000000</span> <span class="token comment">// Max request size (5MB default, for file uploads)</span>
+	max_write          <span class="token builtin">int</span>    <span class="token operator">=</span> 1<span class="token number">16384</span>    <span class="token comment">// Max response size (16KB default)</span>
+<span class="token punctuation">}</span></code></pre>
+
+
+</section>
+
+		<section id="ServerConfig.read_timeout" class="doc-node">
+			<div class="title"><h2>fn (ServerConfig) read_timeout <a href="#ServerConfig.read_timeout">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>sc ServerConfig<span class="token punctuation">)</span> <span class="token function">read_timeout</span><span class="token punctuation">(</span><span class="token punctuation">)</span> time<span class="token punctuation">.</span>Duration</code></pre>
+<p>Helper methods for time.Duration conversion</p>
+
+</section>
+
+		<section id="ServerConfig.write_timeout" class="doc-node">
+			<div class="title"><h2>fn (ServerConfig) write_timeout <a href="#ServerConfig.write_timeout">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>sc ServerConfig<span class="token punctuation">)</span> <span class="token function">write_timeout</span><span class="token punctuation">(</span><span class="token punctuation">)</span> time<span class="token punctuation">.</span>Duration</code></pre>
+
+
+</section>
+
+		<section id="StaticConfig" class="doc-node">
+			<div class="title"><h2>struct StaticConfig <a href="#StaticConfig">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">StaticConfig</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	enabled      <span class="token builtin">bool</span>   <span class="token operator">=</span> <span class="token boolean">true</span>
+	path         <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'/assets'</span>
+	root         <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'./public'</span>
+	max_age      <span class="token builtin">int</span>    <span class="token operator">=</span> <span class="token number">3600</span>
+	enable_etag  <span class="token builtin">bool</span>   <span class="token operator">=</span> <span class="token boolean">true</span>
+	enable_index <span class="token builtin">bool</span>   <span class="token operator">=</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span></code></pre>
+
+
+</section>
+
+
+						<div class="footer">Powered by vdoc. Generated on: 4 Nov 2025 10:24:13</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+		<script src="doc.js"></script>
+		<script async src="search_index.js"></script>
+	</body>
+</html>

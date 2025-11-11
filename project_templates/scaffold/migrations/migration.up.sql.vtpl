@@ -1,0 +1,16 @@
+-- Create ${TABLE_NAME} table
+-- Generated: ${TIMESTAMP}
+
+CREATE TABLE ${TABLE_NAME} (
+    id SERIAL PRIMARY KEY,<#list FIELDS as field>
+    ${field.name} ${field.sql_type}<#if field.required> NOT NULL</#if>,</#list>
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create indexes<#list FIELDS as field><#if field.indexed>
+CREATE INDEX idx_${TABLE_NAME}_${field.name} ON ${TABLE_NAME}(${field.name});</#if></#list>
+
+-- Add comments
+COMMENT ON TABLE ${TABLE_NAME} IS '${RESOURCE_NAME} table - scaffolded by Varel';<#list FIELDS as field>
+COMMENT ON COLUMN ${TABLE_NAME}.${field.name} IS '${field.comment}';</#list>

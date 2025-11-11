@@ -1,0 +1,89 @@
+module main
+
+import leafscale.varel.app as varel_app
+import leafscale.varel.http
+import leafscale.varel.middleware
+import time
+import controllers
+
+// Module-level route wrapper functions
+// Controllers are instantiated per-request
+fn route_home_index(mut ctx http.Context) http.Response {
+	mut ctrl := controllers.HomeController{}
+	return ctrl.index(mut ctx)
+}
+
+fn route_home_hello(mut ctx http.Context) http.Response {
+	mut ctrl := controllers.HomeController{}
+	return ctrl.hello(mut ctx)
+}
+
+fn route_api_status(mut ctx http.Context) http.Response {
+	mut ctrl := controllers.ApiController{}
+	return ctrl.status(mut ctx)
+}
+
+// register_routes sets up all application routes
+// This file serves as a map of your application's HTTP interface
+// As your application grows, all routes are defined here in one place
+fn register_routes(mut app &varel_app.App) ! {
+	// ========================================
+	// Public Routes
+	// ========================================
+
+	// Home page
+	app.get('/', route_home_index)!
+
+	// Hello page with URL parameter
+	app.get('/hello/:name', route_home_hello)!
+
+	// Health check endpoint (for load balancers and monitoring)
+	app.get('/health', fn (mut ctx http.Context) http.Response {
+		return ctx.json_response(200, {
+			'status': 'ok'
+			'timestamp': time.now().unix().str()
+		})
+	})!
+
+	// ========================================
+	// API Routes (versioned with CORS)
+	// ========================================
+
+	mut api_v1 := app.group('/api/v1')
+
+	// CORS middleware
+	mut cors_mw := middleware.new_cors_middleware(middleware.CORSConfig{})
+	api_v1.use_middleware(cors_mw)
+
+	// API status endpoint
+	api_v1.get('/status', route_api_status)!
+
+	// ========================================
+	// Add Your Routes Below
+	// ========================================
+
+	// Example: Admin routes (requires authentication)
+	// mut admin := app.group('/admin')
+	// admin.use(middleware.auth_required())
+	// admin.get('/dashboard', fn [mut admin_ctrl] (mut ctx http.Context) http.Response {
+	// 	return admin_ctrl.dashboard(mut ctx)
+	// })!
+
+	// Example: Resource routes (RESTful CRUD)
+	// mut products := app.group('/products')
+	// products.get('/', fn [mut products_ctrl] (mut ctx http.Context) http.Response {
+	// 	return products_ctrl.index(mut ctx)
+	// })!
+	// products.get('/:id', fn [mut products_ctrl] (mut ctx http.Context) http.Response {
+	// 	return products_ctrl.show(mut ctx)
+	// })!
+	// products.post('/', fn [mut products_ctrl] (mut ctx http.Context) http.Response {
+	// 	return products_ctrl.create(mut ctx)
+	// })!
+	// products.put('/:id', fn [mut products_ctrl] (mut ctx http.Context) http.Response {
+	// 	return products_ctrl.update(mut ctx)
+	// })!
+	// products.delete('/:id', fn [mut products_ctrl] (mut ctx http.Context) http.Response {
+	// 	return products_ctrl.delete(mut ctx)
+	// })!
+}

@@ -1,0 +1,135 @@
+module main
+
+import os
+import toml
+
+// Config holds application configuration loaded from TOML
+struct Config {
+pub mut:
+	app      AppConfig      @[toml: 'app']
+	server   ServerConfig   @[toml: 'server']
+	database DatabaseConfig @[toml: 'database']
+	session  SessionConfig  @[toml: 'session']
+}
+
+// AppConfig holds app-specific settings
+struct AppConfig {
+pub mut:
+	name string @[toml: 'name']
+	env  string = 'development' @[toml: 'env']
+}
+
+// ServerConfig holds server settings
+struct ServerConfig {
+pub mut:
+	host               string = '0.0.0.0' @[toml: 'host']
+	port               string = '8080'    @[toml: 'port']
+	read_timeout_secs  int    = 30        @[toml: 'read_timeout_secs']
+	write_timeout_secs int    = 30        @[toml: 'write_timeout_secs']
+	max_read           int    = 5000000   @[toml: 'max_read']   // 5MB default
+	max_write          int    = 16384     @[toml: 'max_write']  // 16KB default
+}
+
+// DatabaseConfig holds database settings
+struct DatabaseConfig {
+pub mut:
+	host            string = 'localhost' @[toml: 'host']
+	port            int    = 5432        @[toml: 'port']
+	database        string                @[toml: 'database']
+	user            string = 'postgres'   @[toml: 'user']
+	password        string                @[toml: 'password']
+	sslmode         string = 'prefer'     @[toml: 'sslmode']
+	connect_timeout int    = 30           @[toml: 'connect_timeout']
+}
+
+// SessionConfig holds session settings
+struct SessionConfig {
+pub mut:
+	cookie_name string = 'varel_session'   @[toml: 'cookie_name']
+	max_age     int    = 86400             @[toml: 'max_age']     // 24 hours
+	secure      bool                       @[toml: 'secure']
+	http_only   bool   = true              @[toml: 'http_only']
+	same_site   string = 'strict'          @[toml: 'same_site']   // lax, strict, none
+	path        string = '/'               @[toml: 'path']
+	domain      string                     @[toml: 'domain']
+}
+
+// load_config loads configuration from TOML file
+fn load_config(path string) !Config {
+	if !os.exists(path) {
+		return error('Config file not found: ${path}')
+	}
+
+	doc := toml.parse_file(path)!
+
+	// Manually parse TOML sections (reflect() doesn't work with nested structs)
+	mut cfg := Config{}
+
+	// Parse [app] section
+	app_section := doc.value('app').as_map()
+	cfg.app.name = app_section['name'] or { toml.Any('') }.string()
+	cfg.app.env = app_section['env'] or { toml.Any('development') }.string()
+
+	// Parse [server] section
+	server_section := doc.value('server').as_map()
+	cfg.server.host = server_section['host'] or { toml.Any('0.0.0.0') }.string()
+	cfg.server.port = server_section['port'] or { toml.Any('8080') }.string()
+	cfg.server.read_timeout_secs = server_section['read_timeout_secs'] or { toml.Any(30) }.int()
+	cfg.server.write_timeout_secs = server_section['write_timeout_secs'] or { toml.Any(30) }.int()
+	cfg.server.max_read = server_section['max_read'] or { toml.Any(5000000) }.int()
+	cfg.server.max_write = server_section['max_write'] or { toml.Any(16384) }.int()
+
+	// Parse [database] section
+	db_section := doc.value('database').as_map()
+	cfg.database.host = db_section['host'] or { toml.Any('localhost') }.string()
+	cfg.database.port = db_section['port'] or { toml.Any(5432) }.int()
+	cfg.database.database = db_section['database'] or { toml.Any('') }.string()
+	cfg.database.user = db_section['user'] or { toml.Any('postgres') }.string()
+	cfg.database.password = db_section['password'] or { toml.Any('') }.string()
+	cfg.database.sslmode = db_section['sslmode'] or { toml.Any('prefer') }.string()
+	cfg.database.connect_timeout = db_section['connect_timeout'] or { toml.Any(30) }.int()
+
+	// Parse [session] section
+	session_section := doc.value('session').as_map()
+	cfg.session.cookie_name = session_section['cookie_name'] or { toml.Any('varel_session') }.string()
+	cfg.session.max_age = session_section['max_age'] or { toml.Any(86400) }.int()
+	cfg.session.secure = session_section['secure'] or { toml.Any(false) }.bool()
+	cfg.session.http_only = session_section['http_only'] or { toml.Any(true) }.bool()
+	cfg.session.same_site = session_section['same_site'] or { toml.Any('strict') }.string()
+	cfg.session.path = session_section['path'] or { toml.Any('/') }.string()
+	cfg.session.domain = session_section['domain'] or { toml.Any('') }.string()
+
+	// Apply environment variable overrides
+	env_var := os.getenv('VAREL_ENV')
+	if env_var != '' {
+		cfg.app.env = env_var
+	}
+
+	// Server overrides
+	port_env := os.getenv('PORT')
+	if port_env != '' {
+		cfg.server.port = port_env
+	}
+
+	db_host := os.getenv('DB_HOST')
+	if db_host != '' {
+		cfg.database.host = db_host
+	}
+
+	db_name := os.getenv('DB_NAME')
+	if db_name != '' {
+		cfg.database.database = db_name
+	}
+
+	db_user := os.getenv('DB_USER')
+	if db_user != '' {
+		cfg.database.user = db_user
+	}
+
+	db_password := os.getenv('DB_PASSWORD')
+	if db_password != '' {
+		cfg.database.password = db_password
+	}
+
+	return cfg
+}

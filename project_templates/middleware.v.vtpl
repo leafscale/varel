@@ -1,0 +1,62 @@
+module main
+
+import leafscale.varel.app as varel_app
+import leafscale.varel.middleware
+// import leafscale.varel.session  // Uncomment when enabling session middleware
+import leafscale.varel.vareldb
+
+// configure_middleware sets up global middleware
+// Middleware runs on every request in the order defined here
+fn configure_middleware(mut app &varel_app.App, cfg Config, mut db &vareldb.DB) {
+	// Request logging (development and production)
+	mut logger := middleware.new_logger_middleware(middleware.LoggerConfig{})
+	app.use_middleware(logger)
+
+	// Panic recovery (catch crashes and return 500 errors)
+	mut recovery := middleware.new_recovery_middleware(middleware.RecoveryConfig{})
+	app.use_middleware(recovery)
+
+	// Method override (enable PUT/DELETE via POST forms)
+	// Allows HTML forms to send PUT/PATCH/DELETE via _method parameter
+	mut method_override := middleware.new_method_override_middleware(middleware.MethodOverrideConfig{})
+	app.use_middleware(method_override)
+
+	// Request ID tracking (for logging and debugging)
+	mut request_id := middleware.new_request_id_middleware(middleware.RequestIDConfig{})
+	app.use_middleware(request_id)
+
+	// Session management (PostgreSQL-backed with JSONB storage)
+	// Uncomment to enable sessions for authentication
+	// IMPORTANT: Run 'varel db migrate' first to create sessions table
+	//
+	// session_cfg := session.Config{
+	// 	cookie_name: cfg.session.cookie_name
+	// 	max_age: cfg.session.max_age
+	// 	secure: cfg.session.secure
+	// 	http_only: cfg.session.http_only
+	// 	same_site: match cfg.session.same_site {
+	// 		'strict' { .strict }
+	// 		'none' { .none }
+	// 		else { .lax }
+	// 	}
+	// 	path: cfg.session.path
+	// 	domain: cfg.session.domain
+	// 	db_conn: unsafe { db }  // Database connection required
+	// }
+	// mut session_mw := middleware.new_session_middleware(session_cfg, mut db)!
+	// app.use_middleware(session_mw)
+
+	// Add more middleware as your application grows:
+	//
+	// CSRF protection (uncomment for production)
+	// mut csrf := middleware.new_csrf_middleware(middleware.CSRFConfig{})
+	// app.use_middleware(csrf)
+	//
+	// Rate limiting (prevent abuse)
+	// mut rate_limit := middleware.new_rate_limit_middleware(middleware.RateLimitConfig{})
+	// app.use_middleware(rate_limit)
+	//
+	// Compression (gzip responses)
+	// mut compression := middleware.new_compression_middleware(middleware.CompressionConfig{})
+	// app.use_middleware(compression)
+}

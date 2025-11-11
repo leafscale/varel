@@ -1,0 +1,119 @@
+/******************************************************************************
+   Varel Scaffolded Model: ${RESOURCE_NAME}
+   Generated: ${TIMESTAMP}
+******************************************************************************/
+
+module models
+
+import leafscale.varel.vareldb
+import time
+
+// ${RESOURCE_NAME} represents a ${RESOURCE_NAME_LOWER} record
+pub struct ${RESOURCE_NAME} {
+pub mut:
+	id         int<#list FIELDS as field>
+	${field.name} ${field.v_type}</#list>
+	created_at time.Time
+	updated_at time.Time
+}
+
+// New${RESOURCE_NAME} is used for creating new ${RESOURCE_NAME_LOWER}
+pub struct New${RESOURCE_NAME} {
+pub:<#list FIELDS as field>
+	${field.name} ${field.v_type}</#list>
+}
+
+// all_${RESOURCE_NAME_LOWER} returns all ${RESOURCE_NAME_LOWER} from the database
+pub fn all_${RESOURCE_NAME_LOWER}(mut db vareldb.DB) ![]${RESOURCE_NAME} {
+	results := db.exec('SELECT * FROM ${TABLE_NAME} ORDER BY created_at DESC')!
+
+	mut ${RESOURCE_NAME_LOWER} := []${RESOURCE_NAME}{}
+	for row in results {
+		// Strip microseconds from PostgreSQL timestamps (YYYY-MM-DD HH:mm:ss.SSSSSS -> YYYY-MM-DD HH:mm:ss)
+		created_str := vareldb.to_string(row.vals[${FIELDS_SIZE + 1}], '').split('.')[0]
+		updated_str := vareldb.to_string(row.vals[${FIELDS_SIZE + 2}], '').split('.')[0]
+
+		${RESOURCE_NAME_LOWER} << ${RESOURCE_NAME}{
+			id: vareldb.to_int(row.vals[0])!<#list FIELDS as field>
+			${field.name}: <#if field.type == 'int'>vareldb.to_int(row.vals[${field.index + 1}])!<#elseif field.type == 'f64'>vareldb.to_f64(row.vals[${field.index + 1}])!<#elseif field.type == 'bool'>vareldb.to_bool(row.vals[${field.index + 1}])!<#else>vareldb.to_string(row.vals[${field.index + 1}], '')</#if></#list>
+			created_at: time.parse_format(created_str, 'YYYY-MM-DD HH:mm:ss')!
+			updated_at: time.parse_format(updated_str, 'YYYY-MM-DD HH:mm:ss')!
+		}
+	}
+
+	return ${RESOURCE_NAME_LOWER}
+}
+
+// find_${RESOURCE_NAME_LOWER} finds a ${RESOURCE_NAME_LOWER} by ID
+pub fn find_${RESOURCE_NAME_LOWER}(mut db vareldb.DB, id int) !${RESOURCE_NAME} {
+	results := db.exec_params('SELECT * FROM ${TABLE_NAME} WHERE id = $1', [id.str()])!
+
+	if results.len == 0 {
+		return error('${RESOURCE_NAME} not found')
+	}
+
+	row := results[0]
+
+	// Strip microseconds from PostgreSQL timestamps
+	created_str := vareldb.to_string(row.vals[${FIELDS_SIZE + 1}], '').split('.')[0]
+	updated_str := vareldb.to_string(row.vals[${FIELDS_SIZE + 2}], '').split('.')[0]
+
+	return ${RESOURCE_NAME}{
+		id: vareldb.to_int(row.vals[0])!<#list FIELDS as field>
+		${field.name}: <#if field.type == 'int'>vareldb.to_int(row.vals[${field.index + 1}])!<#elseif field.type == 'f64'>vareldb.to_f64(row.vals[${field.index + 1}])!<#elseif field.type == 'bool'>vareldb.to_bool(row.vals[${field.index + 1}])!<#else>vareldb.to_string(row.vals[${field.index + 1}], '')</#if></#list>
+		created_at: time.parse_format(created_str, 'YYYY-MM-DD HH:mm:ss')!
+		updated_at: time.parse_format(updated_str, 'YYYY-MM-DD HH:mm:ss')!
+	}
+}
+
+// create_${RESOURCE_NAME_LOWER} creates a new ${RESOURCE_NAME_LOWER}
+pub fn create_${RESOURCE_NAME_LOWER}(mut db vareldb.DB, new_${RESOURCE_NAME_LOWER} New${RESOURCE_NAME}) !${RESOURCE_NAME} {
+	now := time.now()
+
+	results := db.exec_params('
+		INSERT INTO ${TABLE_NAME} (<#list FIELDS as field>${field.name}<#if field_has_next>, </#if></#list>, created_at, updated_at)
+		VALUES (<#list FIELDS as field>$${field.index + 1}<#if field_has_next>, </#if></#list>, $${FIELDS_SIZE + 1}, $${FIELDS_SIZE + 2})
+		RETURNING *
+	', [<#list FIELDS as field>
+		new_${RESOURCE_NAME_LOWER}.${field.name}.str(),</#list>
+		now.format_rfc3339(),
+		now.format_rfc3339()
+	])!
+
+	if results.len == 0 {
+		return error('Failed to create ${RESOURCE_NAME_LOWER}')
+	}
+
+	row := results[0]
+
+	// Strip microseconds from PostgreSQL timestamps
+	created_str := vareldb.to_string(row.vals[${FIELDS_SIZE + 1}], '').split('.')[0]
+	updated_str := vareldb.to_string(row.vals[${FIELDS_SIZE + 2}], '').split('.')[0]
+
+	return ${RESOURCE_NAME}{
+		id: vareldb.to_int(row.vals[0])!<#list FIELDS as field>
+		${field.name}: <#if field.type == 'int'>vareldb.to_int(row.vals[${field.index + 1}])!<#elseif field.type == 'f64'>vareldb.to_f64(row.vals[${field.index + 1}])!<#elseif field.type == 'bool'>vareldb.to_bool(row.vals[${field.index + 1}])!<#else>vareldb.to_string(row.vals[${field.index + 1}], '')</#if></#list>
+		created_at: time.parse_format(created_str, 'YYYY-MM-DD HH:mm:ss')!
+		updated_at: time.parse_format(updated_str, 'YYYY-MM-DD HH:mm:ss')!
+	}
+}
+
+// update_${RESOURCE_NAME_LOWER} updates an existing ${RESOURCE_NAME_LOWER}
+pub fn update_${RESOURCE_NAME_LOWER}(mut db vareldb.DB, ${RESOURCE_NAME_LOWER} ${RESOURCE_NAME}) ! {
+	now := time.now()
+
+	db.exec_params('
+		UPDATE ${TABLE_NAME}
+		SET <#list FIELDS as field>${field.name} = $${field.index + 1}<#if field_has_next>, </#if></#list>, updated_at = $${FIELDS_SIZE + 1}
+		WHERE id = $${FIELDS_SIZE + 2}
+	', [<#list FIELDS as field>
+		${RESOURCE_NAME_LOWER}.${field.name}.str(),</#list>
+		now.format_rfc3339(),
+		${RESOURCE_NAME_LOWER}.id.str()
+	])!
+}
+
+// delete_${RESOURCE_NAME_LOWER} deletes a ${RESOURCE_NAME_LOWER} by ID
+pub fn delete_${RESOURCE_NAME_LOWER}(mut db vareldb.DB, id int) ! {
+	db.exec_params('DELETE FROM ${TABLE_NAME} WHERE id = $1', [id.str()])!
+}

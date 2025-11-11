@@ -1,0 +1,47 @@
+<div class="container" style="text-align: center;">
+	<div class="greeting" style="font-size: 4em; color: #2c3e50; margin: 80px 0 40px 0; animation: fadeIn 1s;">
+		👋 Hello, <span style="color: #667eea;">${name}</span>!
+	</div>
+
+	<div style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); padding: 30px; border-radius: 10px; max-width: 600px; margin: 0 auto 30px auto;">
+		<h2 style="color: #2c3e50; margin-bottom: 15px;">🎨 VeeMarker Template Demo</h2>
+		<p style="margin-bottom: 10px;">
+			This page demonstrates VeeMarker's powerful features:
+		</p>
+		<ul style="list-style: none; padding: 0; text-align: left;">
+			<li style="padding: 8px 0;">✅ <strong>Layout inheritance</strong> (header + footer)</li>
+			<li style="padding: 8px 0;">✅ <strong>Variable interpolation</strong> (<code>${'$'}{name}</code>)</li>
+			<li style="padding: 8px 0;">✅ <strong>Include directives</strong> (shared components)</li>
+			<li style="padding: 8px 0;">✅ <strong>Content sections</strong> (this page content)</li>
+		</ul>
+	</div>
+
+	<div style="background: #ecf0f1; padding: 25px; border-radius: 10px; max-width: 600px; margin: 0 auto 30px auto;">
+		<h3 style="color: #2c3e50; margin-bottom: 10px;">📍 Template Location</h3>
+		<p><code style="background: #fff; padding: 8px 12px; border-radius: 5px; display: inline-block;">views/home/hello.html</code></p>
+		<p style="margin-top: 15px; font-size: 0.95em; color: #7f8c8d;">
+			Using layout: <code style="background: #fff; padding: 4px 8px; border-radius: 4px;">views/layouts/base.html</code>
+		</p>
+	</div>
+
+	<div style="margin: 40px 0;">
+		<a href="/" style="display: inline-block; padding: 15px 30px; background: #3498db; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s;">
+			← Back to Home
+		</a>
+	</div>
+</div>
+
+<style>
+	@keyframes fadeIn {
+		from { opacity: 0; transform: translateY(-20px); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+	a:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+	}
+	code {
+		font-family: 'Courier New', monospace;
+		font-size: 0.9em;
+	}
+</style>

@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="x-ua-compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>testing | vdoc</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+		<link rel="manifest" href="site.webmanifest" />
+		<link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+		<meta name="msapplication-TileColor" content="#da532c" />
+		<meta name="theme-color" content="#ffffff" />
+		<link rel="stylesheet" href="doc.css" />
+		<link rel="stylesheet" href="normalize.css" />
+		<script src="dark-mode.js"></script>
+	</head>
+
+	<body>
+		<div><a id="skip-to-content-link" href="#main-content">Skip to content</a></div>
+		<div id="page">
+			<header class="doc-nav hidden">
+				<div class="heading-container">
+					<div class="heading">
+						<div class="info">
+							<div class="module">testing</div>
+							<div class="toggle-version-container">
+								<span> f001561</span>
+								<div
+									id="dark-mode-toggle"
+									role="switch"
+									aria-checked="false"
+									aria-label="Toggle dark mode"
+								>
+									<svg xmlns="http://www.w3.org/2000/svg" class="light-icon" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dark-icon" enable-background="new 0 0 24 24" height="24" viewBox="0 0 24 24" width="24"><g><rect fill="none" height="24" width="24"/></g><g><g><g><path d="M11.1,12.08C8.77,7.57,10.6,3.6,11.63,2.01C6.27,2.2,1.98,6.59,1.98,12c0,0.14,0.02,0.28,0.02,0.42 C2.62,12.15,3.29,12,4,12c1.66,0,3.18,0.83,4.1,2.15C9.77,14.63,11,16.17,11,18c0,1.52-0.87,2.83-2.12,3.51 c0.98,0.32,2.03,0.5,3.11,0.5c3.5,0,6.58-1.8,8.37-4.52C18,17.72,13.38,16.52,11.1,12.08z"/></g><path d="M7,16l-0.18,0C6.4,14.84,5.3,14,4,14c-1.66,0-3,1.34-3,3s1.34,3,3,3c0.62,0,2.49,0,3,0c1.1,0,2-0.9,2-2 C9,16.9,8.1,16,7,16z"/></g></g></svg>
+
+								</div>
+							</div>
+							<svg xmlns="http://www.w3.org/2000/svg" id="toggle-menu" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+
+						</div>
+						<div id="search">
+							<input type="text" placeholder="Search... (beta)" autocomplete="off" />
+						</div>
+					</div>
+				</div>
+				<nav class="search hidden"></nav>
+				<nav class="content hidden">
+					<ul>
+						<li class="open"><a href="#readme_testing">README</a></li>
+<li class="open"><a href="#build_user_fixture">fn build_user_fixture</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#load_sql_fixture">fn load_sql_fixture</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#random_string">fn random_string</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#seed_test_data">fn seed_test_data</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#truncate_tables">fn truncate_tables</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#unique_email">fn unique_email</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#unique_int">fn unique_int</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#unique_string">fn unique_string</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#TestResponse">struct TestResponse</a>        <ul>
+<li><a href="#TestResponse.assert_accepted">fn assert_accepted</a></li>
+<li><a href="#TestResponse.assert_bad_request">fn assert_bad_request</a></li>
+<li><a href="#TestResponse.assert_body_contains">fn assert_body_contains</a></li>
+<li><a href="#TestResponse.assert_body_empty">fn assert_body_empty</a></li>
+<li><a href="#TestResponse.assert_body_equals">fn assert_body_equals</a></li>
+<li><a href="#TestResponse.assert_body_not_contains">fn assert_body_not_contains</a></li>
+<li><a href="#TestResponse.assert_body_not_empty">fn assert_body_not_empty</a></li>
+<li><a href="#TestResponse.assert_client_error">fn assert_client_error</a></li>
+<li><a href="#TestResponse.assert_conflict">fn assert_conflict</a></li>
+<li><a href="#TestResponse.assert_content_type">fn assert_content_type</a></li>
+<li><a href="#TestResponse.assert_cookie">fn assert_cookie</a></li>
+<li><a href="#TestResponse.assert_cookie_exists">fn assert_cookie_exists</a></li>
+<li><a href="#TestResponse.assert_cookie_missing">fn assert_cookie_missing</a></li>
+<li><a href="#TestResponse.assert_created">fn assert_created</a></li>
+<li><a href="#TestResponse.assert_forbidden">fn assert_forbidden</a></li>
+<li><a href="#TestResponse.assert_found">fn assert_found</a></li>
+<li><a href="#TestResponse.assert_header">fn assert_header</a></li>
+<li><a href="#TestResponse.assert_header_exists">fn assert_header_exists</a></li>
+<li><a href="#TestResponse.assert_header_missing">fn assert_header_missing</a></li>
+<li><a href="#TestResponse.assert_html">fn assert_html</a></li>
+<li><a href="#TestResponse.assert_internal_error">fn assert_internal_error</a></li>
+<li><a href="#TestResponse.assert_json">fn assert_json</a></li>
+<li><a href="#TestResponse.assert_method_not_allowed">fn assert_method_not_allowed</a></li>
+<li><a href="#TestResponse.assert_moved_permanently">fn assert_moved_permanently</a></li>
+<li><a href="#TestResponse.assert_no_content">fn assert_no_content</a></li>
+<li><a href="#TestResponse.assert_not_found">fn assert_not_found</a></li>
+<li><a href="#TestResponse.assert_ok">fn assert_ok</a></li>
+<li><a href="#TestResponse.assert_redirect">fn assert_redirect</a></li>
+<li><a href="#TestResponse.assert_redirect_to">fn assert_redirect_to</a></li>
+<li><a href="#TestResponse.assert_server_error">fn assert_server_error</a></li>
+<li><a href="#TestResponse.assert_status">fn assert_status</a></li>
+<li><a href="#TestResponse.assert_success">fn assert_success</a></li>
+<li><a href="#TestResponse.assert_temporary_redirect">fn assert_temporary_redirect</a></li>
+<li><a href="#TestResponse.assert_unauthorized">fn assert_unauthorized</a></li>
+<li><a href="#TestResponse.assert_unprocessable_entity">fn assert_unprocessable_entity</a></li>
+</ul>
+</li>
+<li class="open"><a href="#UserFixture">struct UserFixture</a>        <ul>
+<li><a href="#UserFixture.with_username">fn with_username</a></li>
+<li><a href="#UserFixture.with_email">fn with_email</a></li>
+<li><a href="#UserFixture.with_password">fn with_password</a></li>
+</ul>
+</li>
+
+					</ul>
+				</nav>
+			</header>
+			<div class="doc-scrollview" tabindex="-1" id="main-content">
+				<div class="doc-container">
+					<div class="doc-content">
+								<section id="readme_testing" class="doc-node">
+			<div class="title"><h1> testing <a href="#readme_testing">#</a></h1></div>
+
+
+</section>
+
+		<section id="build_user_fixture" class="doc-node">
+			<div class="title"><h2>fn build_user_fixture <a href="#build_user_fixture">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">build_user_fixture</span><span class="token punctuation">(</span><span class="token punctuation">)</span> UserFixture</code></pre>
+<p>build_user_fixture creates a user fixture with defaults</p>
+
+</section>
+
+		<section id="load_sql_fixture" class="doc-node">
+			<div class="title"><h2>fn load_sql_fixture <a href="#load_sql_fixture">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">load_sql_fixture</span><span class="token punctuation">(</span><span class="token keyword">mut</span> db database<span class="token punctuation">.</span>DB<span class="token punctuation">,</span> filename <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>load_sql_fixture executes SQL from a fixture file Useful for loading complex test data scenarios</p>
+
+</section>
+
+		<section id="random_string" class="doc-node">
+			<div class="title"><h2>fn random_string <a href="#random_string">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">random_string</span><span class="token punctuation">(</span>length <span class="token builtin">int</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>random_string generates a random string of specified length</p>
+
+</section>
+
+		<section id="seed_test_data" class="doc-node">
+			<div class="title"><h2>fn seed_test_data <a href="#seed_test_data">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">seed_test_data</span><span class="token punctuation">(</span><span class="token keyword">mut</span> db database<span class="token punctuation">.</span>DB<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>seed_test_data populates database with common test data</p>
+
+</section>
+
+		<section id="truncate_tables" class="doc-node">
+			<div class="title"><h2>fn truncate_tables <a href="#truncate_tables">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">truncate_tables</span><span class="token punctuation">(</span><span class="token keyword">mut</span> db database<span class="token punctuation">.</span>DB<span class="token punctuation">,</span> tables <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>truncate_tables clears specified tables (useful for test setup)</p>
+
+</section>
+
+		<section id="unique_email" class="doc-node">
+			<div class="title"><h2>fn unique_email <a href="#unique_email">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">unique_email</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>unique_email returns a unique email address for fixtures</p>
+
+</section>
+
+		<section id="unique_int" class="doc-node">
+			<div class="title"><h2>fn unique_int <a href="#unique_int">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">unique_int</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token builtin">int</span></code></pre>
+<p>unique_int returns a unique integer for fixtures based on timestamp</p>
+
+</section>
+
+		<section id="unique_string" class="doc-node">
+			<div class="title"><h2>fn unique_string <a href="#unique_string">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">unique_string</span><span class="token punctuation">(</span>prefix <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>unique_string returns a unique string for fixtures</p>
+
+</section>
+
+		<section id="TestResponse" class="doc-node">
+			<div class="title"><h2>struct TestResponse <a href="#TestResponse">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">TestResponse</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	status  <span class="token builtin">int</span>
+	headers <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token builtin">string</span>
+	body    <span class="token builtin">string</span>
+	cookies <span class="token builtin">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token builtin">string</span>
+<span class="token punctuation">}</span></code></pre>
+<p>TestResponse wraps HTTP response with assertion helpers</p>
+
+</section>
+
+		<section id="TestResponse.assert_accepted" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_accepted <a href="#TestResponse.assert_accepted">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_accepted</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_accepted asserts response status is 202 Accepted</p>
+
+</section>
+
+		<section id="TestResponse.assert_bad_request" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_bad_request <a href="#TestResponse.assert_bad_request">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_bad_request</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_bad_request asserts response status is 400</p>
+
+</section>
+
+		<section id="TestResponse.assert_body_contains" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_body_contains <a href="#TestResponse.assert_body_contains">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_body_contains</span><span class="token punctuation">(</span>substring <span class="token builtin">string</span><span class="token punctuation">)</span></code></pre>
+<p>assert_body_contains asserts body contains substring</p>
+
+</section>
+
+		<section id="TestResponse.assert_body_empty" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_body_empty <a href="#TestResponse.assert_body_empty">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_body_empty</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_body_empty asserts body is empty</p>
+
+</section>
+
+		<section id="TestResponse.assert_body_equals" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_body_equals <a href="#TestResponse.assert_body_equals">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_body_equals</span><span class="token punctuation">(</span>expected <span class="token builtin">string</span><span class="token punctuation">)</span></code></pre>
+<p>assert_body_equals asserts body exactly matches string</p>
+
+</section>
+
+		<section id="TestResponse.assert_body_not_contains" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_body_not_contains <a href="#TestResponse.assert_body_not_contains">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_body_not_contains</span><span class="token punctuation">(</span>substring <span class="token builtin">string</span><span class="token punctuation">)</span></code></pre>
+<p>assert_body_not_contains asserts body does not contain substring</p>
+
+</section>
+
+		<section id="TestResponse.assert_body_not_empty" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_body_not_empty <a href="#TestResponse.assert_body_not_empty">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_body_not_empty</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_body_not_empty asserts body is not empty</p>
+
+</section>
+
+		<section id="TestResponse.assert_client_error" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_client_error <a href="#TestResponse.assert_client_error">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_client_error</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_client_error asserts response is client error (4xx)</p>
+
+</section>
+
+		<section id="TestResponse.assert_conflict" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_conflict <a href="#TestResponse.assert_conflict">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_conflict</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_conflict asserts response status is 409</p>
+
+</section>
+
+		<section id="TestResponse.assert_content_type" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_content_type <a href="#TestResponse.assert_content_type">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_content_type</span><span class="token punctuation">(</span>expected <span class="token builtin">string</span><span class="token punctuation">)</span></code></pre>
+<p>assert_content_type asserts Content-Type header</p>
+
+</section>
+
+		<section id="TestResponse.assert_cookie" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_cookie <a href="#TestResponse.assert_cookie">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_cookie</span><span class="token punctuation">(</span>name <span class="token builtin">string</span><span class="token punctuation">,</span> expected <span class="token builtin">string</span><span class="token punctuation">)</span></code></pre>
+<p>assert_cookie asserts cookie exists with expected value</p>
+
+</section>
+
+		<section id="TestResponse.assert_cookie_exists" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_cookie_exists <a href="#TestResponse.assert_cookie_exists">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_cookie_exists</span><span class="token punctuation">(</span>name <span class="token builtin">string</span><span class="token punctuation">)</span></code></pre>
+<p>assert_cookie_exists asserts cookie exists (any value)</p>
+
+</section>
+
+		<section id="TestResponse.assert_cookie_missing" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_cookie_missing <a href="#TestResponse.assert_cookie_missing">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_cookie_missing</span><span class="token punctuation">(</span>name <span class="token builtin">string</span><span class="token punctuation">)</span></code></pre>
+<p>assert_cookie_missing asserts cookie was not set</p>
+
+</section>
+
+		<section id="TestResponse.assert_created" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_created <a href="#TestResponse.assert_created">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_created</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_created asserts response status is 201 Created</p>
+
+</section>
+
+		<section id="TestResponse.assert_forbidden" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_forbidden <a href="#TestResponse.assert_forbidden">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_forbidden</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_forbidden asserts response status is 403</p>
+
+</section>
+
+		<section id="TestResponse.assert_found" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_found <a href="#TestResponse.assert_found">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_found</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_found asserts response status is 302</p>
+
+</section>
+
+		<section id="TestResponse.assert_header" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_header <a href="#TestResponse.assert_header">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_header</span><span class="token punctuation">(</span>name <span class="token builtin">string</span><span class="token punctuation">,</span> expected <span class="token builtin">string</span><span class="token punctuation">)</span></code></pre>
+<p>assert_header asserts specific header exists with expected value</p>
+
+</section>
+
+		<section id="TestResponse.assert_header_exists" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_header_exists <a href="#TestResponse.assert_header_exists">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_header_exists</span><span class="token punctuation">(</span>name <span class="token builtin">string</span><span class="token punctuation">)</span></code></pre>
+<p>assert_header_exists asserts header exists (any value)</p>
+
+</section>
+
+		<section id="TestResponse.assert_header_missing" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_header_missing <a href="#TestResponse.assert_header_missing">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_header_missing</span><span class="token punctuation">(</span>name <span class="token builtin">string</span><span class="token punctuation">)</span></code></pre>
+<p>assert_header_missing asserts header does not exist</p>
+
+</section>
+
+		<section id="TestResponse.assert_html" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_html <a href="#TestResponse.assert_html">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_html</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_html asserts response is HTML</p>
+
+</section>
+
+		<section id="TestResponse.assert_internal_error" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_internal_error <a href="#TestResponse.assert_internal_error">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_internal_error</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_internal_error asserts response status is 500</p>
+
+</section>
+
+		<section id="TestResponse.assert_json" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_json <a href="#TestResponse.assert_json">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_json</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_json asserts response is JSON</p>
+
+</section>
+
+		<section id="TestResponse.assert_method_not_allowed" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_method_not_allowed <a href="#TestResponse.assert_method_not_allowed">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_method_not_allowed</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_method_not_allowed asserts response status is 405</p>
+
+</section>
+
+		<section id="TestResponse.assert_moved_permanently" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_moved_permanently <a href="#TestResponse.assert_moved_permanently">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_moved_permanently</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_moved_permanently asserts response status is 301</p>
+
+</section>
+
+		<section id="TestResponse.assert_no_content" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_no_content <a href="#TestResponse.assert_no_content">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_no_content</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_no_content asserts response status is 204 No Content</p>
+
+</section>
+
+		<section id="TestResponse.assert_not_found" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_not_found <a href="#TestResponse.assert_not_found">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_not_found</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_not_found asserts response status is 404</p>
+
+</section>
+
+		<section id="TestResponse.assert_ok" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_ok <a href="#TestResponse.assert_ok">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_ok</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_ok asserts response status is 200 OK</p>
+
+</section>
+
+		<section id="TestResponse.assert_redirect" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_redirect <a href="#TestResponse.assert_redirect">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_redirect</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_redirect asserts response status is 3xx redirect</p>
+
+</section>
+
+		<section id="TestResponse.assert_redirect_to" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_redirect_to <a href="#TestResponse.assert_redirect_to">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_redirect_to</span><span class="token punctuation">(</span>location <span class="token builtin">string</span><span class="token punctuation">)</span></code></pre>
+<p>assert_redirect_to asserts response redirects to specific location</p>
+
+</section>
+
+		<section id="TestResponse.assert_server_error" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_server_error <a href="#TestResponse.assert_server_error">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_server_error</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_server_error asserts response is server error (5xx)</p>
+
+</section>
+
+		<section id="TestResponse.assert_status" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_status <a href="#TestResponse.assert_status">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_status</span><span class="token punctuation">(</span>expected <span class="token builtin">int</span><span class="token punctuation">)</span></code></pre>
+<p>assert_status asserts response has specific status code</p>
+
+</section>
+
+		<section id="TestResponse.assert_success" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_success <a href="#TestResponse.assert_success">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_success</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_success asserts response is successful (2xx)</p>
+
+</section>
+
+		<section id="TestResponse.assert_temporary_redirect" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_temporary_redirect <a href="#TestResponse.assert_temporary_redirect">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_temporary_redirect</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_temporary_redirect asserts response status is 307</p>
+
+</section>
+
+		<section id="TestResponse.assert_unauthorized" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_unauthorized <a href="#TestResponse.assert_unauthorized">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_unauthorized</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_unauthorized asserts response status is 401</p>
+
+</section>
+
+		<section id="TestResponse.assert_unprocessable_entity" class="doc-node">
+			<div class="title"><h2>fn (TestResponse) assert_unprocessable_entity <a href="#TestResponse.assert_unprocessable_entity">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>resp <span class="token operator">&</span>TestResponse<span class="token punctuation">)</span> <span class="token function">assert_unprocessable_entity</span><span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
+<p>assert_unprocessable_entity asserts response status is 422</p>
+
+</section>
+
+		<section id="UserFixture" class="doc-node">
+			<div class="title"><h2>struct UserFixture <a href="#UserFixture">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">UserFixture</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	username <span class="token builtin">string</span>
+	email    <span class="token builtin">string</span>
+	password <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'test123456'</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Fixture builder pattern This allows creating test data with sensible defaults and overrides</p>
+
+</section>
+
+		<section id="UserFixture.with_username" class="doc-node">
+			<div class="title"><h2>fn (UserFixture) with_username <a href="#UserFixture.with_username">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> f UserFixture<span class="token punctuation">)</span> <span class="token function">with_username</span><span class="token punctuation">(</span>username <span class="token builtin">string</span><span class="token punctuation">)</span> UserFixture</code></pre>
+<p>with_username sets username on fixture (builder pattern)</p>
+
+</section>
+
+		<section id="UserFixture.with_email" class="doc-node">
+			<div class="title"><h2>fn (UserFixture) with_email <a href="#UserFixture.with_email">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> f UserFixture<span class="token punctuation">)</span> <span class="token function">with_email</span><span class="token punctuation">(</span>email <span class="token builtin">string</span><span class="token punctuation">)</span> UserFixture</code></pre>
+<p>with_email sets email on fixture (builder pattern)</p>
+
+</section>
+
+		<section id="UserFixture.with_password" class="doc-node">
+			<div class="title"><h2>fn (UserFixture) with_password <a href="#UserFixture.with_password">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> f UserFixture<span class="token punctuation">)</span> <span class="token function">with_password</span><span class="token punctuation">(</span>password <span class="token builtin">string</span><span class="token punctuation">)</span> UserFixture</code></pre>
+<p>with_password sets password on fixture (builder pattern)</p>
+
+</section>
+
+
+						<div class="footer">Powered by vdoc. Generated on: 4 Nov 2025 10:24:13</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+		<script src="doc.js"></script>
+		<script async src="search_index.js"></script>
+	</body>
+</html>

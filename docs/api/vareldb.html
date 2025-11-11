@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="x-ua-compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>vareldb | vdoc</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+		<link rel="manifest" href="site.webmanifest" />
+		<link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+		<meta name="msapplication-TileColor" content="#da532c" />
+		<meta name="theme-color" content="#ffffff" />
+		<link rel="stylesheet" href="doc.css" />
+		<link rel="stylesheet" href="normalize.css" />
+		<script src="dark-mode.js"></script>
+	</head>
+
+	<body>
+		<div><a id="skip-to-content-link" href="#main-content">Skip to content</a></div>
+		<div id="page">
+			<header class="doc-nav hidden">
+				<div class="heading-container">
+					<div class="heading">
+						<div class="info">
+							<div class="module">vareldb</div>
+							<div class="toggle-version-container">
+								<span> f001561</span>
+								<div
+									id="dark-mode-toggle"
+									role="switch"
+									aria-checked="false"
+									aria-label="Toggle dark mode"
+								>
+									<svg xmlns="http://www.w3.org/2000/svg" class="light-icon" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dark-icon" enable-background="new 0 0 24 24" height="24" viewBox="0 0 24 24" width="24"><g><rect fill="none" height="24" width="24"/></g><g><g><g><path d="M11.1,12.08C8.77,7.57,10.6,3.6,11.63,2.01C6.27,2.2,1.98,6.59,1.98,12c0,0.14,0.02,0.28,0.02,0.42 C2.62,12.15,3.29,12,4,12c1.66,0,3.18,0.83,4.1,2.15C9.77,14.63,11,16.17,11,18c0,1.52-0.87,2.83-2.12,3.51 c0.98,0.32,2.03,0.5,3.11,0.5c3.5,0,6.58-1.8,8.37-4.52C18,17.72,13.38,16.52,11.1,12.08z"/></g><path d="M7,16l-0.18,0C6.4,14.84,5.3,14,4,14c-1.66,0-3,1.34-3,3s1.34,3,3,3c0.62,0,2.49,0,3,0c1.1,0,2-0.9,2-2 C9,16.9,8.1,16,7,16z"/></g></g></svg>
+
+								</div>
+							</div>
+							<svg xmlns="http://www.w3.org/2000/svg" id="toggle-menu" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+
+						</div>
+						<div id="search">
+							<input type="text" placeholder="Search... (beta)" autocomplete="off" />
+						</div>
+					</div>
+				</div>
+				<nav class="search hidden"></nav>
+				<nav class="content hidden">
+					<ul>
+						<li class="open"><a href="#connect">fn connect</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#ensure_test_db">fn ensure_test_db</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#generate_migration">fn generate_migration</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#get_test_config">fn get_test_config</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#is_null">fn is_null</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#new_migrator">fn new_migrator</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#setup_test_db">fn setup_test_db</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#to_bool">fn to_bool</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#to_f64">fn to_f64</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#to_i64">fn to_i64</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#to_int">fn to_int</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#to_string">fn to_string</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#Config">struct Config</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#DB">struct DB</a>        <ul>
+<li><a href="#DB.close">fn close</a></li>
+<li><a href="#DB.exec">fn exec</a></li>
+<li><a href="#DB.exec_params">fn exec_params</a></li>
+<li><a href="#DB.exec_one">fn exec_one</a></li>
+<li><a href="#DB.exec_one_params">fn exec_one_params</a></li>
+<li><a href="#DB.query_int">fn query_int</a></li>
+<li><a href="#DB.query_string">fn query_string</a></li>
+<li><a href="#DB.transaction">fn transaction</a></li>
+</ul>
+</li>
+<li class="open"><a href="#Migration">struct Migration</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#MigrationStatus">struct MigrationStatus</a>        <ul>
+</ul>
+</li>
+<li class="open"><a href="#Migrator">struct Migrator</a>        <ul>
+<li><a href="#Migrator.ensure_schema_table">fn ensure_schema_table</a></li>
+<li><a href="#Migrator.find_migrations">fn find_migrations</a></li>
+<li><a href="#Migrator.get_applied_migrations">fn get_applied_migrations</a></li>
+<li><a href="#Migrator.get_pending_migrations">fn get_pending_migrations</a></li>
+<li><a href="#Migrator.migrate">fn migrate</a></li>
+<li><a href="#Migrator.migrate_up">fn migrate_up</a></li>
+<li><a href="#Migrator.rollback">fn rollback</a></li>
+<li><a href="#Migrator.migrate_down">fn migrate_down</a></li>
+<li><a href="#Migrator.status">fn status</a></li>
+</ul>
+</li>
+<li class="open"><a href="#Transaction">struct Transaction</a>        <ul>
+<li><a href="#Transaction.exec">fn exec</a></li>
+<li><a href="#Transaction.exec_params">fn exec_params</a></li>
+<li><a href="#Transaction.exec_one">fn exec_one</a></li>
+<li><a href="#Transaction.exec_one_params">fn exec_one_params</a></li>
+<li><a href="#Transaction.savepoint">fn savepoint</a></li>
+<li><a href="#Transaction.rollback_to">fn rollback_to</a></li>
+<li><a href="#Transaction.commit">fn commit</a></li>
+<li><a href="#Transaction.rollback">fn rollback</a></li>
+</ul>
+</li>
+
+					</ul>
+				</nav>
+			</header>
+			<div class="doc-scrollview" tabindex="-1" id="main-content">
+				<div class="doc-container">
+					<div class="doc-content">
+								<section id="vareldb" class="doc-node">
+			<div class="title"><h1> vareldb</h1></div>
+
+
+</section>
+
+		<section id="connect" class="doc-node">
+			<div class="title"><h2>fn connect <a href="#connect">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">connect</span><span class="token punctuation">(</span>config Config<span class="token punctuation">)</span> <span class="token operator">!</span>DB</code></pre>
+<p>Connect to database (single connection, no pooling)</p>
+
+</section>
+
+		<section id="ensure_test_db" class="doc-node">
+			<div class="title"><h2>fn ensure_test_db <a href="#ensure_test_db">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">ensure_test_db</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>Helper to create test database if it doesn't exist</p>
+
+</section>
+
+		<section id="generate_migration" class="doc-node">
+			<div class="title"><h2>fn generate_migration <a href="#generate_migration">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">generate_migration</span><span class="token punctuation">(</span>migrations_dir <span class="token builtin">string</span><span class="token punctuation">,</span> name <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>Generate a new migration file (timestamp-based like Sequel)</p>
+
+</section>
+
+		<section id="get_test_config" class="doc-node">
+			<div class="title"><h2>fn get_test_config <a href="#get_test_config">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">get_test_config</span><span class="token punctuation">(</span><span class="token punctuation">)</span> Config</code></pre>
+<p>Test database configuration</p>
+
+</section>
+
+		<section id="is_null" class="doc-node">
+			<div class="title"><h2>fn is_null <a href="#is_null">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">is_null</span><span class="token punctuation">(</span>val <span class="token operator">?</span><span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">bool</span></code></pre>
+<p>Check if value is NULL</p>
+
+</section>
+
+		<section id="new_migrator" class="doc-node">
+			<div class="title"><h2>fn new_migrator <a href="#new_migrator">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">new_migrator</span><span class="token punctuation">(</span><span class="token keyword">mut</span> db DB<span class="token punctuation">,</span> migrations_dir <span class="token builtin">string</span><span class="token punctuation">)</span> Migrator</code></pre>
+<p>Create a new migrator</p>
+
+</section>
+
+		<section id="setup_test_db" class="doc-node">
+			<div class="title"><h2>fn setup_test_db <a href="#setup_test_db">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">setup_test_db</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span>DB</code></pre>
+<p>Helper to clean up test database and return a fresh connection</p>
+
+</section>
+
+		<section id="to_bool" class="doc-node">
+			<div class="title"><h2>fn to_bool <a href="#to_bool">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">to_bool</span><span class="token punctuation">(</span>val <span class="token operator">?</span><span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token builtin">bool</span></code></pre>
+<p>Convert Option string to bool (handles PostgreSQL boolean values)</p>
+
+</section>
+
+		<section id="to_f64" class="doc-node">
+			<div class="title"><h2>fn to_f64 <a href="#to_f64">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">to_f64</span><span class="token punctuation">(</span>val <span class="token operator">?</span><span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token builtin">f64</span></code></pre>
+<p>Convert Option string to f64</p>
+
+</section>
+
+		<section id="to_i64" class="doc-node">
+			<div class="title"><h2>fn to_i64 <a href="#to_i64">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">to_i64</span><span class="token punctuation">(</span>val <span class="token operator">?</span><span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token builtin">i64</span></code></pre>
+<p>Convert Option string to i64</p>
+
+</section>
+
+		<section id="to_int" class="doc-node">
+			<div class="title"><h2>fn to_int <a href="#to_int">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">to_int</span><span class="token punctuation">(</span>val <span class="token operator">?</span><span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token builtin">int</span></code></pre>
+<p>Convert Option string to int</p>
+
+</section>
+
+		<section id="to_string" class="doc-node">
+			<div class="title"><h2>fn to_string <a href="#to_string">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">to_string</span><span class="token punctuation">(</span>val <span class="token operator">?</span><span class="token builtin">string</span><span class="token punctuation">,</span> default_val <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token builtin">string</span></code></pre>
+<p>Get string value or default if NULL</p>
+
+</section>
+
+		<section id="Config" class="doc-node">
+			<div class="title"><h2>struct Config <a href="#Config">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">Config</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	host            <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'localhost'</span>
+	port            <span class="token builtin">int</span>    <span class="token operator">=</span> <span class="token number">5432</span>
+	database        <span class="token builtin">string</span>
+	user            <span class="token builtin">string</span>
+	password        <span class="token builtin">string</span>
+	sslmode         <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token string">'prefer'</span> <span class="token comment">// disable, allow, prefer, require, verify-ca, verify-full</span>
+	connect_timeout <span class="token builtin">int</span>    <span class="token operator">=</span> <span class="token number">30</span>       <span class="token comment">// seconds</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Database configuration</p>
+
+</section>
+
+		<section id="DB" class="doc-node">
+			<div class="title"><h2>struct DB <a href="#DB">#</a></h2></div>
+<div class="attributes"><div class="attribute">@[heap]</div></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">DB</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span> <span class="token keyword">mut</span><span class="token punctuation">:</span>
+	conn pg<span class="token punctuation">.</span>DB
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	config Config
+<span class="token punctuation">}</span></code></pre>
+<p>Database connection wrapper Single connection per process (v0.4.0 - no connection pooling)</p>
+
+</section>
+
+		<section id="DB.close" class="doc-node">
+			<div class="title"><h2>fn (DB) close <a href="#DB.close">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> db DB<span class="token punctuation">)</span> <span class="token function">close</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>Close database connection</p>
+
+</section>
+
+		<section id="DB.exec" class="doc-node">
+			<div class="title"><h2>fn (DB) exec <a href="#DB.exec">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> db DB<span class="token punctuation">)</span> <span class="token function">exec</span><span class="token punctuation">(</span>query <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token punctuation">[</span><span class="token punctuation">]</span>pg<span class="token punctuation">.</span>Row</code></pre>
+<p>Execute a query and return all rows</p>
+
+</section>
+
+		<section id="DB.exec_params" class="doc-node">
+			<div class="title"><h2>fn (DB) exec_params <a href="#DB.exec_params">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> db DB<span class="token punctuation">)</span> <span class="token function">exec_params</span><span class="token punctuation">(</span>query <span class="token builtin">string</span><span class="token punctuation">,</span> params <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token punctuation">[</span><span class="token punctuation">]</span>pg<span class="token punctuation">.</span>Row</code></pre>
+<p>Execute a query with parameters ($1, $2, etc.)</p>
+
+</section>
+
+		<section id="DB.exec_one" class="doc-node">
+			<div class="title"><h2>fn (DB) exec_one <a href="#DB.exec_one">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> db DB<span class="token punctuation">)</span> <span class="token function">exec_one</span><span class="token punctuation">(</span>query <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span>pg<span class="token punctuation">.</span>Row</code></pre>
+<p>Execute a query and return the first row, or error if no rows</p>
+
+</section>
+
+		<section id="DB.exec_one_params" class="doc-node">
+			<div class="title"><h2>fn (DB) exec_one_params <a href="#DB.exec_one_params">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> db DB<span class="token punctuation">)</span> <span class="token function">exec_one_params</span><span class="token punctuation">(</span>query <span class="token builtin">string</span><span class="token punctuation">,</span> params <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span>pg<span class="token punctuation">.</span>Row</code></pre>
+<p>Execute a query with params and return the first row</p>
+
+</section>
+
+		<section id="DB.query_int" class="doc-node">
+			<div class="title"><h2>fn (DB) query_int <a href="#DB.query_int">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> db DB<span class="token punctuation">)</span> <span class="token function">query_int</span><span class="token punctuation">(</span>query <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token builtin">int</span></code></pre>
+<p>Execute a query and return a single integer value</p>
+
+</section>
+
+		<section id="DB.query_string" class="doc-node">
+			<div class="title"><h2>fn (DB) query_string <a href="#DB.query_string">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> db DB<span class="token punctuation">)</span> <span class="token function">query_string</span><span class="token punctuation">(</span>query <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token builtin">string</span></code></pre>
+<p>Execute a query and return a single string value</p>
+
+</section>
+
+		<section id="DB.transaction" class="doc-node">
+			<div class="title"><h2>fn (DB) transaction <a href="#DB.transaction">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> db DB<span class="token punctuation">)</span> <span class="token function">transaction</span><span class="token punctuation">(</span>callback <span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> Transaction<span class="token punctuation">)</span> <span class="token operator">!</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>Run a function within a transaction (Sequel pattern with auto-commit/rollback)</p>
+
+<section class="doc-node examples"><h4>Example</h4>
+<pre>
+<code class="language-v">db<span class="token punctuation">.</span><span class="token function">transaction</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> tx Transaction<span class="token punctuation">)</span> <span class="token operator">!</span> <span class="token punctuation">{</span> <span class="token punctuation">...</span> <span class="token punctuation">}</span><span class="token operator">!</span></code></pre>
+</section>
+</section>
+
+		<section id="Migration" class="doc-node">
+			<div class="title"><h2>struct Migration <a href="#Migration">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">Migration</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	version   <span class="token builtin">string</span> <span class="token comment">// timestamp: 20250112120000</span>
+	name      <span class="token builtin">string</span> <span class="token comment">// create_users</span>
+	up_file   <span class="token builtin">string</span> <span class="token comment">// full path to .up.sql</span>
+	down_file <span class="token builtin">string</span> <span class="token comment">// full path to .down.sql</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Migration file representation</p>
+
+</section>
+
+		<section id="MigrationStatus" class="doc-node">
+			<div class="title"><h2>struct MigrationStatus <a href="#MigrationStatus">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">MigrationStatus</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	version    <span class="token builtin">string</span>
+	name       <span class="token builtin">string</span>
+	applied_at <span class="token builtin">string</span>
+	applied    <span class="token builtin">bool</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Migration status</p>
+
+</section>
+
+		<section id="Migrator" class="doc-node">
+			<div class="title"><h2>struct Migrator <a href="#Migrator">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">Migrator</span> <span class="token punctuation">{</span>
+<span class="token keyword">mut</span><span class="token punctuation">:</span>
+	db             <span class="token operator">&</span>DB
+	migrations_dir <span class="token builtin">string</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Migrator manages database migrations (Sequel-inspired)</p>
+
+</section>
+
+		<section id="Migrator.ensure_schema_table" class="doc-node">
+			<div class="title"><h2>fn (Migrator) ensure_schema_table <a href="#Migrator.ensure_schema_table">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> m Migrator<span class="token punctuation">)</span> <span class="token function">ensure_schema_table</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>Ensure schema_migrations table exists</p>
+
+</section>
+
+		<section id="Migrator.find_migrations" class="doc-node">
+			<div class="title"><h2>fn (Migrator) find_migrations <a href="#Migrator.find_migrations">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>m <span class="token operator">&</span>Migrator<span class="token punctuation">)</span> <span class="token function">find_migrations</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token punctuation">[</span><span class="token punctuation">]</span>Migration</code></pre>
+<p>Find all migration files in directory</p>
+
+</section>
+
+		<section id="Migrator.get_applied_migrations" class="doc-node">
+			<div class="title"><h2>fn (Migrator) get_applied_migrations <a href="#Migrator.get_applied_migrations">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> m Migrator<span class="token punctuation">)</span> <span class="token function">get_applied_migrations</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span></code></pre>
+<p>Get applied migrations from database</p>
+
+</section>
+
+		<section id="Migrator.get_pending_migrations" class="doc-node">
+			<div class="title"><h2>fn (Migrator) get_pending_migrations <a href="#Migrator.get_pending_migrations">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> m Migrator<span class="token punctuation">)</span> <span class="token function">get_pending_migrations</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token punctuation">[</span><span class="token punctuation">]</span>Migration</code></pre>
+<p>Get pending migrations</p>
+
+</section>
+
+		<section id="Migrator.migrate" class="doc-node">
+			<div class="title"><h2>fn (Migrator) migrate <a href="#Migrator.migrate">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> m Migrator<span class="token punctuation">)</span> <span class="token function">migrate</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>Run all pending migrations</p>
+
+</section>
+
+		<section id="Migrator.migrate_up" class="doc-node">
+			<div class="title"><h2>fn (Migrator) migrate_up <a href="#Migrator.migrate_up">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> m Migrator<span class="token punctuation">)</span> <span class="token function">migrate_up</span><span class="token punctuation">(</span>migration Migration<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>Run a single migration up</p>
+
+</section>
+
+		<section id="Migrator.rollback" class="doc-node">
+			<div class="title"><h2>fn (Migrator) rollback <a href="#Migrator.rollback">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> m Migrator<span class="token punctuation">)</span> <span class="token function">rollback</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>Rollback the last migration</p>
+
+</section>
+
+		<section id="Migrator.migrate_down" class="doc-node">
+			<div class="title"><h2>fn (Migrator) migrate_down <a href="#Migrator.migrate_down">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> m Migrator<span class="token punctuation">)</span> <span class="token function">migrate_down</span><span class="token punctuation">(</span>migration Migration<span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>Run a single migration down</p>
+
+</section>
+
+		<section id="Migrator.status" class="doc-node">
+			<div class="title"><h2>fn (Migrator) status <a href="#Migrator.status">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> m Migrator<span class="token punctuation">)</span> <span class="token function">status</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token punctuation">[</span><span class="token punctuation">]</span>MigrationStatus</code></pre>
+<p>Get migration status (all migrations with applied status)</p>
+
+</section>
+
+		<section id="Transaction" class="doc-node">
+			<div class="title"><h2>struct Transaction <a href="#Transaction">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token symbol">Transaction</span> <span class="token punctuation">{</span>
+<span class="token keyword">mut</span><span class="token punctuation">:</span>
+	conn   <span class="token operator">&</span>pg<span class="token punctuation">.</span>DB
+	active <span class="token builtin">bool</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Transaction wrapper (Sequel-inspired pattern)</p>
+
+</section>
+
+		<section id="Transaction.exec" class="doc-node">
+			<div class="title"><h2>fn (Transaction) exec <a href="#Transaction.exec">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> tx Transaction<span class="token punctuation">)</span> <span class="token function">exec</span><span class="token punctuation">(</span>query <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token punctuation">[</span><span class="token punctuation">]</span>pg<span class="token punctuation">.</span>Row</code></pre>
+<p>Execute a query within the transaction</p>
+
+</section>
+
+		<section id="Transaction.exec_params" class="doc-node">
+			<div class="title"><h2>fn (Transaction) exec_params <a href="#Transaction.exec_params">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> tx Transaction<span class="token punctuation">)</span> <span class="token function">exec_params</span><span class="token punctuation">(</span>query <span class="token builtin">string</span><span class="token punctuation">,</span> params <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token punctuation">[</span><span class="token punctuation">]</span>pg<span class="token punctuation">.</span>Row</code></pre>
+<p>Execute a query with parameters within the transaction</p>
+
+</section>
+
+		<section id="Transaction.exec_one" class="doc-node">
+			<div class="title"><h2>fn (Transaction) exec_one <a href="#Transaction.exec_one">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> tx Transaction<span class="token punctuation">)</span> <span class="token function">exec_one</span><span class="token punctuation">(</span>query <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span>pg<span class="token punctuation">.</span>Row</code></pre>
+<p>Execute a query and return first row</p>
+
+</section>
+
+		<section id="Transaction.exec_one_params" class="doc-node">
+			<div class="title"><h2>fn (Transaction) exec_one_params <a href="#Transaction.exec_one_params">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> tx Transaction<span class="token punctuation">)</span> <span class="token function">exec_one_params</span><span class="token punctuation">(</span>query <span class="token builtin">string</span><span class="token punctuation">,</span> params <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span>pg<span class="token punctuation">.</span>Row</code></pre>
+<p>Execute a query with params and return first row</p>
+
+</section>
+
+		<section id="Transaction.savepoint" class="doc-node">
+			<div class="title"><h2>fn (Transaction) savepoint <a href="#Transaction.savepoint">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> tx Transaction<span class="token punctuation">)</span> <span class="token function">savepoint</span><span class="token punctuation">(</span>name <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>Create a savepoint (nested transaction support)</p>
+
+</section>
+
+		<section id="Transaction.rollback_to" class="doc-node">
+			<div class="title"><h2>fn (Transaction) rollback_to <a href="#Transaction.rollback_to">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> tx Transaction<span class="token punctuation">)</span> <span class="token function">rollback_to</span><span class="token punctuation">(</span>name <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>Rollback to a savepoint</p>
+
+</section>
+
+		<section id="Transaction.commit" class="doc-node">
+			<div class="title"><h2>fn (Transaction) commit <a href="#Transaction.commit">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> tx Transaction<span class="token punctuation">)</span> <span class="token function">commit</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>Manually commit the transaction (usually auto-committed)</p>
+
+</section>
+
+		<section id="Transaction.rollback" class="doc-node">
+			<div class="title"><h2>fn (Transaction) rollback <a href="#Transaction.rollback">#</a></h2></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> tx Transaction<span class="token punctuation">)</span> <span class="token function">rollback</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!</span></code></pre>
+<p>Manually rollback the transaction (usually auto-rolled back on error)</p>
+
+</section>
+
+
+						<div class="footer">Powered by vdoc. Generated on: 4 Nov 2025 10:24:13</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+		<script src="doc.js"></script>
+		<script async src="search_index.js"></script>
+	</body>
+</html>

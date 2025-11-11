@@ -1,0 +1,125 @@
+<style>
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #3498db;
+    }
+    header h1 {
+        margin: 0;
+        color: #2c3e50;
+        font-size: 1.8em;
+    }
+    .actions {
+        display: flex;
+        gap: 10px;
+    }
+    .btn {
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: inline-block;
+        border: none;
+        cursor: pointer;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+    .btn-primary {
+        background: #007bff;
+        color: white;
+    }
+    .btn-primary:hover {
+        background: #0056b3;
+    }
+    .btn-danger {
+        background: #dc3545;
+        color: white;
+    }
+    .btn-danger:hover {
+        background: #c82333;
+    }
+    .btn:not(.btn-primary):not(.btn-danger) {
+        background: #6c757d;
+        color: white;
+    }
+    .btn:not(.btn-primary):not(.btn-danger):hover {
+        background: #545b62;
+    }
+    .card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        padding: 30px;
+    }
+    .details {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+    .details dt {
+        font-weight: 600;
+        color: #495057;
+    }
+    .details dd {
+        margin: 0;
+        color: #212529;
+    }
+    .danger-zone {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 2px solid #dc3545;
+    }
+    .danger-zone form {
+        margin: 0;
+    }
+</style>
+
+<div class="container">
+    <header>
+        <h1>${RESOURCE_NAME}: <#noparse>${</#noparse>${RESOURCE_NAME_LOWER}<#noparse>.</#noparse>${PRIMARY_FIELD}<#noparse>}</#noparse></h1>
+        <div class="actions">
+            <a href="${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}" class="btn">Back to List</a>
+            <a href="${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}/<#noparse>${</#noparse>${RESOURCE_NAME_LOWER}<#noparse>.id}</#noparse>/edit" class="btn btn-primary">Edit</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="card">
+            <dl class="details">
+                <dt>ID</dt>
+                <dd><#noparse>${</#noparse>${RESOURCE_NAME_LOWER}<#noparse>.id}</#noparse></dd>
+
+<#list FIELDS as field>
+                <dt>${field.name_title}</dt>
+                <dd><#noparse>${</#noparse>${RESOURCE_NAME_LOWER}<#noparse>.</#noparse>${field.name}<#noparse>}</#noparse></dd>
+
+</#list>
+                <dt>Created At</dt>
+                <dd><#noparse>${</#noparse>${RESOURCE_NAME_LOWER}<#noparse>.created_at}</#noparse></dd>
+
+                <dt>Updated At</dt>
+                <dd><#noparse>${</#noparse>${RESOURCE_NAME_LOWER}<#noparse>.updated_at}</#noparse></dd>
+            </dl>
+
+            <div class="danger-zone">
+                <form method="POST" action="${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}/<#noparse>${</#noparse>${RESOURCE_NAME_LOWER}<#noparse>.id}</#noparse>">
+                    <input type="hidden" name="_method" value="DELETE">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this ${RESOURCE_NAME_LOWER}?')">
+                        Delete ${RESOURCE_NAME}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>

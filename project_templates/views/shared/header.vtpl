@@ -1,0 +1,22 @@
+<header style="background: linear-gradient(135deg, #1a2f4f 0%, #0d1b2a 100%); color: white; padding: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+	<div style="max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center;">
+		<div style="display: flex; align-items: center; gap: 15px;">
+			<img src="/static/varel-logo.png" alt="Varel Logo" style="height: 50px; width: auto;">
+			<div>
+				<h1 style="font-size: 1.8em; font-weight: 600; margin: 0;">
+					<a href="/" style="color: #4dd0e1; text-decoration: none; transition: color 0.3s;">
+						${app_name}
+					</a>
+				</h1>
+				<p style="font-size: 0.9em; color: #4dd0e1; opacity: 0.8; margin: 5px 0 0 0;">
+					Built with Varel Framework
+				</p>
+			</div>
+		</div>
+		<nav>
+			<a href="/" style="color: white; margin-left: 20px; padding: 8px 16px; background: rgba(77, 208, 225, 0.15); border: 1px solid rgba(77, 208, 225, 0.3); border-radius: 5px; transition: all 0.3s; text-decoration: none;">Home</a>
+			<a href="/hello/world" style="color: white; margin-left: 10px; padding: 8px 16px; background: rgba(77, 208, 225, 0.15); border: 1px solid rgba(77, 208, 225, 0.3); border-radius: 5px; transition: all 0.3s; text-decoration: none;">Hello</a>
+			<a href="/api/v1/status" style="color: white; margin-left: 10px; padding: 8px 16px; background: rgba(77, 208, 225, 0.15); border: 1px solid rgba(77, 208, 225, 0.3); border-radius: 5px; transition: all 0.3s; text-decoration: none;">API</a>
+		</nav>
+	</div>
+</header>

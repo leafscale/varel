@@ -1,0 +1,49 @@
+# ${APP_NAME}
+
+A web application built with [Varel](https://github.com/leafscale/varel).
+
+## Quick Start
+
+```bash
+# Run in development mode
+v run main.v
+
+# Build for production
+v -prod main.v
+
+# Run tests
+v test .
+```
+
+Visit http://localhost:8080
+
+## Endpoints
+
+- `GET /` - Home page
+- `GET /hello/:name` - Hello endpoint
+- `GET /api/v1/status` - API status
+- `GET /health` - Health check
+- `GET /ready` - Readiness check
+
+## Project Structure
+
+```
+${APP_NAME}/
+├── main.v          # Application entry point
+├── v.mod           # Module configuration
+├── README.md       # This file
+└── .gitignore      # Git ignore rules
+```
+
+## Features
+
+- ✓ Radix tree router with parameters
+- ✓ Middleware chain (logger, recovery, CORS, etc.)
+- ✓ Health check endpoints
+- ✓ Signal handling (graceful shutdown)
+- ✓ Beautiful error pages
+- ✓ JSON responses
+
+## Documentation
+
+See [Varel Documentation](https://github.com/leafscale/varel) for more information.

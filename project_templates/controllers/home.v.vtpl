@@ -1,0 +1,29 @@
+module controllers
+
+import leafscale.varel.http
+import leafscale.varel.controller
+
+// HomeController handles home page requests
+pub struct HomeController {
+	controller.Controller
+}
+
+// index displays the home page
+pub fn (mut c HomeController) index(mut ctx http.Context) http.Response {
+	// Render home page template
+	return ctx.render('home/index.vtpl', {
+		'app_name': '${APP_NAME}'
+		'title': '${APP_NAME} - Home'
+	})
+}
+
+// hello displays a personalized greeting
+pub fn (mut c HomeController) hello(mut ctx http.Context) http.Response {
+	name := ctx.param('name')
+	// Render hello template with name parameter
+	return ctx.render('home/hello.vtpl', {
+		'app_name': '${APP_NAME}'
+		'name': name
+		'title': 'Hello ${name} - ${APP_NAME}'
+	})
+}

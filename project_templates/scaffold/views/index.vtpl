@@ -1,0 +1,125 @@
+<style>
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #3498db;
+    }
+    header h1 {
+        margin: 0;
+        color: #2c3e50;
+    }
+    .btn {
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: inline-block;
+        border: none;
+        cursor: pointer;
+    }
+    .btn-primary {
+        background: #28a745;
+        color: white;
+    }
+    .btn-primary:hover {
+        background: #218838;
+    }
+    .btn-sm {
+        padding: 6px 12px;
+        font-size: 0.875em;
+        background: #007bff;
+        color: white;
+        margin-right: 5px;
+    }
+    .btn-sm:hover {
+        background: #0056b3;
+    }
+    .btn-danger {
+        background: #dc3545;
+        color: white;
+    }
+    .btn-danger:hover {
+        background: #c82333;
+    }
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    .table thead {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+    .table th,
+    .table td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #dee2e6;
+    }
+    .table tbody tr:hover {
+        background: #f8f9fa;
+    }
+    .table tbody tr:last-child td {
+        border-bottom: none;
+    }
+    .actions {
+        white-space: nowrap;
+    }
+    .text-center {
+        text-align: center;
+        padding: 40px;
+        color: #7f8c8d;
+        font-style: italic;
+    }
+</style>
+
+<div class="container">
+    <header>
+        <h1>${RESOURCE_NAME}</h1>
+        <a href="${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}/new" class="btn btn-primary">New ${RESOURCE_NAME}</a>
+    </header>
+
+    <main>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+<#list FIELDS as field>
+                    <th>${field.name_title}</th>
+</#list>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <#noparse><#list </#noparse>${RESOURCE_NAME_LOWER}<#noparse> as item>
+                <tr>
+                    <td>${item.id}</td>
+</#noparse><#list FIELDS as field>
+                    <#noparse><td>${item.</#noparse>${field.name}<#noparse>}</td>
+</#noparse></#list>
+                    <#noparse><td class="actions">
+                        <a href="</#noparse>${ROUTE_PREFIX}<#noparse>/</#noparse>${RESOURCE_NAME_LOWER}<#noparse>/${item.id}" class="btn btn-sm">View</a>
+                        <a href="</#noparse>${ROUTE_PREFIX}<#noparse>/</#noparse>${RESOURCE_NAME_LOWER}<#noparse>/${item.id}/edit" class="btn btn-sm">Edit</a>
+                        <form method="POST" action="</#noparse>${ROUTE_PREFIX}<#noparse>/</#noparse>${RESOURCE_NAME_LOWER}<#noparse>/${item.id}" style="display:inline;">
+                            <input type="hidden" name="_method" value="DELETE">
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </#list>
+</#noparse>            </tbody>
+        </table>
+    </main>
+</div>

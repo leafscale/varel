@@ -1,0 +1,185 @@
+/******************************************************************************
+   Varel Scaffolded Controller: ${RESOURCE_NAME}
+   Generated: ${TIMESTAMP}
+******************************************************************************/
+
+module controllers
+
+import leafscale.varel.http
+import models
+import leafscale.veemarker as vm
+
+// ${RESOURCE_NAME}Controller handles CRUD operations for ${RESOURCE_NAME_LOWER}
+// Controllers are stateless - database connection comes from context
+pub struct ${RESOURCE_NAME}Controller {}
+
+// index lists all ${RESOURCE_NAME_LOWER}
+// GET /${RESOURCE_NAME_LOWER}
+pub fn (c ${RESOURCE_NAME}Controller) index(mut ctx http.Context) http.Response {
+	${RESOURCE_NAME_LOWER} := models.all_${RESOURCE_NAME_LOWER}(mut ctx.db) or {
+		return ctx.internal_error('Failed to load ${RESOURCE_NAME_LOWER}')
+	}
+
+	// Render index view with data (convert array of structs to template-compatible format)
+	return ctx.render_data('${RESOURCE_NAME_LOWER}/index.vtpl', {
+		'${RESOURCE_NAME_LOWER}': vm.to_map_array(${RESOURCE_NAME_LOWER})
+		'title': vm.Any('${RESOURCE_NAME}')
+	})
+}
+
+// show displays a single ${RESOURCE_NAME_LOWER}
+// GET /${RESOURCE_NAME_LOWER}/:id
+pub fn (c ${RESOURCE_NAME}Controller) show(mut ctx http.Context) http.Response {
+	id_str := ctx.param('id')
+	id := id_str.int()
+
+	${RESOURCE_NAME_LOWER} := models.find_${RESOURCE_NAME_LOWER}(mut ctx.db, id) or {
+		return ctx.not_found('${RESOURCE_NAME} not found')
+	}
+
+	return ctx.render_data('${RESOURCE_NAME_LOWER}/show.vtpl', {
+		'${RESOURCE_NAME_LOWER}': vm.to_map(${RESOURCE_NAME_LOWER})
+		'title': vm.Any('${RESOURCE_NAME}: ' + ${RESOURCE_NAME_LOWER}.${PRIMARY_FIELD})
+	})
+}
+
+// new displays the form to create a new ${RESOURCE_NAME_LOWER}
+// GET /${RESOURCE_NAME_LOWER}/new
+pub fn (c ${RESOURCE_NAME}Controller) new(mut ctx http.Context) http.Response {
+	return ctx.render_data('${RESOURCE_NAME_LOWER}/new.vtpl', {
+		'title': vm.Any('New ${RESOURCE_NAME}')
+	})
+}
+
+// create handles ${RESOURCE_NAME_LOWER} creation
+// POST /${RESOURCE_NAME_LOWER}
+pub fn (c ${RESOURCE_NAME}Controller) create(mut ctx http.Context) http.Response {
+	// Get form data
+<#list FIELDS as field>
+	${field.name} := ctx.form('${field.name}')
+</#list>
+
+	// Validate input
+<#list FIELDS as field>
+<#if field.required>
+	if ${field.name} == '' {
+		return ctx.bad_request('${field.name_title} is required')
+	}
+</#if>
+</#list>
+
+	// Create ${RESOURCE_NAME_LOWER}
+	new_${RESOURCE_NAME_LOWER} := models.New${RESOURCE_NAME}{
+<#list FIELDS as field>
+		${field.name}: ${field.name}<#if field.type != 'string'><#if field.type == 'int'>.int()<#elseif field.type == 'f64'>.f64()<#elseif field.type == 'bool'> == 'true'</#if></#if>
+</#list>
+	}
+
+	${RESOURCE_NAME_LOWER} := models.create_${RESOURCE_NAME_LOWER}(mut ctx.db, new_${RESOURCE_NAME_LOWER}) or {
+		return ctx.internal_error('Failed to create ${RESOURCE_NAME_LOWER}')
+	}
+
+	// Redirect to show page
+	return ctx.redirect_temporary('${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}/' + ${RESOURCE_NAME_LOWER}.id.str())
+}
+
+// edit displays the form to edit a ${RESOURCE_NAME_LOWER}
+// GET /${RESOURCE_NAME_LOWER}/:id/edit
+pub fn (c ${RESOURCE_NAME}Controller) edit(mut ctx http.Context) http.Response {
+	id_str := ctx.param('id')
+	id := id_str.int()
+
+	${RESOURCE_NAME_LOWER} := models.find_${RESOURCE_NAME_LOWER}(mut ctx.db, id) or {
+		return ctx.not_found('${RESOURCE_NAME} not found')
+	}
+
+	return ctx.render_data('${RESOURCE_NAME_LOWER}/edit.vtpl', {
+		'${RESOURCE_NAME_LOWER}': vm.to_map(${RESOURCE_NAME_LOWER})
+		'title': vm.Any('Edit ${RESOURCE_NAME}')
+	})
+}
+
+// update handles ${RESOURCE_NAME_LOWER} updates
+// PUT /${RESOURCE_NAME_LOWER}/:id
+pub fn (c ${RESOURCE_NAME}Controller) update(mut ctx http.Context) http.Response {
+	id_str := ctx.param('id')
+	id := id_str.int()
+
+	// Check if ${RESOURCE_NAME_LOWER} exists
+	mut ${RESOURCE_NAME_LOWER} := models.find_${RESOURCE_NAME_LOWER}(mut ctx.db, id) or {
+		return ctx.not_found('${RESOURCE_NAME} not found')
+	}
+
+	// Get form data
+<#list FIELDS as field>
+	${field.name} := ctx.form('${field.name}')
+</#list>
+
+	// Validate input
+<#list FIELDS as field>
+<#if field.required>
+	if ${field.name} == '' {
+		return ctx.bad_request('${field.name_title} is required')
+	}
+</#if>
+</#list>
+
+	// Update fields
+<#list FIELDS as field>
+	${RESOURCE_NAME_LOWER}.${field.name} = ${field.name}<#if field.type != 'string'><#if field.type == 'int'>.int()<#elseif field.type == 'f64'>.f64()<#elseif field.type == 'bool'> == 'true'</#if></#if>
+</#list>
+
+	// Save to database
+	models.update_${RESOURCE_NAME_LOWER}(mut ctx.db, ${RESOURCE_NAME_LOWER}) or {
+		return ctx.internal_error('Failed to update ${RESOURCE_NAME_LOWER}')
+	}
+
+	// Redirect to show page
+	return ctx.redirect_temporary('${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}/' + id_str)
+}
+
+// destroy handles ${RESOURCE_NAME_LOWER} deletion
+// DELETE /${RESOURCE_NAME_LOWER}/:id
+pub fn (c ${RESOURCE_NAME}Controller) destroy(mut ctx http.Context) http.Response {
+	id_str := ctx.param('id')
+	id := id_str.int()
+
+	// Check if ${RESOURCE_NAME_LOWER} exists
+	_ := models.find_${RESOURCE_NAME_LOWER}(mut ctx.db, id) or {
+		return ctx.not_found('${RESOURCE_NAME} not found')
+	}
+
+	// Delete from database
+	models.delete_${RESOURCE_NAME_LOWER}(mut ctx.db, id) or {
+		return ctx.internal_error('Failed to delete ${RESOURCE_NAME_LOWER}')
+	}
+
+	// Redirect to index
+	return ctx.redirect_temporary('${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}')
+}
+
+// Note: To register routes for this controller, add the following to your main.v:
+//
+//   mut ctrl := controllers.${RESOURCE_NAME}Controller{}
+//
+//   app.get('${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}', fn [ctrl] (mut ctx http.Context) http.Response {
+//       return ctrl.index(mut ctx)
+//   })!
+//   app.get('${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}/new', fn [ctrl] (mut ctx http.Context) http.Response {
+//       return ctrl.new(mut ctx)
+//   })!
+//   app.post('${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}', fn [ctrl] (mut ctx http.Context) http.Response {
+//       return ctrl.create(mut ctx)
+//   })!
+//   app.get('${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}/:id', fn [ctrl] (mut ctx http.Context) http.Response {
+//       return ctrl.show(mut ctx)
+//   })!
+//   app.get('${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}/:id/edit', fn [ctrl] (mut ctx http.Context) http.Response {
+//       return ctrl.edit(mut ctx)
+//   })!
+//   app.put('${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}/:id', fn [ctrl] (mut ctx http.Context) http.Response {
+//       return ctrl.update(mut ctx)
+//   })!
+//   app.delete('${ROUTE_PREFIX}/${RESOURCE_NAME_LOWER}/:id', fn [ctrl] (mut ctx http.Context) http.Response {
+//       return ctrl.destroy(mut ctx)
+//   })!

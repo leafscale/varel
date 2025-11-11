@@ -1,0 +1,89 @@
+/******************************************************************************
+               __               ____                __
+              / /   ___  ____ _/ __/_____________ _/ /__
+             / /   / _ \/ __ `/ /_/ ___/ ___/ __ `/ / _ \
+            / /___/  __/ /_/ / __(__  ) /__/ /_/ / /  __/
+           /_____/\___/\__,_/_/ /____/\___/\__,_/_/\___/
+
+   (C)opyright 2025, Leafscale, LLC -  https://www.leafscale.com
+
+   Project: Varel Web Framework
+  Filename: src/testing/auth_helpers.v
+   Authors: Chris Tusa <chris.tusa@leafscale.com>
+   License: MIT
+Description: Authentication test helpers
+
+******************************************************************************/
+
+module testing
+
+import auth
+import src.db as database
+
+// login authenticates a user and stores session cookie
+// Returns true if login successful, false otherwise
+pub fn (mut ta TestApp) login(username string, password string) bool {
+	resp := ta.post('/login', {
+		'username': username
+		'password': password
+	})
+
+	// Check if login was successful (redirect to dashboard or 200 OK)
+	if resp.status == 302 || resp.status == 200 {
+		// Session cookie should be set
+		return true
+	}
+
+	return false
+}
+
+// login_with_redirect authenticates user and verifies redirect
+pub fn (mut ta TestApp) login_with_redirect(username string, password string, expected_redirect string) bool {
+	resp := ta.post('/login', {
+		'username': username
+		'password': password
+	})
+
+	resp.assert_redirect_to(expected_redirect)
+	return true
+}
+
+// logout performs logout and clears session
+pub fn (mut ta TestApp) logout() TestResponse {
+	return ta.get('/logout')
+}
+
+// create_test_user creates a user for testing purposes
+// This uses the database directly, bypassing the web layer
+pub fn (mut ta TestApp) create_test_user(username string, email string, password string) !auth.User {
+	if ta.db == unsafe { nil } {
+		return error('TestApp has no database connection')
+	}
+
+	new_user := auth.NewUser{
+		username: username
+		email: email
+		password: password
+	}
+
+	mut db_conn := ta.db
+	return auth.create_user(mut db_conn, new_user)
+}
+
+// acting_as sets up the test client to act as a specific user
+// This manually sets the session data without going through login flow
+pub fn (mut ta TestApp) acting_as(user_id int) {
+	// Set session cookie with user ID
+	// This is a test helper that bypasses actual authentication
+	// In real implementation, would need to create valid session cookie
+	ta.set_header('X-Test-User-ID', user_id.str())
+}
+
+// is_authenticated checks if test client has valid session
+pub fn (ta &TestApp) is_authenticated() bool {
+	// Check if session cookie exists
+	if _ := ta.cookies['varel_session'] {
+		return true
+	}
+	return false
+}
